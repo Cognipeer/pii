@@ -1,0 +1,63 @@
+[
+ {
+  "text": "Sipariş 4111 2222 3333 numarasıyla oluşturuldu.",
+  "findings": [],
+  "degraded": []
+ },
+ {
+  "text": "Fatura INV-2024-11-08 ekte.",
+  "findings": [
+   {
+    "category": "birthDate",
+    "value": "2024-11-08",
+    "start": 11,
+    "end": 21,
+    "confidence": 0.4
+   }
+  ],
+  "degraded": []
+ },
+ {
+  "text": "Kimlik no 12345678901 doğrulanamadı.",
+  "findings": [],
+  "degraded": []
+ },
+ {
+  "text": "Beni 0532 123 45 67'den arayın.",
+  "findings": [
+   {
+    "category": "phone",
+    "value": "0532 123 45 67",
+    "start": 5,
+    "end": 19,
+    "confidence": 0.75
+   }
+  ],
+  "degraded": []
+ },
+ {
+  "text": "İsra Turan'a IBAN TR33 0006 1005 1978 6457 8413 26 gönderildi.",
+  "findings": [
+   {
+    "category": "person",
+    "value": "İsra Turan",
+    "start": 0,
+    "end": 10,
+    "confidence": 0.997
+   },
+   {
+    "category": "iban",
+    "value": "TR33 0006 1005 1978 6457 8413 26",
+    "start": 18,
+    "end": 50,
+    "confidence": 0.995
+   }
+  ],
+  "degraded": []
+ },
+ {
+  "text": "Deniz kenarında Can ile oturduk.",
+  "findings": [],
+  "degraded": []
+ }
+]

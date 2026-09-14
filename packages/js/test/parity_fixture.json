@@ -1,0 +1,2286 @@
+[
+  {
+    "id": "email-basic",
+    "text": "contact me at a@b.com",
+    "options": {
+      "categories": {
+        "email": true
+      }
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "email",
+          "value": "a@b.com",
+          "start": 14,
+          "end": 21,
+          "confidence": 0.9,
+          "detector": "pattern",
+          "replacement": "*@b.com",
+          "block": false
+        }
+      ],
+      "outputText": "contact me at a@b.com",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "phone-generic",
+    "text": "call +1 415-555-2671 now",
+    "options": {
+      "categories": {
+        "phone": true
+      }
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "phone",
+          "value": "+1 415-555-2671",
+          "start": 5,
+          "end": 20,
+          "confidence": 0.85,
+          "detector": "pattern",
+          "replacement": "***********2671",
+          "block": false
+        }
+      ],
+      "outputText": "call +1 415-555-2671 now",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "creditcard-valid",
+    "text": "4532015112830366",
+    "options": {
+      "categories": {
+        "creditCard": true
+      }
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "creditCard",
+          "value": "4532015112830366",
+          "start": 0,
+          "end": 16,
+          "confidence": 0.9,
+          "detector": "pattern",
+          "replacement": "************0366",
+          "block": false
+        }
+      ],
+      "outputText": "4532015112830366",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "creditcard-invalid",
+    "text": "4532015112830367",
+    "options": {
+      "categories": {
+        "creditCard": true
+      }
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [],
+      "outputText": "4532015112830367",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "iban-generic",
+    "text": "GB29 NWBK 6016 1331 9268 19",
+    "options": {
+      "categories": {
+        "iban": true
+      }
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "iban",
+          "value": "GB29 NWBK 6016 1331 9268 19",
+          "start": 0,
+          "end": 27,
+          "confidence": 0.85,
+          "detector": "pattern",
+          "replacement": "GB29*******************8 19",
+          "block": false
+        }
+      ],
+      "outputText": "GB29 NWBK 6016 1331 9268 19",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "tckn-valid",
+    "text": "10000000146",
+    "options": {
+      "categories": {
+        "tc_kimlik": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "tc_kimlik",
+          "value": "10000000146",
+          "start": 0,
+          "end": 11,
+          "confidence": 0.95,
+          "detector": "pattern",
+          "replacement": "*******0146",
+          "block": false
+        }
+      ],
+      "outputText": "10000000146",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "tckn-invalid",
+    "text": "10000000147",
+    "options": {
+      "categories": {
+        "tc_kimlik": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [],
+      "outputText": "10000000147",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "vkn-with-context",
+    "text": "Vergi No: 1234567899",
+    "options": {
+      "categories": {
+        "tr_vkn": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "tr_vkn",
+          "value": "1234567899",
+          "start": 10,
+          "end": 20,
+          "confidence": 0.6,
+          "detector": "pattern",
+          "replacement": "******7899",
+          "block": false
+        }
+      ],
+      "outputText": "Vergi No: 1234567899",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "vkn-no-context",
+    "text": "sipariş no 1234567899 işlendi",
+    "options": {
+      "categories": {
+        "tr_vkn": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "tr_vkn",
+          "value": "1234567899",
+          "start": 11,
+          "end": 21,
+          "confidence": 0.25,
+          "detector": "pattern",
+          "replacement": "******7899",
+          "block": false
+        }
+      ],
+      "outputText": "sipariş no 1234567899 işlendi",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "tr-phone-mobile",
+    "text": "0532 123 45 67",
+    "options": {
+      "categories": {
+        "tr_phone": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "tr_phone",
+          "value": "0532 123 45 67",
+          "start": 0,
+          "end": 14,
+          "confidence": 0.55,
+          "detector": "pattern",
+          "replacement": "**********5 67",
+          "block": false
+        }
+      ],
+      "outputText": "0532 123 45 67",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "tr-phone-landline",
+    "text": "0312 123 45 67",
+    "options": {
+      "categories": {
+        "tr_phone": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "tr_phone",
+          "value": "0312 123 45 67",
+          "start": 0,
+          "end": 14,
+          "confidence": 0.55,
+          "detector": "pattern",
+          "replacement": "**********5 67",
+          "block": false
+        }
+      ],
+      "outputText": "0312 123 45 67",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "tr-phone-444",
+    "text": "444 1 444 hattından arayın",
+    "options": {
+      "categories": {
+        "tr_phone": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "tr_phone",
+          "value": "444 1 444",
+          "start": 0,
+          "end": 9,
+          "confidence": 0.55,
+          "detector": "pattern",
+          "replacement": "***** 444",
+          "block": false
+        }
+      ],
+      "outputText": "444 1 444 hattından arayın",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "tr-phone-0850",
+    "text": "0850 123 45 67",
+    "options": {
+      "categories": {
+        "tr_phone": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "tr_phone",
+          "value": "0850 123 45 67",
+          "start": 0,
+          "end": 14,
+          "confidence": 0.55,
+          "detector": "pattern",
+          "replacement": "**********5 67",
+          "block": false
+        }
+      ],
+      "outputText": "0850 123 45 67",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "tr-iban",
+    "text": "TR33 0006 1005 1978 6457 8413 26",
+    "options": {
+      "categories": {
+        "tr_iban": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "tr_iban",
+          "value": "TR33 0006 1005 1978 6457 8413 26",
+          "start": 0,
+          "end": 32,
+          "confidence": 0.9,
+          "detector": "pattern",
+          "replacement": "TR33************************3 26",
+          "block": false
+        }
+      ],
+      "outputText": "TR33 0006 1005 1978 6457 8413 26",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "tr-plaka-valid",
+    "text": "34 ABC 123",
+    "options": {
+      "categories": {
+        "tr_plaka": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "tr_plaka",
+          "value": "34 ABC 123",
+          "start": 0,
+          "end": 10,
+          "confidence": 0.5,
+          "detector": "pattern",
+          "replacement": "34********",
+          "block": false
+        }
+      ],
+      "outputText": "34 ABC 123",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "tr-plaka-invalid",
+    "text": "99 ABC 1234",
+    "options": {
+      "categories": {
+        "tr_plaka": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [],
+      "outputText": "99 ABC 1234",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "tr-passport",
+    "text": "Pasaport no: U12345678",
+    "options": {
+      "categories": {
+        "tr_passport": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "tr_passport",
+          "value": "U12345678",
+          "start": 13,
+          "end": 22,
+          "confidence": 0.7,
+          "detector": "pattern",
+          "replacement": "U******78",
+          "block": false
+        }
+      ],
+      "outputText": "Pasaport no: U12345678",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "address-tr-with-no",
+    "text": "Kızılay Mahallesi Atatürk Caddesi No:12 Daire:4",
+    "options": {
+      "categories": {
+        "address_tr": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "address_tr",
+          "value": "Kızılay Mahallesi Atatürk Caddesi No:12 Daire:4",
+          "start": 0,
+          "end": 47,
+          "confidence": 0.55,
+          "detector": "pattern",
+          "replacement": "[ADRES]",
+          "block": false
+        }
+      ],
+      "outputText": "Kızılay Mahallesi Atatürk Caddesi No:12 Daire:4",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "address-tr-no-number",
+    "text": "Kızılay Mahallesi çok kalabalıktı",
+    "options": {
+      "categories": {
+        "address_tr": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [],
+      "outputText": "Kızılay Mahallesi çok kalabalıktı",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "birthdate-valid-leap",
+    "text": "29.02.2024",
+    "options": {
+      "categories": {
+        "birthDate": true
+      }
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "birthDate",
+          "value": "29.02.2024",
+          "start": 0,
+          "end": 10,
+          "confidence": 0.4,
+          "detector": "pattern",
+          "replacement": "[DOB]",
+          "block": false
+        }
+      ],
+      "outputText": "29.02.2024",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "birthdate-invalid-nonleap",
+    "text": "29.02.2023",
+    "options": {
+      "categories": {
+        "birthDate": true
+      }
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [],
+      "outputText": "29.02.2023",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "birthdate-invalid-calendar",
+    "text": "31.02.2024",
+    "options": {
+      "categories": {
+        "birthDate": true
+      }
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [],
+      "outputText": "31.02.2024",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "ipaddress",
+    "text": "server is at 192.168.1.1",
+    "options": {
+      "categories": {
+        "ipAddress": true
+      }
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "ipAddress",
+          "value": "192.168.1.1",
+          "start": 13,
+          "end": 24,
+          "confidence": 0.5,
+          "detector": "pattern",
+          "replacement": "[IP]",
+          "block": false
+        }
+      ],
+      "outputText": "server is at 192.168.1.1",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "url",
+    "text": "visit https://example.com/path",
+    "options": {
+      "categories": {
+        "url": true
+      }
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "url",
+          "value": "https://example.com/path",
+          "start": 6,
+          "end": 30,
+          "confidence": 0.6,
+          "detector": "pattern",
+          "replacement": "[URL]",
+          "block": false
+        }
+      ],
+      "outputText": "visit https://example.com/path",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "apikey",
+    "text": "key: demo_token_abcdefghijklmnopqrstuvwx1234",
+    "options": {
+      "categories": {
+        "apiKey": true
+      }
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "apiKey",
+          "value": "demo_token_abcdefghijklmnopqrstuvwx1234",
+          "start": 5,
+          "end": 44,
+          "confidence": 0.7,
+          "detector": "pattern",
+          "replacement": "demo*******************************1234",
+          "block": false
+        }
+      ],
+      "outputText": "key: demo_token_abcdefghijklmnopqrstuvwx1234",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "cryptowallet",
+    "text": "0x71C7656EC7ab88b098defB751B7401B5f6d8976",
+    "options": {
+      "categories": {
+        "cryptoWallet": true
+      }
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [],
+      "outputText": "0x71C7656EC7ab88b098defB751B7401B5f6d8976",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "ssn-us",
+    "text": "123-45-6789",
+    "options": {
+      "categories": {
+        "ssn_us": true
+      },
+      "languages": [
+        "en"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "ssn_us",
+          "value": "123-45-6789",
+          "start": 0,
+          "end": 11,
+          "confidence": 0.55,
+          "detector": "pattern",
+          "replacement": "*******6789",
+          "block": false
+        }
+      ],
+      "outputText": "123-45-6789",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "passport-en",
+    "text": "AB123456",
+    "options": {
+      "categories": {
+        "passport_en": true
+      },
+      "languages": [
+        "en"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "passport_en",
+          "value": "AB123456",
+          "start": 0,
+          "end": 8,
+          "confidence": 0.4,
+          "detector": "pattern",
+          "replacement": "AB****56",
+          "block": false
+        }
+      ],
+      "outputText": "AB123456",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "de-phone",
+    "text": "+49 30 1234567",
+    "options": {
+      "categories": {
+        "de_phone": true
+      },
+      "languages": [
+        "de"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [],
+      "outputText": "+49 30 1234567",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "multi-category",
+    "text": "Sayın Ahmet Yılmaz, TCKN 10000000146, telefon 0532 123 45 67, e-posta ahmet@example.com",
+    "options": {
+      "categories": {
+        "tc_kimlik": true,
+        "tr_phone": true,
+        "email": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "tc_kimlik",
+          "value": "10000000146",
+          "start": 25,
+          "end": 36,
+          "confidence": 0.99,
+          "detector": "pattern",
+          "replacement": "*******0146",
+          "block": false
+        },
+        {
+          "category": "tr_phone",
+          "value": "0532 123 45 67",
+          "start": 46,
+          "end": 60,
+          "confidence": 0.9,
+          "detector": "pattern",
+          "replacement": "**********5 67",
+          "block": false
+        },
+        {
+          "category": "email",
+          "value": "ahmet@example.com",
+          "start": 70,
+          "end": 87,
+          "confidence": 0.99,
+          "detector": "pattern",
+          "replacement": "a****@example.com",
+          "block": false
+        }
+      ],
+      "outputText": "Sayın Ahmet Yılmaz, TCKN 10000000146, telefon 0532 123 45 67, e-posta ahmet@example.com",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "redact-action",
+    "text": "a@b.com",
+    "options": {
+      "categories": {
+        "email": true
+      }
+    },
+    "action": "redact",
+    "expected": {
+      "findings": [
+        {
+          "category": "email",
+          "value": "a@b.com",
+          "start": 0,
+          "end": 7,
+          "confidence": 0.9,
+          "detector": "pattern",
+          "replacement": "[REDACTED_EMAIL]",
+          "block": false
+        }
+      ],
+      "outputText": "[REDACTED_EMAIL]",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "mask-action",
+    "text": "a@b.com",
+    "options": {
+      "categories": {
+        "email": true
+      }
+    },
+    "action": "mask",
+    "expected": {
+      "findings": [
+        {
+          "category": "email",
+          "value": "a@b.com",
+          "start": 0,
+          "end": 7,
+          "confidence": 0.9,
+          "detector": "pattern",
+          "replacement": "*@b.com",
+          "block": false
+        }
+      ],
+      "outputText": "*@b.com",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "tckn-grouping-4-4-3",
+    "text": "3782 5513 262",
+    "options": {
+      "categories": {
+        "tc_kimlik": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "tc_kimlik",
+          "value": "3782 5513 262",
+          "start": 0,
+          "end": 13,
+          "confidence": 0.95,
+          "detector": "pattern",
+          "replacement": "********* 262",
+          "block": false
+        }
+      ],
+      "outputText": "3782 5513 262",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "tckn-grouping-dotted",
+    "text": "645.175.336.66",
+    "options": {
+      "categories": {
+        "tc_kimlik": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "tc_kimlik",
+          "value": "645.175.336.66",
+          "start": 0,
+          "end": 14,
+          "confidence": 0.95,
+          "detector": "pattern",
+          "replacement": "**********6.66",
+          "block": false
+        }
+      ],
+      "outputText": "645.175.336.66",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "iban-dash-grouped",
+    "text": "GB29-NWBK-6016-1331-9268-19",
+    "options": {
+      "categories": {
+        "iban": true
+      }
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "iban",
+          "value": "GB29-NWBK-6016-1331-9268-19",
+          "start": 0,
+          "end": 27,
+          "confidence": 0.85,
+          "detector": "pattern",
+          "replacement": "GB29*******************8-19",
+          "block": false
+        }
+      ],
+      "outputText": "GB29-NWBK-6016-1331-9268-19",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "tr-iban-dash-grouped",
+    "text": "TR78-3084-7760-7414-9124-9631-34",
+    "options": {
+      "categories": {
+        "tr_iban": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "tr_iban",
+          "value": "TR78-3084-7760-7414-9124-9631-34",
+          "start": 0,
+          "end": 32,
+          "confidence": 0.9,
+          "detector": "pattern",
+          "replacement": "TR78************************1-34",
+          "block": false
+        }
+      ],
+      "outputText": "TR78-3084-7760-7414-9124-9631-34",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "geo-coordinates-tr-context",
+    "text": "son konum 41.6849, 31.2242",
+    "options": {
+      "categories": {
+        "geoCoordinates": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "geoCoordinates",
+          "value": "41.6849, 31.2242",
+          "start": 10,
+          "end": 26,
+          "confidence": 0.9,
+          "detector": "pattern",
+          "replacement": "[GEO]",
+          "block": false
+        }
+      ],
+      "outputText": "son konum 41.6849, 31.2242",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "geo-coordinates-allcaps",
+    "text": "SON KONUM 39.9462, 40.1784",
+    "options": {
+      "categories": {
+        "geoCoordinates": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "geoCoordinates",
+          "value": "39.9462, 40.1784",
+          "start": 10,
+          "end": 26,
+          "confidence": 0.9,
+          "detector": "pattern",
+          "replacement": "[GEO]",
+          "block": false
+        }
+      ],
+      "outputText": "SON KONUM 39.9462, 40.1784",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "geo-coordinates-not-tr-amount",
+    "text": "1.250,00 TL ve 66.500 TL maaş",
+    "options": {
+      "categories": {
+        "geoCoordinates": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [],
+      "outputText": "1.250,00 TL ve 66.500 TL maaş",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "geo-coordinates-not-ip",
+    "text": "server is at 192.168.1.100",
+    "options": {
+      "categories": {
+        "geoCoordinates": true
+      }
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [],
+      "outputText": "server is at 192.168.1.100",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "geo-coordinates-out-of-range",
+    "text": "95.1234, 200.5678 buraya git",
+    "options": {
+      "categories": {
+        "geoCoordinates": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [],
+      "outputText": "95.1234, 200.5678 buraya git",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "username-tr-adi",
+    "text": "kullanıcı adı gulozge_ekin73",
+    "options": {
+      "categories": {
+        "username": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "username",
+          "value": "gulozge_ekin73",
+          "start": 14,
+          "end": 28,
+          "confidence": 0.75,
+          "detector": "pattern",
+          "replacement": "[USERNAME]",
+          "block": false
+        }
+      ],
+      "outputText": "kullanıcı adı gulozge_ekin73",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "username-tr-adim",
+    "text": "kullanıcı adım hkurt74 şifremi Yaz4837#",
+    "options": {
+      "categories": {
+        "username": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "username",
+          "value": "hkurt74",
+          "start": 15,
+          "end": 22,
+          "confidence": 0.75,
+          "detector": "pattern",
+          "replacement": "[USERNAME]",
+          "block": false
+        }
+      ],
+      "outputText": "kullanıcı adım hkurt74 şifremi Yaz4837#",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "username-ascii-folded",
+    "text": "kullanici adi ozge_73",
+    "options": {
+      "categories": {
+        "username": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "username",
+          "value": "ozge_73",
+          "start": 14,
+          "end": 21,
+          "confidence": 0.75,
+          "detector": "pattern",
+          "replacement": "[USERNAME]",
+          "block": false
+        }
+      ],
+      "outputText": "kullanici adi ozge_73",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "username-allcaps",
+    "text": "KULLANICI ADI dmanco67",
+    "options": {
+      "categories": {
+        "username": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "username",
+          "value": "dmanco67",
+          "start": 14,
+          "end": 22,
+          "confidence": 0.75,
+          "detector": "pattern",
+          "replacement": "[USERNAME]",
+          "block": false
+        }
+      ],
+      "outputText": "KULLANICI ADI dmanco67",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "username-en-login",
+    "text": "login: jdoe.42",
+    "options": {
+      "categories": {
+        "username": true
+      },
+      "languages": [
+        "en"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "username",
+          "value": "jdoe.42",
+          "start": 7,
+          "end": 14,
+          "confidence": 0.75,
+          "detector": "pattern",
+          "replacement": "[USERNAME]",
+          "block": false
+        }
+      ],
+      "outputText": "login: jdoe.42",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "password-tr-mi-suffix",
+    "text": "kullanıcı adım hkurt74 şifremi Yaz4837#",
+    "options": {
+      "categories": {
+        "password": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "password",
+          "value": "Yaz4837#",
+          "start": 31,
+          "end": 39,
+          "confidence": 0.85,
+          "detector": "pattern",
+          "replacement": "[PASSWORD]",
+          "block": false
+        }
+      ],
+      "outputText": "kullanıcı adım hkurt74 şifremi Yaz4837#",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "password-tr-trailing-period",
+    "text": "kullanıcı adı dmanco67, şifresi Marmara.9553.",
+    "options": {
+      "categories": {
+        "password": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "password",
+          "value": "Marmara.9553",
+          "start": 32,
+          "end": 44,
+          "confidence": 0.85,
+          "detector": "pattern",
+          "replacement": "[PASSWORD]",
+          "block": false
+        }
+      ],
+      "outputText": "kullanıcı adı dmanco67, şifresi Marmara.9553.",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "password-tr-si-suffix-punct",
+    "text": "şifresi Bulut-1939!",
+    "options": {
+      "categories": {
+        "password": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "password",
+          "value": "Bulut-1939!",
+          "start": 8,
+          "end": 19,
+          "confidence": 0.85,
+          "detector": "pattern",
+          "replacement": "[PASSWORD]",
+          "block": false
+        }
+      ],
+      "outputText": "şifresi Bulut-1939!",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "password-yields-to-pin-phrase",
+    "text": "şifre pin 7951",
+    "options": {
+      "categories": {
+        "password": true,
+        "pin": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "pin",
+          "value": "7951",
+          "start": 10,
+          "end": 14,
+          "confidence": 0.85,
+          "detector": "pattern",
+          "replacement": "[PIN]",
+          "block": false
+        }
+      ],
+      "outputText": "şifre pin 7951",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "cardcvv-suffix-form",
+    "text": "kartımın cvv si 369",
+    "options": {
+      "categories": {
+        "cardCvv": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "cardCvv",
+          "value": "369",
+          "start": 16,
+          "end": 19,
+          "confidence": 0.85,
+          "detector": "pattern",
+          "replacement": "[CVV]",
+          "block": false
+        }
+      ],
+      "outputText": "kartımın cvv si 369",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "cardcvv-guvenlik-kodu",
+    "text": "güvenlik kodu: 4321",
+    "options": {
+      "categories": {
+        "cardCvv": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "cardCvv",
+          "value": "4321",
+          "start": 15,
+          "end": 19,
+          "confidence": 0.85,
+          "detector": "pattern",
+          "replacement": "[CVV]",
+          "block": false
+        }
+      ],
+      "outputText": "güvenlik kodu: 4321",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "pin-suffix-form",
+    "text": "pin i 7951",
+    "options": {
+      "categories": {
+        "pin": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "pin",
+          "value": "7951",
+          "start": 6,
+          "end": 10,
+          "confidence": 0.85,
+          "detector": "pattern",
+          "replacement": "[PIN]",
+          "block": false
+        }
+      ],
+      "outputText": "pin i 7951",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "pin-kodu",
+    "text": "pin kodu 84213",
+    "options": {
+      "categories": {
+        "pin": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "pin",
+          "value": "84213",
+          "start": 9,
+          "end": 14,
+          "confidence": 0.85,
+          "detector": "pattern",
+          "replacement": "[PIN]",
+          "block": false
+        }
+      ],
+      "outputText": "pin kodu 84213",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "macaddress-colon",
+    "text": "cihaz adresi CD:D8:B6:BF:6F:1B",
+    "options": {
+      "categories": {
+        "macAddress": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "macAddress",
+          "value": "CD:D8:B6:BF:6F:1B",
+          "start": 13,
+          "end": 30,
+          "confidence": 0.75,
+          "detector": "pattern",
+          "replacement": "[MAC]",
+          "block": false
+        }
+      ],
+      "outputText": "cihaz adresi CD:D8:B6:BF:6F:1B",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "macaddress-dash",
+    "text": "AA-BB-CC-DD-EE-FF",
+    "options": {
+      "categories": {
+        "macAddress": true
+      }
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "macAddress",
+          "value": "AA-BB-CC-DD-EE-FF",
+          "start": 0,
+          "end": 17,
+          "confidence": 0.75,
+          "detector": "pattern",
+          "replacement": "[MAC]",
+          "block": false
+        }
+      ],
+      "outputText": "AA-BB-CC-DD-EE-FF",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "macaddress-broadcast-rejected",
+    "text": "FF:FF:FF:FF:FF:FF",
+    "options": {
+      "categories": {
+        "macAddress": true
+      }
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [],
+      "outputText": "FF:FF:FF:FF:FF:FF",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "macaddress-allzero-rejected",
+    "text": "00:00:00:00:00:00",
+    "options": {
+      "categories": {
+        "macAddress": true
+      }
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [],
+      "outputText": "00:00:00:00:00:00",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "birthdate-tr-month-name",
+    "text": "doğum tarihim 4 Haziran 1987",
+    "options": {
+      "categories": {
+        "birthDate": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "birthDate",
+          "value": "4 Haziran 1987",
+          "start": 14,
+          "end": 28,
+          "confidence": 0.75,
+          "detector": "pattern",
+          "replacement": "[DOB]",
+          "block": false
+        }
+      ],
+      "outputText": "doğum tarihim 4 Haziran 1987",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "birthdate-tr-month-name-aralik",
+    "text": "doğum tarihi 23 Aralık 1997",
+    "options": {
+      "categories": {
+        "birthDate": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "birthDate",
+          "value": "23 Aralık 1997",
+          "start": 13,
+          "end": 27,
+          "confidence": 0.75,
+          "detector": "pattern",
+          "replacement": "[DOB]",
+          "block": false
+        }
+      ],
+      "outputText": "doğum tarihi 23 Aralık 1997",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "birthdate-tr-doganlara-context",
+    "text": "2 Ekim 2006'da doğanlara mektup",
+    "options": {
+      "categories": {
+        "birthDate": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "birthDate",
+          "value": "2 Ekim 2006",
+          "start": 0,
+          "end": 11,
+          "confidence": 0.75,
+          "detector": "pattern",
+          "replacement": "[DOB]",
+          "block": false
+        }
+      ],
+      "outputText": "2 Ekim 2006'da doğanlara mektup",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "birthdate-tr-allcaps-fold",
+    "text": "4 HAZIRAN 1987",
+    "options": {
+      "categories": {
+        "birthDate": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "birthDate",
+          "value": "4 HAZIRAN 1987",
+          "start": 0,
+          "end": 14,
+          "confidence": 0.4,
+          "detector": "pattern",
+          "replacement": "[DOB]",
+          "block": false
+        }
+      ],
+      "outputText": "4 HAZIRAN 1987",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "birthdate-tr-ascii-folded",
+    "text": "4 subat 1997",
+    "options": {
+      "categories": {
+        "birthDate": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "birthDate",
+          "value": "4 subat 1997",
+          "start": 0,
+          "end": 12,
+          "confidence": 0.4,
+          "detector": "pattern",
+          "replacement": "[DOB]",
+          "block": false
+        }
+      ],
+      "outputText": "4 subat 1997",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "birthdate-tr-invalid-month-name",
+    "text": "31 Haziran 1987 tarihinde",
+    "options": {
+      "categories": {
+        "birthDate": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [],
+      "outputText": "31 Haziran 1987 tarihinde",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "birthdate-en-month-day-comma-year",
+    "text": "born on June 4, 1987",
+    "options": {
+      "categories": {
+        "birthDate": true
+      },
+      "languages": [
+        "en"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "birthDate",
+          "value": "June 4, 1987",
+          "start": 8,
+          "end": 20,
+          "confidence": 0.75,
+          "detector": "pattern",
+          "replacement": "[DOB]",
+          "block": false
+        }
+      ],
+      "outputText": "born on June 4, 1987",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "birthdate-en-day-month-year",
+    "text": "born on 4 June 1987",
+    "options": {
+      "categories": {
+        "birthDate": true
+      },
+      "languages": [
+        "en"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "birthDate",
+          "value": "4 June 1987",
+          "start": 8,
+          "end": 19,
+          "confidence": 0.75,
+          "detector": "pattern",
+          "replacement": "[DOB]",
+          "block": false
+        }
+      ],
+      "outputText": "born on 4 June 1987",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "birthdate-en-invalid-feb30",
+    "text": "February 30, 1990",
+    "options": {
+      "categories": {
+        "birthDate": true
+      },
+      "languages": [
+        "en"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [],
+      "outputText": "February 30, 1990",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "spelled-tckn-tr",
+    "text": "bir sıfır sıfır sıfır sıfır sıfır sıfır sıfır bir dört altı",
+    "options": {
+      "categories": {
+        "tc_kimlik": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "tc_kimlik",
+          "value": "bir sıfır sıfır sıfır sıfır sıfır sıfır sıfır bir dört altı",
+          "start": 0,
+          "end": 59,
+          "confidence": 0.95,
+          "detector": "pattern",
+          "replacement": "*******************************************************altı",
+          "block": false
+        }
+      ],
+      "outputText": "bir sıfır sıfır sıfır sıfır sıfır sıfır sıfır bir dört altı",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "spelled-tckn-caps-ascii",
+    "text": "BIR SIFIR SIFIR SIFIR SIFIR SIFIR SIFIR SIFIR BIR DORT ALTI",
+    "options": {
+      "categories": {
+        "tc_kimlik": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "tc_kimlik",
+          "value": "BIR SIFIR SIFIR SIFIR SIFIR SIFIR SIFIR SIFIR BIR DORT ALTI",
+          "start": 0,
+          "end": 59,
+          "confidence": 0.95,
+          "detector": "pattern",
+          "replacement": "*******************************************************ALTI",
+          "block": false
+        }
+      ],
+      "outputText": "BIR SIFIR SIFIR SIFIR SIFIR SIFIR SIFIR SIFIR BIR DORT ALTI",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "spelled-phone-tr",
+    "text": "sıfır beş üç iki bir iki üç dört beş altı yedi",
+    "options": {
+      "categories": {
+        "tr_phone": true,
+        "phone": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "tr_phone",
+          "value": "sıfır beş üç iki bir iki üç dört beş altı yedi",
+          "start": 0,
+          "end": 46,
+          "confidence": 0.55,
+          "detector": "pattern",
+          "replacement": "******************************************yedi",
+          "block": false
+        }
+      ],
+      "outputText": "sıfır beş üç iki bir iki üç dört beş altı yedi",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "spelled-card-en",
+    "text": "four five three two zero one five one one two eight three zero three six six",
+    "options": {
+      "categories": {
+        "creditCard": true
+      }
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "creditCard",
+          "value": "four five three two zero one five one one two eight three zero three six six",
+          "start": 0,
+          "end": 76,
+          "confidence": 0.9,
+          "detector": "pattern",
+          "replacement": "************************************************************************ six",
+          "block": false
+        }
+      ],
+      "outputText": "four five three two zero one five one one two eight three zero three six six",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "spelled-iban-tr",
+    "text": "TR üç üç sıfır sıfır sıfır altı bir sıfır sıfır beş bir dokuz yedi sekiz altı dört beş yedi sekiz dört bir üç iki altı",
+    "options": {
+      "categories": {
+        "tr_iban": true,
+        "iban": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "tr_iban",
+          "value": "TR üç üç sıfır sıfır sıfır altı bir sıfır sıfır beş bir dokuz yedi sekiz altı dört beş yedi sekiz dört bir üç iki altı",
+          "start": 0,
+          "end": 118,
+          "confidence": 0.9,
+          "detector": "pattern",
+          "replacement": "TR ü**************************************************************************************************************altı",
+          "block": false
+        }
+      ],
+      "outputText": "TR üç üç sıfır sıfır sıfır altı bir sıfır sıfır beş bir dokuz yedi sekiz altı dört beş yedi sekiz dört bir üç iki altı",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "dict-title-first-surname",
+    "text": "Sayın Ahmet Yılmaz, talebiniz alındı.",
+    "options": {
+      "categories": {
+        "person": true
+      },
+      "languages": [
+        "tr"
+      ],
+      "detection": {
+        "mode": "pattern+dictionary"
+      }
+    },
+    "action": "detect",
+    "async": true,
+    "expected": {
+      "findings": [
+        {
+          "category": "person",
+          "value": "Sayın Ahmet Yılmaz",
+          "start": 0,
+          "end": 18,
+          "confidence": 0.99,
+          "detector": "dictionary",
+          "replacement": "[PERSON]",
+          "block": false
+        }
+      ],
+      "outputText": "Sayın Ahmet Yılmaz, talebiniz alındı.",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "dict-first-surname-bare",
+    "text": "Mehmet Öztürk ile birlikte geldi.",
+    "options": {
+      "categories": {
+        "person": true
+      },
+      "languages": [
+        "tr"
+      ],
+      "detection": {
+        "mode": "pattern+dictionary"
+      }
+    },
+    "action": "detect",
+    "async": true,
+    "expected": {
+      "findings": [
+        {
+          "category": "person",
+          "value": "Mehmet Öztürk",
+          "start": 0,
+          "end": 13,
+          "confidence": 0.78,
+          "detector": "dictionary",
+          "replacement": "[PERSON]",
+          "block": false
+        }
+      ],
+      "outputText": "Mehmet Öztürk ile birlikte geldi.",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "dict-ambiguous-name",
+    "text": "Bugün deniz çok dalgalıydı ama Deniz de geldi.",
+    "options": {
+      "categories": {
+        "person": true
+      },
+      "languages": [
+        "tr"
+      ],
+      "detection": {
+        "mode": "pattern+dictionary"
+      }
+    },
+    "action": "detect",
+    "async": true,
+    "expected": {
+      "findings": [
+        {
+          "category": "person",
+          "value": "Deniz",
+          "start": 31,
+          "end": 36,
+          "confidence": 0.35,
+          "detector": "dictionary",
+          "replacement": "[PERSON]",
+          "block": false
+        }
+      ],
+      "outputText": "Bugün deniz çok dalgalıydı ama Deniz de geldi.",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "dict-org-with-dot",
+    "text": "Cognipeer Teknoloji A.Ş. ile görüştük.",
+    "options": {
+      "categories": {
+        "organization": true
+      },
+      "languages": [
+        "tr"
+      ],
+      "detection": {
+        "mode": "pattern+dictionary"
+      }
+    },
+    "action": "detect",
+    "async": true,
+    "expected": {
+      "findings": [
+        {
+          "category": "organization",
+          "value": "Cognipeer Teknoloji A.Ş.",
+          "start": 0,
+          "end": 24,
+          "confidence": 0.85,
+          "detector": "dictionary",
+          "replacement": "[ORG]",
+          "block": false
+        }
+      ],
+      "outputText": "Cognipeer Teknoloji A.Ş. ile görüştük.",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "dict-org-ltd-sti",
+    "text": "Acme Yazılım Ltd. Şti. burada.",
+    "options": {
+      "categories": {
+        "organization": true
+      },
+      "languages": [
+        "tr"
+      ],
+      "detection": {
+        "mode": "pattern+dictionary"
+      }
+    },
+    "action": "detect",
+    "async": true,
+    "expected": {
+      "findings": [
+        {
+          "category": "organization",
+          "value": "Acme Yazılım Ltd. Şti.",
+          "start": 0,
+          "end": 22,
+          "confidence": 0.85,
+          "detector": "dictionary",
+          "replacement": "[ORG]",
+          "block": false
+        }
+      ],
+      "outputText": "Acme Yazılım Ltd. Şti. burada.",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "dict-province",
+    "text": "Ankara güzel bir şehir.",
+    "options": {
+      "categories": {
+        "location": true
+      },
+      "languages": [
+        "tr"
+      ],
+      "detection": {
+        "mode": "pattern+dictionary"
+      }
+    },
+    "action": "detect",
+    "async": true,
+    "expected": {
+      "findings": [
+        {
+          "category": "location",
+          "value": "Ankara",
+          "start": 0,
+          "end": 6,
+          "confidence": 0.9,
+          "detector": "dictionary",
+          "replacement": "[LOCATION]",
+          "block": false
+        }
+      ],
+      "outputText": "Ankara güzel bir şehir.",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "dict-district-province-pair",
+    "text": "Çankaya/Ankara adresine gönderildi.",
+    "options": {
+      "categories": {
+        "location": true
+      },
+      "languages": [
+        "tr"
+      ],
+      "detection": {
+        "mode": "pattern+dictionary"
+      }
+    },
+    "action": "detect",
+    "async": true,
+    "expected": {
+      "findings": [
+        {
+          "category": "location",
+          "value": "Çankaya/Ankara",
+          "start": 0,
+          "end": 14,
+          "confidence": 0.99,
+          "detector": "dictionary",
+          "replacement": "[LOCATION]",
+          "block": false
+        }
+      ],
+      "outputText": "Çankaya/Ankara adresine gönderildi.",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "dict-comma-separated-people",
+    "text": "Katılımcılar: Ahmet Yılmaz, Ayşe Kaya.",
+    "options": {
+      "categories": {
+        "person": true
+      },
+      "languages": [
+        "tr"
+      ],
+      "detection": {
+        "mode": "pattern+dictionary"
+      }
+    },
+    "action": "detect",
+    "async": true,
+    "expected": {
+      "findings": [
+        {
+          "category": "person",
+          "value": "Ahmet Yılmaz",
+          "start": 14,
+          "end": 26,
+          "confidence": 0.78,
+          "detector": "dictionary",
+          "replacement": "[PERSON]",
+          "block": false
+        },
+        {
+          "category": "person",
+          "value": "Ayşe Kaya",
+          "start": 28,
+          "end": 37,
+          "confidence": 0.78,
+          "detector": "dictionary",
+          "replacement": "[PERSON]",
+          "block": false
+        }
+      ],
+      "outputText": "Katılımcılar: Ahmet Yılmaz, Ayşe Kaya.",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "dict-full-ticket",
+    "text": "Sayın Ahmet Yılmaz, TCKN 10000000146 ile açtığınız destek talebiniz Cognipeer Teknoloji A.Ş. tarafından incelenmektedir. Kayıtlı telefon numaranız 0532 123 45 67, adresiniz Kızılay Mahallesi Atatürk Caddesi No:12 Daire:4 Çankaya/Ankara olarak görünmektedir. Vergi No: 1234567899 ile faturalandırma yapılacaktır.",
+    "options": {
+      "categories": {
+        "tc_kimlik": true,
+        "tr_phone": true,
+        "tr_vkn": true,
+        "address_tr": true,
+        "person": true,
+        "organization": true,
+        "location": true
+      },
+      "languages": [
+        "tr"
+      ],
+      "detection": {
+        "mode": "pattern+dictionary"
+      }
+    },
+    "action": "detect",
+    "async": true,
+    "expected": {
+      "findings": [
+        {
+          "category": "person",
+          "value": "Sayın Ahmet Yılmaz",
+          "start": 0,
+          "end": 18,
+          "confidence": 0.99,
+          "detector": "dictionary",
+          "replacement": "[PERSON]",
+          "block": false
+        },
+        {
+          "category": "tc_kimlik",
+          "value": "10000000146",
+          "start": 25,
+          "end": 36,
+          "confidence": 0.99,
+          "detector": "pattern",
+          "replacement": "*******0146",
+          "block": false
+        },
+        {
+          "category": "organization",
+          "value": "Cognipeer Teknoloji A.Ş.",
+          "start": 68,
+          "end": 92,
+          "confidence": 0.85,
+          "detector": "dictionary",
+          "replacement": "[ORG]",
+          "block": false
+        },
+        {
+          "category": "tr_phone",
+          "value": "0532 123 45 67",
+          "start": 147,
+          "end": 161,
+          "confidence": 0.9,
+          "detector": "pattern",
+          "replacement": "**********5 67",
+          "block": false
+        },
+        {
+          "category": "address_tr",
+          "value": "Kızılay Mahallesi Atatürk Caddesi No:12 Daire:4",
+          "start": 173,
+          "end": 220,
+          "confidence": 0.9,
+          "detector": "pattern",
+          "replacement": "[ADRES]",
+          "block": false
+        },
+        {
+          "category": "location",
+          "value": "Çankaya/Ankara",
+          "start": 221,
+          "end": 235,
+          "confidence": 0.99,
+          "detector": "dictionary",
+          "replacement": "[LOCATION]",
+          "block": false
+        },
+        {
+          "category": "tr_vkn",
+          "value": "1234567899",
+          "start": 268,
+          "end": 278,
+          "confidence": 0.6,
+          "detector": "pattern",
+          "replacement": "******7899",
+          "block": false
+        }
+      ],
+      "outputText": "Sayın Ahmet Yılmaz, TCKN 10000000146 ile açtığınız destek talebiniz Cognipeer Teknoloji A.Ş. tarafından incelenmektedir. Kayıtlı telefon numaranız 0532 123 45 67, adresiniz Kızılay Mahallesi Atatürk Caddesi No:12 Daire:4 Çankaya/Ankara olarak görünmektedir. Vergi No: 1234567899 ile faturalandırma yapılacaktır.",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "dict-min-confidence-filter",
+    "text": "Bugün Can çok mutluydu.",
+    "options": {
+      "categories": {
+        "person": true
+      },
+      "languages": [
+        "tr"
+      ],
+      "detection": {
+        "mode": "pattern+dictionary",
+        "minConfidence": 0.5
+      }
+    },
+    "action": "detect",
+    "async": true,
+    "expected": {
+      "findings": [],
+      "outputText": "Bugün Can çok mutluydu.",
+      "hasBlocking": false
+    }
+  }
+]

@@ -1,0 +1,141 @@
+{
+  "email": [
+    "e-posta",
+    "eposta",
+    "mail",
+    "e-mail"
+  ],
+  "tc_kimlik": [
+    "tckn",
+    "t.c.",
+    "tc kimlik",
+    "kimlik no",
+    "kimlik numarası",
+    "nüfus cüzdanı"
+  ],
+  "tr_vkn": [
+    "vkn",
+    "vergi no",
+    "vergi numarası",
+    "vergi kimlik"
+  ],
+  "tr_plaka": [
+    "plaka",
+    "plaka no",
+    "araç plakası"
+  ],
+  "tr_passport": [
+    "pasaport",
+    "pasaport no",
+    "passport"
+  ],
+  "tr_sgk": [
+    "sgk",
+    "sigorta no",
+    "sigorta sicil"
+  ],
+  "tr_iban": [
+    "iban",
+    "hesap no",
+    "banka hesabı"
+  ],
+  "iban": [
+    "iban",
+    "account number",
+    "bank account"
+  ],
+  "creditCard": [
+    "kart",
+    "kart no",
+    "kart numarası",
+    "kredi kartı",
+    "credit card",
+    "card"
+  ],
+  "tr_phone": [
+    "telefon",
+    "tel",
+    "gsm",
+    "cep",
+    "cep telefonu"
+  ],
+  "phone": [
+    "phone",
+    "tel",
+    "mobile",
+    "call"
+  ],
+  "address_tr": [
+    "adres",
+    "ikamet",
+    "oturduğu",
+    "yaşadığı",
+    "teslimat adresi"
+  ],
+  "address_en": [
+    "address",
+    "resides at",
+    "lives at",
+    "shipping address"
+  ],
+  "person": [
+    "sayın",
+    "müşteri",
+    "ilgili kişi",
+    "çalışan",
+    "personel",
+    "başvuran",
+    "adına"
+  ],
+  "organization": [
+    "şirket",
+    "firma",
+    "işveren",
+    "kurum",
+    "şirketi",
+    "company",
+    "employer"
+  ],
+  "location": [
+    "adres",
+    "şehir",
+    "konum",
+    "city",
+    "location",
+    "ikamet"
+  ],
+  "birthDate": [
+    "date of birth",
+    "born on",
+    "dob",
+    "doğum tarihi",
+    "d.tarihi",
+    "doğum günü",
+    "doğan",
+    "doğanlara",
+    "doğumlu"
+  ],
+  "geoCoordinates": [
+    "konum",
+    "koordinat",
+    "enlem",
+    "boylam",
+    "gps",
+    "lokasyon",
+    "location",
+    "coordinates",
+    "lat",
+    "lon"
+  ],
+  "passport_en": [
+    "passport",
+    "passport no",
+    "passport number",
+    "pasaport"
+  ],
+  "ssn_us": [
+    "ssn",
+    "social security",
+    "social security number"
+  ]
+}

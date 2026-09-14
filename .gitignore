@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.venv/
+venv/
+node_modules/
+packages/js/*.tgz
+.DS_Store
+.env
+.env.*
+.pii-public-export

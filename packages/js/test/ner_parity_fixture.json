@@ -1,0 +1,717 @@
+[
+ {
+  "text": "Sayın Ahmet Yılmaz'ın talebi alındı.",
+  "tokens": [
+   "Sayın",
+   "Ahmet",
+   "Yılmaz",
+   "'",
+   "ın",
+   "talebi",
+   "alındı",
+   "."
+  ],
+  "hashes": [
+   1079378923,
+   1133921826,
+   2027103179,
+   571247302,
+   3170387000,
+   2314448592,
+   2571462782,
+   722245873
+  ],
+  "spans": [
+   {
+    "category": "person",
+    "start": 6,
+    "end": 18,
+    "value": "Ahmet Yılmaz",
+    "baseScore": 1
+   }
+  ]
+ },
+ {
+  "text": "Cognipeer Teknoloji A.Ş.'deki toplantı İstanbul'da yapıldı.",
+  "tokens": [
+   "Cognipeer",
+   "Teknoloji",
+   "A",
+   ".",
+   "Ş",
+   ".",
+   "'",
+   "deki",
+   "toplantı",
+   "İstanbul",
+   "'",
+   "da",
+   "yapıldı",
+   "."
+  ],
+  "hashes": [
+   2592976317,
+   256379512,
+   3826002220,
+   722245873,
+   1888444237,
+   722245873,
+   571247302,
+   2364405030,
+   1312161762,
+   1059843399,
+   571247302,
+   1478281302,
+   2028908085,
+   722245873
+  ],
+  "spans": [
+   {
+    "category": "organization",
+    "start": 0,
+    "end": 24,
+    "value": "Cognipeer Teknoloji A.Ş.",
+    "baseScore": 1
+   },
+   {
+    "category": "location",
+    "start": 39,
+    "end": 47,
+    "value": "İstanbul",
+    "baseScore": 1
+   }
+  ]
+ },
+ {
+  "text": "AYŞE KAYA ve mehmet demir aynı forma imza attı.",
+  "tokens": [
+   "AYŞE",
+   "KAYA",
+   "ve",
+   "mehmet",
+   "demir",
+   "aynı",
+   "forma",
+   "imza",
+   "attı",
+   "."
+  ],
+  "hashes": [
+   3112766498,
+   1251578203,
+   1212796612,
+   1872418113,
+   3433001066,
+   667670316,
+   1908506834,
+   2565542054,
+   3070035251,
+   722245873
+  ],
+  "spans": [
+   {
+    "category": "person",
+    "start": 0,
+    "end": 9,
+    "value": "AYŞE KAYA",
+    "baseScore": 0.9881
+   },
+   {
+    "category": "person",
+    "start": 13,
+    "end": 25,
+    "value": "mehmet demir",
+    "baseScore": 0.9996
+   }
+  ]
+ },
+ {
+  "text": "ISTANBUL ve İSTANBUL aynı şehirdir, ıspanak ise sebzedir.",
+  "tokens": [
+   "ISTANBUL",
+   "ve",
+   "İSTANBUL",
+   "aynı",
+   "şehirdir",
+   ",",
+   "ıspanak",
+   "ise",
+   "sebzedir",
+   "."
+  ],
+  "hashes": [
+   3056492353,
+   1212796612,
+   1059843399,
+   667670316,
+   4028966410,
+   688690635,
+   4216633010,
+   2466893136,
+   2062649167,
+   722245873
+  ],
+  "spans": [
+   {
+    "category": "location",
+    "start": 0,
+    "end": 8,
+    "value": "ISTANBUL",
+    "baseScore": 0.9075
+   },
+   {
+    "category": "location",
+    "start": 12,
+    "end": 20,
+    "value": "İSTANBUL",
+    "baseScore": 0.9996
+   }
+  ]
+ },
+ {
+  "text": "deniz çok soğuktu ama Deniz Kaya yüzmeye devam etti.",
+  "tokens": [
+   "deniz",
+   "çok",
+   "soğuktu",
+   "ama",
+   "Deniz",
+   "Kaya",
+   "yüzmeye",
+   "devam",
+   "etti",
+   "."
+  ],
+  "hashes": [
+   2159474487,
+   2119515729,
+   3882783117,
+   740798902,
+   2159474487,
+   1251578203,
+   4231472587,
+   3570927934,
+   680833507,
+   722245873
+  ],
+  "spans": [
+   {
+    "category": "person",
+    "start": 22,
+    "end": 32,
+    "value": "Deniz Kaya",
+    "baseScore": 0.9999
+   }
+  ]
+ },
+ {
+  "text": "Can sıkıntısından Can Öztürk ile konuştum.",
+  "tokens": [
+   "Can",
+   "sıkıntısından",
+   "Can",
+   "Öztürk",
+   "ile",
+   "konuştum",
+   "."
+  ],
+  "hashes": [
+   4034148709,
+   1788733575,
+   4034148709,
+   2741367426,
+   2732819111,
+   1035294500,
+   722245873
+  ],
+  "spans": [
+   {
+    "category": "person",
+    "start": 18,
+    "end": 28,
+    "value": "Can Öztürk",
+    "baseScore": 1
+   }
+  ]
+ },
+ {
+  "text": "O'Brien'ın raporu Acme Holdings Ltd.'e gönderildi.",
+  "tokens": [
+   "O",
+   "'",
+   "Brien",
+   "'",
+   "ın",
+   "raporu",
+   "Acme",
+   "Holdings",
+   "Ltd",
+   ".",
+   "'",
+   "e",
+   "gönderildi",
+   "."
+  ],
+  "hashes": [
+   3926667934,
+   571247302,
+   3922331191,
+   571247302,
+   3170387000,
+   91027108,
+   1174237615,
+   1805900441,
+   1049900459,
+   722245873,
+   571247302,
+   3758891744,
+   251535320,
+   722245873
+  ],
+  "spans": [
+   {
+    "category": "person",
+    "start": 2,
+    "end": 7,
+    "value": "Brien",
+    "baseScore": 0.9918
+   },
+   {
+    "category": "organization",
+    "start": 18,
+    "end": 36,
+    "value": "Acme Holdings Ltd.",
+    "baseScore": 0.9992
+   }
+  ]
+ },
+ {
+  "text": "John Carter emailed sarah.lee@example.com from Denver.",
+  "tokens": [
+   "John",
+   "Carter",
+   "emailed",
+   "sarah",
+   ".",
+   "lee",
+   "@",
+   "example",
+   ".",
+   "com",
+   "from",
+   "Denver",
+   "."
+  ],
+  "hashes": [
+   3877678364,
+   2764396356,
+   1587614278,
+   1138725320,
+   722245873,
+   1097526365,
+   3305896031,
+   2347908769,
+   722245873,
+   4052603614,
+   2513272949,
+   238637729,
+   722245873
+  ],
+  "spans": [
+   {
+    "category": "person",
+    "start": 0,
+    "end": 11,
+    "value": "John Carter",
+    "baseScore": 0.9994
+   },
+   {
+    "category": "email",
+    "start": 20,
+    "end": 41,
+    "value": "sarah.lee@example.com",
+    "baseScore": 0.9999
+   },
+   {
+    "category": "location",
+    "start": 47,
+    "end": 53,
+    "value": "Denver",
+    "baseScore": 0.9999
+   }
+  ]
+ },
+ {
+  "text": "TCKN 10000000146 ve IBAN TR33 0006 1005 1978 6457 8413 26 kayıtlıdır.",
+  "tokens": [
+   "TCKN",
+   "10000000146",
+   "ve",
+   "IBAN",
+   "TR33",
+   "0006",
+   "1005",
+   "1978",
+   "6457",
+   "8413",
+   "26",
+   "kayıtlıdır",
+   "."
+  ],
+  "hashes": [
+   940545293,
+   3124734101,
+   1212796612,
+   910154971,
+   386195865,
+   2951596387,
+   530040331,
+   390698720,
+   2815422867,
+   2455697025,
+   2347931225,
+   4243414963,
+   722245873
+  ],
+  "spans": [
+   {
+    "category": "id",
+    "start": 5,
+    "end": 16,
+    "value": "10000000146",
+    "baseScore": 0.9676
+   },
+   {
+    "category": "fin",
+    "start": 25,
+    "end": 57,
+    "value": "TR33 0006 1005 1978 6457 8413 26",
+    "baseScore": 1
+   }
+  ]
+ },
+ {
+  "text": "Sipariş A123456 için kargo 0532 123 45 67 numarasına bildirildi.",
+  "tokens": [
+   "Sipariş",
+   "A123456",
+   "için",
+   "kargo",
+   "0532",
+   "123",
+   "45",
+   "67",
+   "numarasına",
+   "bildirildi",
+   "."
+  ],
+  "hashes": [
+   1788634563,
+   3754609755,
+   999328553,
+   2233716719,
+   2462766543,
+   1916298011,
+   2363723106,
+   451471898,
+   151880250,
+   4055520137,
+   722245873
+  ],
+  "spans": []
+ },
+ {
+  "text": "Müşteri 🙂 Zeynep Şahin ankara şubesine geldi.",
+  "tokens": [
+   "Müşteri",
+   "🙂",
+   "Zeynep",
+   "Şahin",
+   "ankara",
+   "şubesine",
+   "geldi",
+   "."
+  ],
+  "hashes": [
+   3059266149,
+   1470331467,
+   1616440482,
+   1873225787,
+   3412609091,
+   987109684,
+   3202071208,
+   722245873
+  ],
+  "spans": [
+   {
+    "category": "person",
+    "start": 8,
+    "end": 10,
+    "value": "🙂",
+    "baseScore": 0.9249
+   },
+   {
+    "category": "person",
+    "start": 11,
+    "end": 23,
+    "value": "Zeynep Şahin",
+    "baseScore": 0.9411
+   },
+   {
+    "category": "location",
+    "start": 24,
+    "end": 30,
+    "value": "ankara",
+    "baseScore": 0.9946
+   }
+  ]
+ },
+ {
+  "text": "Ltd. Şti. ifadesi tek başına bir şirket adı değildir.",
+  "tokens": [
+   "Ltd",
+   ".",
+   "Şti",
+   ".",
+   "ifadesi",
+   "tek",
+   "başına",
+   "bir",
+   "şirket",
+   "adı",
+   "değildir",
+   "."
+  ],
+  "hashes": [
+   1049900459,
+   722245873,
+   3382795414,
+   722245873,
+   848480062,
+   3120689051,
+   4061012906,
+   1724574626,
+   3402701010,
+   2160411967,
+   4069445513,
+   722245873
+  ],
+  "spans": [
+   {
+    "category": "organization",
+    "start": 0,
+    "end": 9,
+    "value": "Ltd. Şti.",
+    "baseScore": 0.9999
+   }
+  ]
+ },
+ {
+  "text": "   ",
+  "tokens": [],
+  "hashes": [],
+  "spans": []
+ },
+ {
+  "text": "x",
+  "tokens": [
+   "x"
+  ],
+  "hashes": [
+   4245442695
+  ],
+  "spans": []
+ },
+ {
+  "text": "Mehmet Demir, Ayşe Kaya ve Ali Vural toplantıdaydı.",
+  "tokens": [
+   "Mehmet",
+   "Demir",
+   ",",
+   "Ayşe",
+   "Kaya",
+   "ve",
+   "Ali",
+   "Vural",
+   "toplantıdaydı",
+   "."
+  ],
+  "hashes": [
+   1872418113,
+   3433001066,
+   688690635,
+   3112766498,
+   1251578203,
+   1212796612,
+   270878475,
+   2181135327,
+   123474587,
+   722245873
+  ],
+  "spans": [
+   {
+    "category": "person",
+    "start": 0,
+    "end": 12,
+    "value": "Mehmet Demir",
+    "baseScore": 0.9996
+   },
+   {
+    "category": "person",
+    "start": 14,
+    "end": 23,
+    "value": "Ayşe Kaya",
+    "baseScore": 0.999
+   },
+   {
+    "category": "person",
+    "start": 27,
+    "end": 36,
+    "value": "Ali Vural",
+    "baseScore": 0.9996
+   }
+  ]
+ },
+ {
+  "text": "Kızılay Mahallesi Atatürk Caddesi No:12 Daire:4 Çankaya/Ankara",
+  "tokens": [
+   "Kızılay",
+   "Mahallesi",
+   "Atatürk",
+   "Caddesi",
+   "No",
+   ":",
+   "12",
+   "Daire",
+   ":",
+   "4",
+   "Çankaya",
+   "/",
+   "Ankara"
+  ],
+  "hashes": [
+   641037008,
+   708805287,
+   731732225,
+   3114571316,
+   1647734778,
+   1057798253,
+   501951850,
+   3800641336,
+   1057798253,
+   822911587,
+   1215969546,
+   705468254,
+   3412609091
+  ],
+  "spans": [
+   {
+    "category": "location",
+    "start": 0,
+    "end": 62,
+    "value": "Kızılay Mahallesi Atatürk Caddesi No:12 Daire:4 Çankaya/Ankara",
+    "baseScore": 1
+   }
+  ]
+ },
+ {
+  "text": "THE QUICK BROWN FOX JUMPED OVER ACME CORPORATION IN LONDON.",
+  "tokens": [
+   "THE",
+   "QUICK",
+   "BROWN",
+   "FOX",
+   "JUMPED",
+   "OVER",
+   "ACME",
+   "CORPORATION",
+   "IN",
+   "LONDON",
+   "."
+  ],
+  "hashes": [
+   3020861980,
+   3739466314,
+   817772335,
+   3069416270,
+   399945556,
+   838226447,
+   1174237615,
+   2595763307,
+   3170387000,
+   1882950431,
+   722245873
+  ],
+  "spans": [
+   {
+    "category": "location",
+    "start": 4,
+    "end": 9,
+    "value": "QUICK",
+    "baseScore": 0.7753
+   },
+   {
+    "category": "person",
+    "start": 10,
+    "end": 19,
+    "value": "BROWN FOX",
+    "baseScore": 0.9998
+   },
+   {
+    "category": "organization",
+    "start": 32,
+    "end": 48,
+    "value": "ACME CORPORATION",
+    "baseScore": 0.9978
+   },
+   {
+    "category": "location",
+    "start": 52,
+    "end": 58,
+    "value": "LONDON",
+    "baseScore": 0.9994
+   }
+  ]
+ },
+ {
+  "text": "yıldız yıldızlı bir gecede Yıldız Teknik Üniversitesi ne gitti",
+  "tokens": [
+   "yıldız",
+   "yıldızlı",
+   "bir",
+   "gecede",
+   "Yıldız",
+   "Teknik",
+   "Üniversitesi",
+   "ne",
+   "gitti"
+  ],
+  "hashes": [
+   1527256282,
+   1774789177,
+   1724574626,
+   2397997214,
+   1527256282,
+   1454430363,
+   364562187,
+   1479958588,
+   3429609004
+  ],
+  "spans": [
+   {
+    "category": "person",
+    "start": 0,
+    "end": 6,
+    "value": "yıldız",
+    "baseScore": 0.7501
+   },
+   {
+    "category": "organization",
+    "start": 27,
+    "end": 53,
+    "value": "Yıldız Teknik Üniversitesi",
+    "baseScore": 0.9996
+   }
+  ]
+ }
+]

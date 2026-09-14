@@ -1,0 +1,26 @@
+{
+  "name": "@cognipeer/pii",
+  "version": "0.1.0",
+  "description": "Offline PII detection for Turkish and English -- regex + checksum + a built-in gazetteer, plus an optional bundled 0.7 MB char-CNN NER model. CPU-only, no network calls.",
+  "license": "MIT",
+  "main": "src/index.js",
+  "files": [
+    "src",
+    "model",
+    "data",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/run.js test/ner.js test/verify.js test/parity.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cognipeer/pii"
+  },
+  "optionalDependencies": {
+    "onnxruntime-node": "^1.24.0"
+  }
+}

@@ -1,6 +1,6 @@
 # Benchmark
 
-Headline numbers for the shipped model (v9, 2026-09-14).
+Headline numbers for the shipped model (v10, 2026-09-25).
 This is a numbers-only summary: no example text, no false-positive rows, no
 dataset excerpts -- see [`metrics.json`](metrics.json) in this directory for
 the same numbers as data. Evaluation harness internals and per-category
@@ -13,11 +13,11 @@ noted.
 
 | Suite | `pattern` alone | `pattern+dictionary+ner` | `pattern+ner-verified` |
 |---|---:|---:|---:|
-| Identifier probes, F1 | 0.795 | -- | 0.942 |
-| Held-out Turkish (same synthetic distribution as training), strict span F1 | -- | -- | 0.936 |
-| Turkish homonym minimal-pair challenge, strict F1 | -- | -- | 0.818 |
-| External CC0 Turkish PII benchmark, all-types recall | -- | -- | 0.888 |
-| External CC0 Turkish PII benchmark, PER/ORG/LOC recall | -- | -- | 0.860 |
+| Identifier probes, F1 | 0.795 | -- | 0.934 |
+| Held-out Turkish (same synthetic distribution as training), strict span F1 | -- | -- | 0.934 |
+| Turkish homonym minimal-pair challenge, strict F1 | -- | -- | 0.823 |
+| External CC0 Turkish PII benchmark, all-types recall | -- | -- | 0.884 |
+| External CC0 Turkish PII benchmark, PER/ORG/LOC recall | -- | -- | 0.852 |
 
 "External CC0 Turkish PII benchmark" is a third-party, CC0-licensed Turkish
 PII dataset never used in training, scored per the categories it defines.
@@ -32,12 +32,12 @@ numbers, so this package's score is not graded on its own curve:
 
 | Benchmark | This package (verified) | Reference systems |
 |---|---:|---|
-| Turkish homonym minimal-pair challenge, strict F1 | 0.818 | `akdeniz27` Turkish BERT NER: 0.773 |
-| External CC0 Turkish PII benchmark, PER/ORG/LOC recall | 0.860 | `akdeniz27` Turkish BERT NER: 0.871 |
-| External CC0 Turkish PII benchmark, spans, strict F1 | 0.391 | `akdeniz27` Turkish BERT NER: 0.253 |
-| English Text Anonymization Benchmark, strict span F1 | 0.362 | BERT 0.262 / Presidio 0.209 / spaCy 0.210 |
-| English Text Anonymization Benchmark, official token recall | 0.649 | fine-tuned RoBERTa (published TAB baseline): 0.906 |
-| English Text Anonymization Benchmark, official token precision | 0.591 | -- |
+| Turkish homonym minimal-pair challenge, strict F1 | 0.823 | `akdeniz27` Turkish BERT NER: 0.773 |
+| External CC0 Turkish PII benchmark, PER/ORG/LOC recall | 0.852 | `akdeniz27` Turkish BERT NER: 0.871 |
+| External CC0 Turkish PII benchmark, spans, strict F1 | 0.359 | `akdeniz27` Turkish BERT NER: 0.253 |
+| English Text Anonymization Benchmark, strict span F1 | 0.409 | BERT 0.262 / Presidio 0.209 / spaCy 0.210 |
+| English Text Anonymization Benchmark, official token recall | 0.682 | fine-tuned RoBERTa (published TAB baseline): 0.906 |
+| English Text Anonymization Benchmark, official token precision | 0.593 | -- |
 
 `akdeniz27/bert-base-turkish-cased-ner` is a 441 MB fine-tuned Turkish BERT
 NER model; Presidio and spaCy are Microsoft Presidio and bare spaCy NER on
@@ -55,8 +55,8 @@ Single-call latency, CPU, one thread, p50 milliseconds:
 | Mode | p50 (ms) |
 |---|---:|
 | `pattern` | well under 0.1 |
-| `pattern+dictionary+ner` | 0.69 |
-| `pattern+ner-verified` | 0.74 |
+| `pattern+dictionary+ner` | 0.84 |
+| `pattern+ner-verified` | 0.79 |
 
 ## Model
 

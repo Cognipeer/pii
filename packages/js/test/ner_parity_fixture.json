@@ -78,7 +78,7 @@
     "start": 39,
     "end": 47,
     "value": "İstanbul",
-    "baseScore": 1
+    "baseScore": 0.9999
    }
   ]
  },
@@ -114,14 +114,14 @@
     "start": 0,
     "end": 9,
     "value": "AYŞE KAYA",
-    "baseScore": 0.9881
+    "baseScore": 0.9808
    },
    {
     "category": "person",
     "start": 13,
     "end": 25,
     "value": "mehmet demir",
-    "baseScore": 0.9996
+    "baseScore": 0.9999
    }
   ]
  },
@@ -157,14 +157,14 @@
     "start": 0,
     "end": 8,
     "value": "ISTANBUL",
-    "baseScore": 0.9075
+    "baseScore": 0.9812
    },
    {
     "category": "location",
     "start": 12,
     "end": 20,
     "value": "İSTANBUL",
-    "baseScore": 0.9996
+    "baseScore": 0.9995
    }
   ]
  },
@@ -200,7 +200,7 @@
     "start": 22,
     "end": 32,
     "value": "Deniz Kaya",
-    "baseScore": 0.9999
+    "baseScore": 0.9997
    }
   ]
  },
@@ -230,7 +230,7 @@
     "start": 18,
     "end": 28,
     "value": "Can Öztürk",
-    "baseScore": 1
+    "baseScore": 0.9997
    }
   ]
  },
@@ -274,14 +274,14 @@
     "start": 2,
     "end": 7,
     "value": "Brien",
-    "baseScore": 0.9918
+    "baseScore": 0.9982
    },
    {
     "category": "organization",
     "start": 18,
     "end": 36,
     "value": "Acme Holdings Ltd.",
-    "baseScore": 0.9992
+    "baseScore": 0.9998
    }
   ]
  },
@@ -323,21 +323,21 @@
     "start": 0,
     "end": 11,
     "value": "John Carter",
-    "baseScore": 0.9994
+    "baseScore": 0.9987
    },
    {
     "category": "email",
     "start": 20,
     "end": 41,
     "value": "sarah.lee@example.com",
-    "baseScore": 0.9999
+    "baseScore": 0.9981
    },
    {
     "category": "location",
     "start": 47,
     "end": 53,
     "value": "Denver",
-    "baseScore": 0.9999
+    "baseScore": 0.9997
    }
   ]
  },
@@ -379,7 +379,7 @@
     "start": 5,
     "end": 16,
     "value": "10000000146",
-    "baseScore": 0.9676
+    "baseScore": 0.9982
    },
    {
     "category": "fin",
@@ -418,7 +418,22 @@
    4055520137,
    722245873
   ],
-  "spans": []
+  "spans": [
+   {
+    "category": "phone",
+    "start": 27,
+    "end": 31,
+    "value": "0532",
+    "baseScore": 0.8817
+   },
+   {
+    "category": "phone",
+    "start": 36,
+    "end": 38,
+    "value": "45",
+    "baseScore": 0.6982
+   }
+  ]
  },
  {
   "text": "Müşteri 🙂 Zeynep Şahin ankara şubesine geldi.",
@@ -448,21 +463,21 @@
     "start": 8,
     "end": 10,
     "value": "🙂",
-    "baseScore": 0.9249
+    "baseScore": 0.9999
    },
    {
     "category": "person",
     "start": 11,
     "end": 23,
     "value": "Zeynep Şahin",
-    "baseScore": 0.9411
+    "baseScore": 0.9835
    },
    {
     "category": "location",
     "start": 24,
     "end": 30,
     "value": "ankara",
-    "baseScore": 0.9946
+    "baseScore": 0.9971
    }
   ]
  },
@@ -502,7 +517,7 @@
     "start": 0,
     "end": 9,
     "value": "Ltd. Şti.",
-    "baseScore": 0.9999
+    "baseScore": 0.9969
    }
   ]
  },
@@ -554,21 +569,21 @@
     "start": 0,
     "end": 12,
     "value": "Mehmet Demir",
-    "baseScore": 0.9996
+    "baseScore": 0.9997
    },
    {
     "category": "person",
     "start": 14,
     "end": 23,
     "value": "Ayşe Kaya",
-    "baseScore": 0.999
+    "baseScore": 0.9991
    },
    {
     "category": "person",
     "start": 27,
     "end": 36,
     "value": "Ali Vural",
-    "baseScore": 0.9996
+    "baseScore": 0.9997
    }
   ]
  },
@@ -644,25 +659,25 @@
   ],
   "spans": [
    {
-    "category": "location",
+    "category": "organization",
     "start": 4,
-    "end": 9,
-    "value": "QUICK",
-    "baseScore": 0.7753
+    "end": 15,
+    "value": "QUICK BROWN",
+    "baseScore": 0.8735
    },
    {
     "category": "person",
-    "start": 10,
+    "start": 16,
     "end": 19,
-    "value": "BROWN FOX",
-    "baseScore": 0.9998
+    "value": "FOX",
+    "baseScore": 0.9001
    },
    {
     "category": "organization",
     "start": 32,
     "end": 48,
     "value": "ACME CORPORATION",
-    "baseScore": 0.9978
+    "baseScore": 0.9812
    },
    {
     "category": "location",
@@ -699,18 +714,11 @@
   ],
   "spans": [
    {
-    "category": "person",
-    "start": 0,
-    "end": 6,
-    "value": "yıldız",
-    "baseScore": 0.7501
-   },
-   {
     "category": "organization",
     "start": 27,
     "end": 53,
     "value": "Yıldız Teknik Üniversitesi",
-    "baseScore": 0.9996
+    "baseScore": 0.9999
    }
   ]
  }

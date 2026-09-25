@@ -1,0 +1,26 @@
+{
+ "labels": [
+  "O",
+  "B-PER",
+  "I-PER",
+  "B-ORG",
+  "I-ORG",
+  "B-LOC",
+  "I-LOC",
+  "B-PHONE",
+  "I-PHONE",
+  "B-EMAIL",
+  "I-EMAIL",
+  "B-ID",
+  "I-ID",
+  "B-FIN",
+  "I-FIN"
+ ],
+ "char_vocab": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789çğıöşüÇĞİÖŞÜâîûÂÎÛáàäéèêëíìïóòôñúùûýÁÀÄÉÈÊËÍÌÏÓÒÔÑÚÙÝ .,;:!?'\"`´’‘“”-–—_/\\|()[]{}<>@#$%^&*+=~",
+ "max_word_len": 16,
+ "hash_buckets": 16384,
+ "n_shape": 16,
+ "max_tokens": 160,
+ "quantized": true,
+ "params": 753703
+}

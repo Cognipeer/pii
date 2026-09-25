@@ -1,0 +1,64 @@
+Cognipeer PII
+
+The model shipped in this package was trained on a corpus assembled from the
+third-party datasets listed below, plus synthetic text generated for this
+project. Several of the datasets' licences require attribution; this file
+provides it. The datasets themselves are not redistributed -- this repository
+ships trained model weights, not training data.
+
+------------------------------------------------------------------------
+
+TRAINING DATA
+
+Wismut/nym-pii-multilingual-data
+    what: form- and record-shaped PII text, Turkish and English
+    licence: MIT
+    upstream: https://huggingface.co/datasets/Wismut/nym-pii-multilingual-data
+
+BTX24/turkish-privacy-pii-ner
+    what: Turkish PII sentences with character-level person and address spans
+    licence: CC BY 4.0
+    upstream: https://huggingface.co/datasets/BTX24/turkish-privacy-pii-ner
+
+nvidia/Nemotron-PII (train split only)
+    what: English PII-annotated text
+    licence: CC BY 4.0
+    upstream: https://huggingface.co/datasets/nvidia/Nemotron-PII
+    note: only the TRAIN split was used for training. The TEST split is used
+    for evaluation only (see below) and is likewise not redistributed.
+
+Synthetic text
+    what: LLM-generated templates, minimal pairs, and natural-language
+    examples used to cover business/support-domain text and identifier
+    contexts that the public datasets above do not represent
+    generated with: an Azure OpenAI model (internally named "gpt-5.6-luna"),
+    called under our own Azure account
+    licence: none needed -- generated for and owned by this project
+
+------------------------------------------------------------------------
+
+EVALUATION DATA (never used in training, never redistributed)
+
+cagrigungor/turkish-pii-masking-benchmark
+    what: adversarial Turkish PII benchmark (suffix-attached PII, ALL-CAPS,
+    look-alike negatives)
+    licence: CC0
+    upstream: https://huggingface.co/datasets/cagrigungor/turkish-pii-masking-benchmark
+    use: held out as an external, never-trained-on evaluation set
+
+Text Anonymization Benchmark (TAB)
+    what: anonymised English court judgments (European Court of Human
+    Rights), scored with the benchmark's own evaluator
+    licence: MIT
+    upstream: Pilán, Lison, Øvrelid, Papadopoulou, Sánchez & Batet,
+    "The Text Anonymization Benchmark", Computational Linguistics 48(4), 2022
+    use: held out as an external, never-trained-on evaluation set
+
+nvidia/Nemotron-PII (test split)
+    see TRAINING DATA above -- the test split is evaluation-only.
+
+------------------------------------------------------------------------
+
+None of the above datasets are vendored in this repository. Training data
+and training code are not published here; see the top-level README and
+MODEL_CARD.md for what the model was built from and how it was evaluated.

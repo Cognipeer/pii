@@ -197,12 +197,12 @@ FIN, trained specifically so this judging is real rather than a no-op (see
   `pattern+dictionary+ner`, with a `degraded: ["ner-verify: ..."]` note.
 
 **Recommendation for Turkish production use: `pattern+ner-verified`.** It has
-the best identifier precision of any mode (F1 0.942 on a
+the best identifier precision of any mode (F1 0.934 on a
 held-out identifier probe set, against 0.795 for the
 pattern tier alone) and the best all-types recall on an external Turkish PII
-benchmark (0.888), for a latency cost of roughly
-**0.74 ms p50** per call versus
-**0.69 ms** for `pattern+dictionary+ner` and well
+benchmark (0.884), for a latency cost of roughly
+**0.79 ms p50** per call versus
+**0.84 ms** for `pattern+dictionary+ner` and well
 under 0.1 ms for the zero-dependency `pattern` tier alone.
 `pattern+dictionary+ner` remains the right choice only if you specifically
 want the CNN's candidates to add recall and never subtract it -- e.g. a
@@ -259,12 +259,12 @@ trained and evaluated on.
 
 | Benchmark | This package (`pattern+ner-verified`) | Reference |
 |---|---:|---|
-| Turkish held-out (same synthetic distribution as training), strict span F1 | 0.936 | -- |
-| Turkish homonym minimal-pair challenge, strict F1 | 0.818 | `akdeniz27` Turkish BERT NER: 0.773 |
-| External CC0 Turkish PII benchmark, all-types recall | 0.888 | -- |
-| External CC0 Turkish PII benchmark, PER/ORG/LOC recall | 0.860 | `akdeniz27` Turkish BERT NER: 0.871 |
-| English Text Anonymization Benchmark, strict span F1 | 0.362 | BERT 0.262 / Presidio 0.209 / spaCy 0.210 |
-| English Text Anonymization Benchmark, official token recall | 0.649 | fine-tuned RoBERTa (published baseline): 0.906 |
+| Turkish held-out (same synthetic distribution as training), strict span F1 | 0.934 | -- |
+| Turkish homonym minimal-pair challenge, strict F1 | 0.823 | `akdeniz27` Turkish BERT NER: 0.773 |
+| External CC0 Turkish PII benchmark, all-types recall | 0.884 | -- |
+| External CC0 Turkish PII benchmark, PER/ORG/LOC recall | 0.852 | `akdeniz27` Turkish BERT NER: 0.871 |
+| English Text Anonymization Benchmark, strict span F1 | 0.409 | BERT 0.262 / Presidio 0.209 / spaCy 0.210 |
+| English Text Anonymization Benchmark, official token recall | 0.682 | fine-tuned RoBERTa (published baseline): 0.906 |
 
 **This package comes off worse on the Text Anonymization Benchmark than on
 our own tests, on purpose left in.** TAB scores against a much wider

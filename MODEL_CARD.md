@@ -1,6 +1,6 @@
 # Model card: the bundled NER tagger
 
-Shipped model: **v9** (2026-09-14) -- 753,703
+Shipped model: **v10** (2026-09-25) -- 753,703
 parameters, 15 BIO labels, int8 (Gather-only) 1.45
 MB. This tagger is the L3 tier described in the top-level README; L1 (regex +
 checksum) and L2 (the built-in Turkish gazetteer) need no model at all.
@@ -124,16 +124,16 @@ methodology and per-category tables: [`BENCHMARK.md`](BENCHMARK.md).
 
 | Metric | Value |
 |---|---:|
-| Held-out Turkish (same synthetic distribution as training), strict span F1 | 0.936 |
-| Turkish homonym minimal-pair challenge, strict F1 | 0.818 |
-| External CC0 Turkish PII benchmark, all-types recall | 0.888 |
-| External CC0 Turkish PII benchmark, PER/ORG/LOC recall | 0.860 |
-| Identifier probe suite, F1 (`pattern+ner-verified`) | 0.942 |
+| Held-out Turkish (same synthetic distribution as training), strict span F1 | 0.934 |
+| Turkish homonym minimal-pair challenge, strict F1 | 0.823 |
+| External CC0 Turkish PII benchmark, all-types recall | 0.884 |
+| External CC0 Turkish PII benchmark, PER/ORG/LOC recall | 0.852 |
+| Identifier probe suite, F1 (`pattern+ner-verified`) | 0.934 |
 | Identifier probe suite, F1 (`pattern` tier alone) | 0.795 |
-| English Text Anonymization Benchmark, strict span F1 | 0.362 |
-| English Text Anonymization Benchmark, official token recall / precision | 0.649 / 0.591 |
-| Single-call latency, p50 (`pattern+ner-verified`) | 0.74 ms |
-| Single-call latency, p50 (`pattern+dictionary+ner`) | 0.69 ms |
+| English Text Anonymization Benchmark, strict span F1 | 0.409 |
+| English Text Anonymization Benchmark, official token recall / precision | 0.682 / 0.593 |
+| Single-call latency, p50 (`pattern+ner-verified`) | 0.79 ms |
+| Single-call latency, p50 (`pattern+dictionary+ner`) | 0.84 ms |
 
 ## Limitations and known gaps
 

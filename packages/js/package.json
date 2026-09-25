@@ -1,6 +1,6 @@
 {
   "name": "@cognipeer/pii",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Offline PII detection for Turkish and English -- regex + checksum + a built-in gazetteer, plus an optional bundled 0.7 MB char-CNN NER model. CPU-only, no network calls.",
   "license": "MIT",
   "main": "src/index.js",

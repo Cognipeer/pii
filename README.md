@@ -197,8 +197,8 @@ FIN, trained specifically so this judging is real rather than a no-op (see
   `pattern+dictionary+ner`, with a `degraded: ["ner-verify: ..."]` note.
 
 **Recommendation for Turkish production use: `pattern+ner-verified`.** It has
-the best identifier precision of any mode (F1 0.934 on a
-held-out identifier probe set, against 0.795 for the
+the best identifier precision of any mode (F1 0.920 on a
+held-out identifier probe set, against 0.768 for the
 pattern tier alone) and the best all-types recall on an external Turkish PII
 benchmark (0.884), for a latency cost of roughly
 **0.79 ms p50** per call versus

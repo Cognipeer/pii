@@ -89,6 +89,25 @@ function findContextWord(text, start, end, words) {
   return null;
 }
 
+/**
+ * `findContextWord` on word boundaries. A word must not start inside a
+ * longer token. A word of four characters or fewer must not end inside one
+ * either ("tc" in "etc" or "tcp"); a longer word may, so that "kimlik numara"
+ * still matches the suffixed "kimlik numaram" and "kimlik numarası".
+ */
+function findBoundedContextWord(text, start, end, words) {
+  if (!words || words.length === 0) return null;
+  const from = Math.max(0, start - CONTEXT_WINDOW);
+  const to = Math.min(text.length, end + CONTEXT_WINDOW);
+  const window = foldGeneral(`${text.slice(from, start)} ${text.slice(end, to)}`);
+  for (const word of words) {
+    const folded = foldGeneral(word).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const tail = word.length <= 4 ? '(?![\\p{L}\\p{N}])' : '';
+    if (new RegExp(`(?<![\\p{L}\\p{N}])${folded}${tail}`, 'u').test(window)) return word;
+  }
+  return null;
+}
+
 /** Apply the fixed context boost, capped below 1. */
 function applyContextBoost(base, matched) {
   if (!matched) return base;
@@ -111,4 +130,4 @@ function noisyOr(scores) {
 }
 
 module.exports = {
-  trimEntitySpan, CONTEXT_WINDOW, foldGeneral, findContextWord, applyContextBoost, noisyOr };
+  trimEntitySpan, CONTEXT_WINDOW, foldGeneral, findContextWord, findBoundedContextWord, applyContextBoost, noisyOr };

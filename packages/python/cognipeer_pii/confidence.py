@@ -5,6 +5,8 @@ dictionary). Pure functions -- no I/O. Ported 1:1 from
 
 from __future__ import annotations
 
+import re
+
 _TRIM_EDGE_CHARS = " \t'\u2019`\u00b4,;:!?\"()[]"
 _APOSTROPHE_CHARS = ("'", "\u2019", "\u00b4", "`")
 
@@ -82,6 +84,24 @@ def find_context_word(text: str, start: int, end: int, words):
     window = fold_general(text[frm:to])
     for word in words:
         if fold_general(word) in window:
+            return word
+    return None
+
+
+def find_bounded_context_word(text: str, start: int, end: int, words):
+    """`find_context_word` on word boundaries. A word must not start inside a
+    longer token. A word of four characters or fewer must not end inside one
+    either ("tc" in "etc" or "tcp"); a longer word may, so that "kimlik numara"
+    still matches the suffixed "kimlik numaram" and "kimlik numarası".
+    """
+    if not words:
+        return None
+    frm = max(0, start - CONTEXT_WINDOW)
+    to = min(len(text), end + CONTEXT_WINDOW)
+    window = fold_general(text[frm:start] + " " + text[end:to])
+    for word in words:
+        tail = r"(?![^\W_])" if len(word) <= 4 else ""
+        if re.search(r"(?<![^\W_])" + re.escape(fold_general(word)) + tail, window):
             return word
     return None
 

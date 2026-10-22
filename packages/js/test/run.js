@@ -29,6 +29,36 @@ test('detects a checksum-valid TCKN and rejects an invalid one', () => {
   assert.equal(bad.findings.length, 0);
 });
 
+test('a checksum-invalid bare TCKN with a TC context word is an unverified tc_kimlik', () => {
+  const opts = { categories: cats('tc_kimlik', 'phone', 'tr_phone'), languages: ['tr'] };
+  for (const text of ['TC numaram 22345678901 olan', "TCKN'si 12345678901", 'Vatandaşlık No: 57683610266']) {
+    const r = pii.detect(text, opts);
+    assert.equal(r.findings.length, 1, text);
+    assert.equal(r.findings[0].category, 'tc_kimlik', text);
+    assert.equal(r.findings[0].confidence, 0.6, text);
+    assert.equal(r.findings[0].evidence[0], 'checksum failed', text);
+  }
+  // A valid TCKN keeps its checksum score.
+  const valid = pii.detect('TC numaram 10000000146', opts);
+  assert.equal(valid.findings[0].confidence, 0.95);
+});
+
+test('a checksum-invalid bare 11-digit run without TC context is a phone, never dropped', () => {
+  const opts = { categories: cats('tc_kimlik', 'phone', 'tr_phone'), languages: ['tr'] };
+  // "etc"/"tcp" contain "tc" but are not the word "tc".
+  for (const text of ['sipariş no 22345678901 tamam', 'etc 22345678901', 'tcp 22345678901']) {
+    const r = pii.detect(text, opts);
+    assert.equal(r.findings.length, 1, text);
+    assert.equal(r.findings[0].category, 'phone', text);
+  }
+});
+
+test('only the bare form is an unverified tc_kimlik: a grouped invalid run is left to phone', () => {
+  const r = pii.detect('TC no 223 456 789 01', { categories: cats('tc_kimlik', 'phone'), languages: ['tr'] });
+  assert.equal(r.findings.length, 1);
+  assert.equal(r.findings[0].category, 'phone');
+});
+
 test('tr_vkn: low confidence without context, higher with "Vergi No"', () => {
   // 1234567899 passes the VKN checksum (see categories.js's validateVkn) for prefix 123456789
   const bare = pii.detect('sipariş no 1234567899 işlendi', { categories: cats('tr_vkn'), languages: ['tr'] });

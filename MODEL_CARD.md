@@ -128,8 +128,8 @@ methodology and per-category tables: [`BENCHMARK.md`](BENCHMARK.md).
 | Turkish homonym minimal-pair challenge, strict F1 | 0.823 |
 | External CC0 Turkish PII benchmark, all-types recall | 0.884 |
 | External CC0 Turkish PII benchmark, PER/ORG/LOC recall | 0.852 |
-| Identifier probe suite, F1 (`pattern+ner-verified`) | 0.934 |
-| Identifier probe suite, F1 (`pattern` tier alone) | 0.795 |
+| Identifier probe suite, F1 (`pattern+ner-verified`) | 0.920 |
+| Identifier probe suite, F1 (`pattern` tier alone) | 0.768 |
 | English Text Anonymization Benchmark, strict span F1 | 0.409 |
 | English Text Anonymization Benchmark, official token recall / precision | 0.682 / 0.593 |
 | Single-call latency, p50 (`pattern+ner-verified`) | 0.79 ms |

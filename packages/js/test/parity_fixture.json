@@ -878,6 +878,186 @@
     }
   },
   {
+    "id": "tckn-unverified-tc-word",
+    "text": "TC numaram 22345678901 olan",
+    "options": {
+      "categories": {
+        "tc_kimlik": true,
+        "phone": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "tc_kimlik",
+          "value": "22345678901",
+          "start": 11,
+          "end": 22,
+          "confidence": 0.6,
+          "detector": "pattern",
+          "replacement": "*******8901",
+          "block": false
+        }
+      ],
+      "outputText": "TC numaram 22345678901 olan",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "tckn-unverified-dotted-caps",
+    "text": "T.C. KİMLİK NUMARASI 29593156916 BULUNAMADI",
+    "options": {
+      "categories": {
+        "tc_kimlik": true,
+        "phone": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "tc_kimlik",
+          "value": "29593156916",
+          "start": 21,
+          "end": 32,
+          "confidence": 0.6,
+          "detector": "pattern",
+          "replacement": "*******6916",
+          "block": false
+        }
+      ],
+      "outputText": "T.C. KİMLİK NUMARASI 29593156916 BULUNAMADI",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "tckn-unverified-vatandaslik",
+    "text": "Vatandaşlık No: 57683610266",
+    "options": {
+      "categories": {
+        "tc_kimlik": true,
+        "phone": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "tc_kimlik",
+          "value": "57683610266",
+          "start": 16,
+          "end": 27,
+          "confidence": 0.6,
+          "detector": "pattern",
+          "replacement": "*******0266",
+          "block": false
+        }
+      ],
+      "outputText": "Vatandaşlık No: 57683610266",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "tckn-invalid-no-context-phone",
+    "text": "sipariş no 22345678901 tamam",
+    "options": {
+      "categories": {
+        "tc_kimlik": true,
+        "phone": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "phone",
+          "value": "22345678901",
+          "start": 11,
+          "end": 22,
+          "confidence": 0.5,
+          "detector": "pattern",
+          "replacement": "*******8901",
+          "block": false
+        }
+      ],
+      "outputText": "sipariş no 22345678901 tamam",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "tckn-invalid-etc-not-context",
+    "text": "etc 22345678901",
+    "options": {
+      "categories": {
+        "tc_kimlik": true,
+        "phone": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "phone",
+          "value": "22345678901",
+          "start": 4,
+          "end": 15,
+          "confidence": 0.5,
+          "detector": "pattern",
+          "replacement": "*******8901",
+          "block": false
+        }
+      ],
+      "outputText": "etc 22345678901",
+      "hasBlocking": false
+    }
+  },
+  {
+    "id": "tckn-invalid-grouped-phone",
+    "text": "TC no 223 456 789 01",
+    "options": {
+      "categories": {
+        "tc_kimlik": true,
+        "phone": true
+      },
+      "languages": [
+        "tr"
+      ]
+    },
+    "action": "detect",
+    "expected": {
+      "findings": [
+        {
+          "category": "phone",
+          "value": "223 456 789 01",
+          "start": 6,
+          "end": 20,
+          "confidence": 0.5,
+          "detector": "pattern",
+          "replacement": "**********9 01",
+          "block": false
+        }
+      ],
+      "outputText": "TC no 223 456 789 01",
+      "hasBlocking": false
+    }
+  },
+  {
     "id": "iban-dash-grouped",
     "text": "GB29-NWBK-6016-1331-9268-19",
     "options": {

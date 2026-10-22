@@ -9,9 +9,9 @@ import time
 from dataclasses import dataclass, field
 from typing import Any, Optional
 
-from .categories import PII_CATEGORIES, PII_CATEGORIES_BY_ID, MaskStrategy, filter_categories_by_languages, category_label, validate_luhn
+from .categories import PII_CATEGORIES, PII_CATEGORIES_BY_ID, MaskStrategy, filter_categories_by_languages, category_label, validate_luhn, TC_UNVERIFIED
 from .context_words import CONTEXT_WORDS
-from .confidence import find_context_word, apply_context_boost, noisy_or
+from .confidence import find_context_word, find_bounded_context_word, apply_context_boost, noisy_or
 from .dictionary import scan_dictionary
 from .regex_safe import exec_rule_bounded, explain_custom_pattern_error, DEFAULT_MAX_INPUT_CHARS, DEFAULT_MAX_MATCHES, DEFAULT_BUDGET_MS, MAX_PATTERN_SOURCE_CHARS
 from .spelled_digits import find_spelled_digit_candidates
@@ -244,17 +244,25 @@ def detect(text: str, config: Optional[dict] = None, action_mode: str = "detect"
     raw: list[dict] = []
 
     def push(c: _Compiled, value: str, start: int) -> None:
-        if c.validate and not c.validate(value):
-            return
         end = start + len(value)
-        replacement = _redact_replacement(c.category_id) if action_mode == "redact" else _build_replacement(value, c.mask, c.category_id)
-        context_word = find_context_word(text, start, end, CONTEXT_WORDS.get(c.category_id)) if context_boost_enabled else None
-        confidence = apply_context_boost(c.base_score, bool(context_word))
         evidence = []
-        if c.validate:
-            evidence.append("checksum/format validated")
-        if context_word:
-            evidence.append(f'context word "{context_word}"')
+        if c.validate and not c.validate(value):
+            # See `TC_UNVERIFIED`: the one validator failure that can still be a finding.
+            if c.category_id != "tc_kimlik" or not TC_UNVERIFIED["shape"].fullmatch(value):
+                return
+            tc_word = find_bounded_context_word(text, start, end, TC_UNVERIFIED["contextWords"])
+            if not tc_word:
+                return
+            confidence = TC_UNVERIFIED["score"]
+            evidence += ["checksum failed", f'context word "{tc_word}"']
+        else:
+            context_word = find_context_word(text, start, end, CONTEXT_WORDS.get(c.category_id)) if context_boost_enabled else None
+            confidence = apply_context_boost(c.base_score, bool(context_word))
+            if c.validate:
+                evidence.append("checksum/format validated")
+            if context_word:
+                evidence.append(f'context word "{context_word}"')
+        replacement = _redact_replacement(c.category_id) if action_mode == "redact" else _build_replacement(value, c.mask, c.category_id)
         raw.append({
             "category": c.category_id, "source": c.source, "severity": c.severity, "value": value,
             "start": start, "end": end, "label": c.label, "message": _format_message(c.label, locale),

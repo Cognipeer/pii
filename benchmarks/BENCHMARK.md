@@ -13,7 +13,7 @@ noted.
 
 | Suite | `pattern` alone | `pattern+dictionary+ner` | `pattern+ner-verified` |
 |---|---:|---:|---:|
-| Identifier probes, F1 | 0.795 | -- | 0.934 |
+| Identifier probes, F1 | 0.768 | -- | 0.920 |
 | Held-out Turkish (same synthetic distribution as training), strict span F1 | -- | -- | 0.934 |
 | Turkish homonym minimal-pair challenge, strict F1 | -- | -- | 0.823 |
 | External CC0 Turkish PII benchmark, all-types recall | -- | -- | 0.884 |
@@ -24,6 +24,13 @@ PII dataset never used in training, scored per the categories it defines.
 "Identifier probes" is a hand-written, independent probe suite (phone,
 email, national ID, IBAN/card) covering both true and look-alike
 non-PII numbers, also never used in training.
+
+The probe suite scores a checksum-invalid 11-digit TCKN as a look-alike, so
+a finding on one counts as a false positive. Since 0.1.3 the package reports
+these on purpose: as `tc_kimlik` (confidence 0.6, evidence 'checksum
+failed') when a TC context word is nearby, and as `phone` otherwise. A
+mistyped or test TCKN must not pass a guardrail unflagged. That choice
+accounts for the whole drop from 0.795 / 0.934 in 0.1.2.
 
 ## Against other published systems
 

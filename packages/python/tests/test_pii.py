@@ -32,6 +32,32 @@ def test_detects_a_checksum_valid_tckn_and_rejects_an_invalid_one():
     assert len(bad["findings"]) == 0
 
 
+def test_a_checksum_invalid_bare_tckn_with_a_tc_context_word_is_an_unverified_tc_kimlik():
+    c = cats("tc_kimlik", "phone", "tr_phone")
+    for text in ["TC numaram 22345678901 olan", "TCKN'si 12345678901", "Vatandaşlık No: 57683610266"]:
+        r = pii.detect(text, categories=c, languages=["tr"])
+        assert len(r["findings"]) == 1, text
+        assert r["findings"][0]["category"] == "tc_kimlik", text
+        assert r["findings"][0]["confidence"] == 0.6, text
+        assert r["findings"][0]["evidence"][0] == "checksum failed", text
+    valid = pii.detect("TC numaram 10000000146", categories=c, languages=["tr"])
+    assert valid["findings"][0]["confidence"] == 0.95
+
+
+def test_a_checksum_invalid_bare_11_digit_run_without_tc_context_is_a_phone_never_dropped():
+    c = cats("tc_kimlik", "phone", "tr_phone")
+    for text in ["sipariş no 22345678901 tamam", "etc 22345678901", "tcp 22345678901"]:
+        r = pii.detect(text, categories=c, languages=["tr"])
+        assert len(r["findings"]) == 1, text
+        assert r["findings"][0]["category"] == "phone", text
+
+
+def test_only_the_bare_form_is_an_unverified_tc_kimlik_a_grouped_invalid_run_is_left_to_phone():
+    r = pii.detect("TC no 223 456 789 01", categories=cats("tc_kimlik", "phone"), languages=["tr"])
+    assert len(r["findings"]) == 1
+    assert r["findings"][0]["category"] == "phone"
+
+
 def test_tr_vkn_low_confidence_without_context_higher_with_vergi_no():
     bare = pii.detect("sipariş no 1234567899 işlendi", categories=cats("tr_vkn"), languages=["tr"])
     assert len(bare["findings"]) == 1

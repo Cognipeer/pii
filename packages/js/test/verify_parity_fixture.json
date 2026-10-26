@@ -19,7 +19,15 @@
  },
  {
   "text": "Kimlik no 12345678901 doğrulanamadı.",
-  "findings": [],
+  "findings": [
+   {
+    "category": "tc_kimlik",
+    "value": "12345678901",
+    "start": 10,
+    "end": 21,
+    "confidence": 0.8
+   }
+  ],
   "degraded": []
  },
  {

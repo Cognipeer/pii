@@ -26,14 +26,13 @@ def validate_phone(value: str) -> bool:
     # before this guard existed.
     # Only IP-SHAPED dotted values though: "0552.832.01.90" is a Turkish mobile
     # written with dots, and the blanket three-dots rule was dropping it.
-    # A bare 11-digit run starting 2-9 is no country's written phone form: a
-    # Turkish number with its trunk 0 starts with 0, an international one
-    # carries + or 00, a NANP one with its country code starts with 1. It IS
-    # the shape of a checksum-invalid TCKN -- 3 of the look-alike false
-    # positives in a held-out identifier-probe set ("57683610266 numarasi
-    # hatali").
-    if re.fullmatch(r"\s*[2-9]\d{10}\s*", value):
-        return False
+    # A bare 11-digit run starting 2-9 is deliberately NOT rejected here. An
+    # earlier guard did reject it as "the shape of a checksum-invalid TCKN",
+    # but it also dropped real PII of the same shape. Measured on nym-pii, it
+    # missed 68.8% of 11-digit phone numbers written without a trunk 0 and
+    # 83.1% of 11-digit government IDs, and a mistyped TCKN went through a
+    # guardrail with no finding at all. Such a run is a `phone` finding again,
+    # unless `tc_kimlik` claims it first (see `TC_UNVERIFIED`).
     groups = value.strip().split(".")
     if (len(groups) >= 4 and all(re.fullmatch(r"\d{1,3}", g) for g in groups)
             and (len(groups) > 4 or all(int(g) <= 255 for g in groups))):
@@ -100,6 +99,27 @@ def validate_tc_kimlik(value: str) -> bool:
     if (c10 + 10) % 10 != n[9]:
         return False
     return sum(n[0:10]) % 10 == n[10]
+
+
+# A bare 11-digit run that FAILS `validate_tc_kimlik` is still reported as
+# `tc_kimlik` when a TC context word sits within `CONTEXT_WINDOW` of it ("TC
+# numaram 22345678901"). It gets a medium score and the evidence 'checksum
+# failed', so it never earns `checksumFloor`. A mistyped or test TCKN is still
+# a TCKN to the person who wrote it. Without a context word nothing is claimed
+# here, and `phone` picks the run up instead.
+#
+# Only the bare form: grouped 11-digit runs that fail the checksum are IPv4
+# addresses and account-number fragments on the external Turkish PII
+# benchmark ("115.93.253.254", "9478-5727128-953").
+#
+# The words are matched on a word boundary, unlike `find_context_word`'s
+# substring match, because "tc" alone is a substring of "etc" and "tcp".
+TC_UNVERIFIED = {
+    "shape": re.compile(r"[1-9]\d{10}"),
+    "score": 0.6,
+    "contextWords": ["tc", "t.c.", "tckn", "tc kimlik", "tc no", "kimlik no", "kimlik numara",
+                     "vatandaşlık no", "vatandaslik no", "nüfus cüzdanı", "nufus cuzdani"],
+}
 
 
 def validate_vkn(value: str) -> bool:

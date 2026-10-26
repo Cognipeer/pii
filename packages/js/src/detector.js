@@ -21,9 +21,10 @@ const {
   filterCategoriesByLanguages,
   categoryLabel,
   validateLuhn,
+  TC_UNVERIFIED,
 } = require('./categories');
 const { CONTEXT_WORDS } = require('./contextWords');
-const { findContextWord, applyContextBoost, noisyOr } = require('./confidence');
+const { findContextWord, findBoundedContextWord, applyContextBoost, noisyOr } = require('./confidence');
 const { scanDictionary } = require('./dictionary');
 const { findSpelledDigitCandidates } = require('./spelledDigits');
 const { execRuleBounded, explainCustomPatternError, DEFAULT_MAX_INPUT_CHARS, DEFAULT_MAX_MATCHES, DEFAULT_BUDGET_MS, MAX_PATTERN_SOURCE_CHARS } = require('./regexSafe');
@@ -251,14 +252,23 @@ function detect(text, config, actionMode) {
 
   const raw = [];
   const push = (c, value, start) => {
-    if (c.validate && !c.validate(value)) return;
     const end = start + value.length;
-    const replacement = actionMode === 'redact' ? redactReplacement(c.categoryId) : buildReplacement(value, c.mask, c.categoryId);
-    const contextWord = contextBoostEnabled ? findContextWord(text, start, end, CONTEXT_WORDS[c.categoryId]) : null;
-    const confidence = applyContextBoost(c.baseScore, !!contextWord);
+    let confidence;
     const evidence = [];
-    if (c.validate) evidence.push('checksum/format validated');
-    if (contextWord) evidence.push(`context word "${contextWord}"`);
+    if (c.validate && !c.validate(value)) {
+      // See `TC_UNVERIFIED`: the one validator failure that can still be a finding.
+      if (c.categoryId !== 'tc_kimlik' || !TC_UNVERIFIED.shape.test(value)) return;
+      const tcWord = findBoundedContextWord(text, start, end, TC_UNVERIFIED.contextWords);
+      if (!tcWord) return;
+      confidence = TC_UNVERIFIED.score;
+      evidence.push('checksum failed', `context word "${tcWord}"`);
+    } else {
+      const contextWord = contextBoostEnabled ? findContextWord(text, start, end, CONTEXT_WORDS[c.categoryId]) : null;
+      confidence = applyContextBoost(c.baseScore, !!contextWord);
+      if (c.validate) evidence.push('checksum/format validated');
+      if (contextWord) evidence.push(`context word "${contextWord}"`);
+    }
+    const replacement = actionMode === 'redact' ? redactReplacement(c.categoryId) : buildReplacement(value, c.mask, c.categoryId);
     raw.push({
       category: c.categoryId, source: c.source, severity: c.severity, value, start, end,
       label: c.label, message: formatMessage(c.label, locale), action: actionMode,

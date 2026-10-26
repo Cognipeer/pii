@@ -19,7 +19,7 @@ from typing import Optional
 from .categories import PII_CATEGORIES, PII_CATEGORIES_BY_ID, category_label, filter_categories_by_languages
 from . import detector as _core
 
-__version__ = "0.1.2"
+__version__ = "0.1.3"
 
 
 def build_default_categories() -> dict:

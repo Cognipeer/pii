@@ -18,7 +18,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from .aho_corasick import AhoCorasick, is_word_boundary_match, resolve_ac_overlaps
-from .confidence import fold_general, trim_entity_span
+from .confidence import fold_exact, trim_entity_span
 
 def _data_dir() -> Path:
     """Prefer the copy vendored inside the installed package; fall back to the
@@ -361,8 +361,9 @@ def scan_custom_phrases(text: str, phrases: list[dict]):
     ORIGINAL text. `phrases`: list of {"value": str, "categoryId": str, "severity"?: str}."""
     if not text or not phrases:
         return []
-    folded = fold_general(text)
-    ac = AhoCorasick([fold_general(p["value"]) for p in phrases])
+    # `fold_exact`, not `fold_general`: a caller's phrase keeps "ı" and "i" apart.
+    folded = fold_exact(text)
+    ac = AhoCorasick([fold_exact(p["value"]) for p in phrases])
     boundary_matches = [m for m in ac.search(folded) if is_word_boundary_match(text, m.start, m.end)]
     resolved = resolve_ac_overlaps(boundary_matches)
     out = []

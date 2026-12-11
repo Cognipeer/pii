@@ -31,4 +31,6 @@ const CONTEXT_WORDS = JSON.parse(
   fs.readFileSync(path.join(dataDir(), 'context_words.json'), 'utf-8'),
 );
 
-module.exports = { CONTEXT_WORDS };
+// `dataDir` is shared with spelledDigits.js, which loads its own table from
+// the same folder.
+module.exports = { CONTEXT_WORDS, dataDir };

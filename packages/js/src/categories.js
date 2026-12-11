@@ -18,6 +18,137 @@
 
 'use strict';
 
+// ── One regex dialect for both ports ────────────────────────────────────
+
+/**
+ * Letters the built-in patterns treat as part of a word, next to `[A-Za-z0-9_]`.
+ * A Turkish letter beside a digit or an ASCII letter does not open a word
+ * boundary ("ÇALIŞMAKTADIR" is one word, "ğ4111111111111111" is not a card
+ * number). Identical in `categories.py`.
+ */
+const WORD_CLASS_BODY = 'A-Za-z0-9_ÇĞİÖŞÜçğıöşü';
+
+const WORD_CHARS = new Set('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_ÇĞİÖŞÜçğıöşü');
+/** What a character class is probed against to decide it holds word characters only. */
+const NON_WORD_PROBE = [];
+for (let c = 0; c < 0x3100; c++) if (!WORD_CHARS.has(String.fromCharCode(c))) NON_WORD_PROBE.push(String.fromCharCode(c));
+const START_WORD = `(?<![${WORD_CLASS_BODY}])`;
+const FULL_BOUNDARY = `(?:(?<=[${WORD_CLASS_BODY}])(?![${WORD_CLASS_BODY}])|${START_WORD}(?=[${WORD_CLASS_BODY}]))`;
+
+/** Index of the `]` that closes the character class opened at `src[j]`. */
+function classEnd(src, j) {
+  for (let k = j + 1; k < src.length; k++) {
+    if (src[k] === '\\') { k += 1; continue; }
+    if (src[k] === ']') return k;
+  }
+  return -1;
+}
+
+/** Does the token that ends at `k` have to match at least once? */
+function isRequired(src, k) {
+  if (k >= src.length) return true;
+  const ch = src[k];
+  if (ch === '?' || ch === '*') return false;
+  if (ch === '{') {
+    const m = /^\{(\d+)/.exec(src.slice(k));
+    return Boolean(m) && Number(m[1]) > 0;
+  }
+  return true;
+}
+
+/**
+ * True when every way the pattern text from `src[j]` can start consumes a word
+ * character first (a digit, a letter, `_` or a Turkish letter). Conservative:
+ * anything it cannot read says false. It lets `asciiPattern` write a leading
+ * `\b` as the single look-behind `(?<![word])`, which is the same test and much
+ * cheaper at every start position.
+ */
+function firstIsWord(src, j) {
+  const n = src.length;
+  if (j >= n) return false;
+  const c = src[j];
+  if (src.startsWith('(?:', j)) {
+    let depth = 1;
+    let k = j + 3;
+    const starts = [k];
+    let inClass = false;
+    for (; k < n && depth > 0; k++) {
+      const ch = src[k];
+      if (ch === '\\') { k += 1; continue; }
+      if (inClass) { inClass = ch !== ']'; continue; }
+      if (ch === '[') inClass = true;
+      else if (ch === '(') depth += 1;
+      else if (ch === ')') { depth -= 1; if (depth === 0) break; }
+      else if (ch === '|' && depth === 1) starts.push(k + 1);
+    }
+    if (depth !== 0 || !isRequired(src, k + 1)) return false;
+    return starts.every((st) => firstIsWord(src, st));
+  }
+  if (c === '\\') {
+    if (j + 1 >= n || (src[j + 1] !== 'd' && src[j + 1] !== 'w')) return false;
+    return isRequired(src, j + 2);
+  }
+  if (c === '[') {
+    const end = classEnd(src, j);
+    if (end === -1 || src[j + 1] === '^') return false;
+    let rx;
+    try { rx = new RegExp(`^${src.slice(j, end + 1)}$`); } catch { return false; }
+    if (NON_WORD_PROBE.some((ch) => rx.test(ch))) return false;
+    return isRequired(src, end + 1);
+  }
+  if ('()|?*+{}.^$'.includes(c)) return false;
+  return WORD_CHARS.has(c) && isRequired(src, j + 1);
+}
+
+/**
+ * Make a built-in regex source mean the same in JavaScript as in Python:
+ * `\b` becomes an explicit boundary between a word character
+ * (`WORD_CLASS_BODY`) and anything else. `\d`, `\w` and `\s` are already, in
+ * JavaScript, the ASCII digit/word classes and the white space set that
+ * `categories.py` spells out (`WS_CHARS` there), so they are left alone.
+ * A `\b` that starts the pattern (or a top-level alternative) and is followed
+ * by a word character is written as the look-behind alone: same meaning, and
+ * it runs at every start position of every scan. `fast = false` always writes
+ * the full form (the tests compare the two).
+ * Custom (user) patterns are NOT rewritten: they follow each engine's own regex
+ * semantics. Identical in effect to `ascii_pattern` in `categories.py`.
+ */
+function asciiPattern(src, fast = true) {
+  let out = '';
+  let inClass = false;
+  let depth = 0;
+  for (let i = 0; i < src.length; i++) {
+    const ch = src[i];
+    if (ch === '\\' && i + 1 < src.length) {
+      const nxt = src[i + 1];
+      if (nxt === 'b' && !inClass) {
+        const leading = i === 0 || (depth === 0 && src[i - 1] === '|' && !src.slice(0, i - 1).endsWith('\\'));
+        out += fast && leading && firstIsWord(src, i + 2) ? START_WORD : FULL_BOUNDARY;
+      } else {
+        out += ch + nxt;
+      }
+      i += 1;
+      continue;
+    }
+    if (inClass) {
+      if (ch === ']') inClass = false;
+    } else if (ch === '[') {
+      inClass = true;
+    } else if (ch === '(') {
+      depth += 1;
+    } else if (ch === ')') {
+      depth -= 1;
+    }
+    out += ch;
+  }
+  return out;
+}
+
+/** A RegExp with `asciiPattern` applied to its source; same flags. */
+function portable(re, fast = true) {
+  return new RegExp(asciiPattern(re.source, fast), re.flags);
+}
+
 // ── Validators ──────────────────────────────────────────────────────────
 
 function validatePhone(value) {
@@ -56,6 +187,168 @@ function validateIbanLength(value) {
   const compact = value.replace(/[\s-]/g, '');
   return compact.length >= 15 && compact.length <= 34;
 }
+
+/**
+ * ISO 13616 check: move the first four characters to the end, read letters as
+ * numbers (A=10 .. Z=35), and the integer must be 1 modulo 97. Grouping spaces
+ * and dashes are ignored; anything but ASCII letters and digits fails.
+ */
+function validateIbanMod97(value) {
+  const compact = value.replace(/[\s-]/g, '');
+  if (compact.length < 5 || !/^[0-9A-Za-z]+$/.test(compact)) return false;
+  let remainder = 0;
+  for (const ch of compact.slice(4) + compact.slice(0, 4)) {
+    const code = ch.toUpperCase().charCodeAt(0);
+    const n = code <= 57 ? code - 48 : code - 55;
+    remainder = (remainder * (n < 10 ? 10 : 100) + n) % 97;
+  }
+  return remainder === 1;
+}
+
+/** The generic `iban` category: a plausible length AND the mod-97 check. */
+function validateIban(value) {
+  return validateIbanLength(value) && validateIbanMod97(value);
+}
+
+/**
+ * The length an IBAN has in each country that issues them (the SWIFT IBAN
+ * registry), grouping spaces and dashes not counted. Identical table in
+ * `categories.py`; the shared fixture `tests/parity/tr_id_fixtures.json` pins
+ * both. Used only to tell a mistyped IBAN (right country, right length, failing
+ * check digits) from a code that merely begins like one: see `ibanRegistryShape`.
+ */
+const IBAN_LENGTHS = {
+  AD: 24, AE: 23, AL: 28, AT: 20, AZ: 28, BA: 20, BE: 16, BG: 22, BH: 22, BI: 27,
+  BR: 29, BY: 28, CH: 21, CR: 22, CY: 28, CZ: 24, DE: 22, DJ: 27, DK: 18, DO: 28,
+  EE: 20, EG: 29, ES: 24, FI: 18, FK: 18, FO: 18, FR: 27, GB: 22, GE: 22, GI: 23,
+  GL: 18, GR: 27, GT: 28, HN: 28, HR: 21, HU: 28, IE: 22, IL: 23, IQ: 23, IS: 26,
+  IT: 27, JO: 30, KW: 30, KZ: 20, LB: 28, LC: 32, LI: 21, LT: 20, LU: 20, LV: 21,
+  LY: 25, MC: 27, MD: 24, ME: 22, MK: 19, MN: 20, MR: 27, MT: 31, MU: 30, NI: 28,
+  NL: 18, NO: 15, OM: 23, PK: 24, PL: 28, PS: 29, PT: 25, QA: 29, RO: 24, RS: 22,
+  RU: 33, SA: 24, SC: 31, SD: 18, SE: 24, SI: 19, SK: 24, SM: 27, SO: 23, ST: 25,
+  SV: 28, TL: 23, TN: 24, TR: 26, UA: 29, VA: 22, VG: 24, XK: 20, YE: 30,
+};
+
+/** Is this the length an IBAN of its own country has? Case-sensitive on the country
+ * code, like the ISO check beside it. Says nothing about the check digits. */
+function ibanRegistryShape(value) {
+  const compact = value.replace(/[\s-]/g, '');
+  return Object.prototype.hasOwnProperty.call(IBAN_LENGTHS, compact.slice(0, 2)) && IBAN_LENGTHS[compact.slice(0, 2)] === compact.length;
+}
+
+/**
+ * The length of an IBAN of its own country, give or take one character: the
+ * commonest typo of an IBAN is a character lost or doubled, and such a value is
+ * still an IBAN that someone mistyped. Same country-code rule as
+ * `ibanRegistryShape`. Mirrors `iban_near_registry_shape`.
+ */
+function ibanNearRegistryShape(value) {
+  const compact = value.replace(/[\s-]/g, '');
+  const country = compact.slice(0, 2);
+  if (!Object.prototype.hasOwnProperty.call(IBAN_LENGTHS, country)) return false;
+  return Math.abs(compact.length - IBAN_LENGTHS[country]) <= 1;
+}
+
+/**
+ * May a failed IBAN-shaped value claim its span from every other category? It
+ * must be near the registry length (`ibanNearRegistryShape`) AND look like an
+ * IBAN's account part: after the four-character header, every space/dash-separated
+ * group holds a digit, except for at most one all-letter group of exactly four
+ * letters (a bank code: "NWBK", "RABO"); a value with no separator needs more
+ * digits than letters. "NO12 AHMET YILMAZ" or "SE12 JOHN SMITH 0532 123 45 67"
+ * have the length of a Norwegian or a Swedish IBAN and are a name, not an
+ * account: they claim nothing. Mirrors `iban_claim_shape`.
+ */
+function ibanClaimShape(value) {
+  if (!ibanNearRegistryShape(value)) return false;
+  const groups = value.slice(4).split(/[\s-]/).filter((g) => g !== '');
+  if (groups.length === 0) return false;
+  if (groups.length === 1) {
+    const digits = (groups[0].match(/[0-9]/g) || []).length;
+    return digits * 2 > groups[0].length;
+  }
+  let bankCodes = 0;
+  for (const g of groups) {
+    if (/[0-9]/.test(g)) continue;
+    if (/^[A-Za-z]{4}$/.test(g)) {
+      bankCodes += 1;
+      if (bankCodes > 1) return false;
+      continue;
+    }
+    return false;
+  }
+  return true;
+}
+
+/**
+ * `tr_iban` has the exact shape (TR + 24 digits) but its mod-97 check fails: a
+ * mistyped or synthetic IBAN. It is still reported, at a low confidence, but
+ * only next to the word "iban" -- otherwise any 26-character TR-prefixed number
+ * would be a finding. Mirrors `TC_UNVERIFIED`. The generic `iban` category
+ * still drops a value whose LENGTH is wrong outright (a 17-character chassis
+ * number has the generic shape).
+ *
+ * The generic `iban` category uses the same tier (see `detector.js`): a value of
+ * a plausible length whose mod-97 check fails is kept at this score next to the
+ * word "iban", and dropped, together with what lies inside its span, without it.
+ * A value of the `tr_iban` shape is left to `tr_iban`.
+ */
+const TR_IBAN_UNVERIFIED = {
+  score: 0.6,
+  contextWords: ['iban'],
+  // "iban" takes a Turkish suffix of up to four letters ("ibanım", "ibanımız",
+  // "ibanı"): see the `suffix` argument of `findBoundedContextWord`.
+  suffix: 4,
+};
+
+/**
+ * The `tr_iban` shape: TR + 24 digits, a space or dash allowed between groups.
+ * `detector.js` also uses it as a whole-value test: `apiKey` does not claim a
+ * dashed Turkish IBAN (32 characters, the length of an `apiKey`), and the
+ * generic `iban` leaves such a value to `tr_iban`.
+ */
+const TR_IBAN_SOURCE = '\\bTR\\d{2}[-\\s]?\\d{4}[-\\s]?\\d{4}[-\\s]?\\d{4}[-\\s]?\\d{4}[-\\s]?\\d{4}[-\\s]?\\d{2}\\b';
+
+/**
+ * ISO 3166-1 alpha-2 codes (249 officially assigned). Positions 5-6 of a BIC
+ * are the bank's country code. Identical list in `categories.py`; the shared
+ * test fixture `tests/parity/tr_id_fixtures.json` pins both to one list.
+ */
+const ISO_3166_ALPHA2 = new Set((
+  'AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ '
+  + 'BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ '
+  + 'CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ '
+  + 'DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR '
+  + 'GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY '
+  + 'HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP '
+  + 'KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY '
+  + 'MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ '
+  + 'NA NC NE NF NG NI NL NO NP NR NU NZ OM '
+  + 'PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW '
+  + 'SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ '
+  + 'TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ '
+  + 'VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW'
+).split(' '));
+
+/**
+ * A SWIFT/BIC-shaped word is a finding only next to one of these words (bounded
+ * match, see `findBoundedContextWord`) or when it passes the country-code and
+ * ALL CAPS run check in `detector.js`'s `swiftGate`.
+ */
+const SWIFT_CONTEXT_WORDS = ['swift', 'bic', 'banka'];
+
+/**
+ * The `cryptoWallet` shapes: 0x + 40 hex, bech32 `bc1` (all lower or all upper
+ * case), legacy base58 starting 1 or 3. `apiKey` must not claim a value that
+ * matches this (see `detector.js`) when `cryptoWallet` is enabled, and must not
+ * claim one that matches the unambiguous `CRYPTO_WALLET_STRONG_SOURCE` shapes
+ * (0x + 40 hex, bech32) even when it is not. The legacy base58 shape is only
+ * 26-35 characters of a common alphabet: an API token can fit it, so with
+ * `cryptoWallet` off such a token stays an `apiKey`.
+ */
+const CRYPTO_STRONG = '0x[a-fA-F0-9]{40}|bc1[ac-hj-np-z02-9]{11,71}|BC1[AC-HJ-NP-Z02-9]{11,71}';
+const CRYPTO_WALLET_STRONG_SOURCE = `\\b(?:${CRYPTO_STRONG})\\b`;
+const CRYPTO_WALLET_SOURCE = `\\b(?:${CRYPTO_STRONG}|[13][a-km-zA-HJ-NP-Z1-9]{25,34})\\b`;
 
 /** Reject 999.999.999.999 and friends: every octet must be 0-255. */
 function validateIpv4(value) {
@@ -127,11 +420,12 @@ const TC_UNVERIFIED = {
 };
 
 /**
- * Turkish VKN (Vergi Kimlik Numarasi) checksum -- a best-effort port of the
- * algorithm commonly published for GIB-issued tax IDs. UNLIKE
- * `validateTcKimlik` above, this has not been checked against an official
- * test vector -- treat a `tr_vkn` finding as context-dependent (its
- * `baseScore` is deliberately low), not checksum-certain.
+ * Turkish VKN (Vergi Kimlik Numarasi) checksum, the GIB algorithm: for the
+ * first nine digits `tmp = (d[i] + 9 - i) % 10`; a zero `tmp` adds 0, any other
+ * `tmp` adds `(tmp * 2**(9-i)) % 9` with 0 read as 9; the tenth digit is
+ * `(10 - sum % 10) % 10`. Checked against python-stdnum's `tr/vkn.py` doctest
+ * vector (4540536920) and an independent reference in the test suites. A
+ * `tr_vkn` finding is still context-dependent (its `baseScore` is low).
  */
 function validateVkn(value) {
   const d = value.replace(/\D/g, '');
@@ -140,9 +434,7 @@ function validateVkn(value) {
   let total = 0;
   for (let i = 0; i < 9; i++) {
     const tmp = (digits[i] + (9 - i)) % 10;
-    if (tmp === 0) {
-      total += 9;
-    } else {
+    if (tmp !== 0) {
       const v = (tmp * 2 ** (9 - i)) % 9;
       total += v === 0 ? 9 : v;
     }
@@ -285,7 +577,14 @@ const PII_CATEGORIES = [
     // run silently missed every correctly-formatted non-Turkish IBAN. Dashes
     // too ("TR78-3084-7760-7414-9124-9631-34" is a real grouping style,
     // measured on the external Turkish PII benchmark).
-    pattern: /\b[A-Z]{2}[0-9]{2}(?:[ -]?[0-9A-Z]{2,6}){2,8}\b/g, validate: validateIbanLength,
+    // The optional last group of ONE character: an IBAN whose length is 1 mod 4
+    // ("CH93 0076 2011 6238 5295 7", Swiss, Portuguese, Croatian, Latvian...)
+    // prints with a 1-character final group, which the 2-6 groups cannot take.
+    // The boundary comes BEFORE that group (it holds wherever the group can start,
+    // a separator is not a word character) and the group has its own: the same
+    // matches as `(?:[ -][0-9A-Z])?\b`, and a failed attempt stops at the first
+    // boundary instead of trying the group at every way of cutting a long token.
+    pattern: /\b[A-Z]{2}[0-9]{2}(?:[ -]?[0-9A-Z]{2,6}){2,8}\b(?:[ -][0-9A-Z]\b)?/g, validate: validateIban,
     baseScore: 0.85, mask: { kind: 'keep-edges', head: 4, tail: 4 }, defaultEnabled: true,
   },
   {
@@ -325,9 +624,9 @@ const PII_CATEGORIES = [
   },
   {
     id: 'cryptoWallet', label: 'Crypto wallet address', labels: { tr: 'Kripto cüzdan adresi' },
-    description: 'Bitcoin or Ethereum wallet addresses.',
+    description: 'Bitcoin (legacy and bech32 bc1) or Ethereum wallet addresses.',
     languages: ['global'], severity: 'medium',
-    pattern: /\b(?:0x[a-fA-F0-9]{40}|[13][a-km-zA-HJ-NP-Z1-9]{25,34})\b/g,
+    pattern: new RegExp(CRYPTO_WALLET_SOURCE, 'g'),
     baseScore: 0.6, mask: { kind: 'keep-edges', head: 6, tail: 4 }, defaultEnabled: false,
   },
   {
@@ -350,7 +649,7 @@ const PII_CATEGORIES = [
     id: 'address_en', label: 'Street address', labels: { tr: 'Sokak adresi (İngilizce)' },
     description: 'English-language street addresses (Street, Ave, Blvd, ...).',
     languages: ['en'], severity: 'medium',
-    pattern: /\d+\s[A-Za-z]+\s(?:Street|St|Avenue|Ave|Boulevard|Blvd|Road|Rd|Lane|Ln|Drive|Dr|Court|Ct|Square|Sq|Place|Pl|Terrace|Ter|Parkway|Pkwy|Commons|Cmns)\b/gi,
+    pattern: /\d+\s[A-Za-z]+\s(?:Street|St|Avenue|Ave|Boulevard|Blvd|Road|Rd|Lane|Ln|Drive|Dr|Court|Ct|Square|Sq|Place|Pl|Terrace|Ter|Parkway|Pkwy|Commons|Cmns)\b/g,
     baseScore: 0.5, mask: { kind: 'fixed', replacement: '[ADDRESS]' }, defaultEnabled: false,
   },
   {
@@ -398,7 +697,9 @@ const PII_CATEGORIES = [
     // Dashes as well as spaces between groups ("TR78-3084-7760-7414-9124-
     // 9631-34" is a real grouping style, measured on the external Turkish PII
     // benchmark).
-    pattern: /\bTR\d{2}[-\s]?\d{4}[-\s]?\d{4}[-\s]?\d{4}[-\s]?\d{4}[-\s]?\d{4}[-\s]?\d{2}\b/g,
+    pattern: new RegExp(TR_IBAN_SOURCE, 'g'),
+    // mod-97 is a confidence tier here, not a rejection: see TR_IBAN_UNVERIFIED.
+    validate: validateIbanMod97,
     baseScore: 0.9, mask: { kind: 'keep-edges', head: 4, tail: 4 }, defaultEnabled: true,
   },
   {
@@ -469,7 +770,7 @@ const PII_CATEGORIES = [
     // "kullanıcı" branch glue onto a Turkish suffix with no space at all
     // ("Kullanıcının" -> value "nın", "kullanıcıya" -> value "ya"), measured
     // on a random 3,000-row sample of realistic text.
-    pattern: /(?:kullan[İIıi]c[İIıi]\s+ad(?:[İIıi]n[İIıi]z|[İIıi]m|[İIıi])|kullan[İIıi]c[İIıi]|user\s*name|login)(?:\s+[:=]?|[:=])\s*([A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*)/gi,
+    pattern: /(?:kullan[İIıi]c[İIıi]\s+ad(?:[İIıi]n[İIıi]z|[İIıi]m|[İIıi])|kullan[İIıi]c[İIıi]|user\s*name|log[İIıi]n)(?:\s+[:=]?|[:=])\s*([A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*)/gi,
     valueGroup: 1,
     // defaultEnabled stays false: measured on a random 3,000-row sample of
     // realistic text, roughly half of all findings were false positives -- the bare
@@ -501,7 +802,7 @@ const PII_CATEGORIES = [
     // while still allowing a '.' INSIDE the value ("Marmara.9553"). Both
     // measured on a random 3,000-row sample of realistic text. The non-empty
     // separator and suffix-ordering/lookahead notes are just above.
-    pattern: /(?:şifre(?:mi|si|m)?(?!\s*pin\b)|parola(?:m)?|password|pwd)(?:\s+[:=]?|[:=])\s*([^\s,;.]+(?:\.[^\s,;.]+)*)/gi,
+    pattern: /(?:[Şş][İIıi]fre(?:m[İIıi]|s[İIıi]|m)?(?!\s*p[İIıi]n\b)|parola(?:m)?|password|pwd)(?:\s+[:=]?|[:=])\s*([^\s,;.]+(?:\.[^\s,;.]+)*)/gi,
     valueGroup: 1,
     // defaultEnabled stays false: measured on a random 3,000-row sample of
     // realistic text, roughly half of all findings were false positives -- bare
@@ -517,7 +818,7 @@ const PII_CATEGORIES = [
     description: 'A 3-4 digit card security code right after "cvv"/"cvc"/"güvenlik kodu", '
       + 'including the Turkish possessive-suffix form ("cvv si 369" = "cvv\'si").',
     languages: ['global'], severity: 'high',
-    pattern: /(?:g[üu]venlik\s*kodu|cvv|cvc)(?:\s*'?\s*si)?(?:\s+[:=]?|[:=])\s*(\d{3,4})(?!\d)/gi,
+    pattern: /(?:g[ÜüUu]venl[İIıi]k\s*kodu|cvv|cvc)(?:\s*'?\s*s[İIıi])?(?:\s+[:=]?|[:=])\s*(\d{3,4})(?!\d)/gi,
     valueGroup: 1,
     // defaultEnabled: measured 10/3000 findings on a random 3,000-row sample
     // of realistic text, every one a genuine "CVV"/"güvenlik kodu" mention
@@ -530,7 +831,7 @@ const PII_CATEGORIES = [
     description: 'A 4-6 digit PIN right after "pin"/"pin kodu"/"şifre pin", including the '
       + 'Turkish possessive-suffix form ("pin i 7951" = "pin\'i").',
     languages: ['global'], severity: 'high',
-    pattern: /(?:şifre\s*pin|pin\s*kodu|pin)(?:\s*'?\s*[iı])?(?:\s+[:=]?|[:=])\s*(\d{4,6})(?!\d)/gi,
+    pattern: /(?:[Şş][İIıi]fre\s*p[İIıi]n|p[İIıi]n\s*kodu|p[İIıi]n)(?:\s*'?\s*[İIıi])?(?:\s+[:=]?|[:=])\s*(\d{4,6})(?!\d)/gi,
     valueGroup: 1,
     // defaultEnabled: measured 1/3000 findings on a random 3,000-row sample
     // of realistic text (a genuine "PIN"-context match) and 0/157 on a
@@ -573,6 +874,13 @@ const PII_CATEGORIES = [
   },
 ];
 
+// Every built-in pattern goes through `asciiPattern` (word boundaries, see above).
+for (const cat of PII_CATEGORIES) {
+  if (!cat.pattern) continue;
+  cat.patternSource = cat.pattern; // as written, for the tests that compare the fast and the full rewrite
+  cat.pattern = portable(cat.pattern);
+}
+
 const PII_CATEGORIES_BY_ID = Object.fromEntries(PII_CATEGORIES.map((c) => [c.id, c]));
 
 /**
@@ -608,6 +916,22 @@ module.exports = {
   validateVkn,
   validateCalendarDate,
   validateIbanLength,
+  validateIpv4,
+  validateIbanMod97,
+  validateIban,
+  IBAN_LENGTHS,
+  ibanRegistryShape,
+  ibanNearRegistryShape,
+  ibanClaimShape,
+  TR_IBAN_UNVERIFIED,
+  TR_IBAN_SOURCE,
+  ISO_3166_ALPHA2,
+  SWIFT_CONTEXT_WORDS,
+  CRYPTO_WALLET_SOURCE,
+  CRYPTO_WALLET_STRONG_SOURCE,
+  asciiPattern,
+  portable,
+  WORD_CLASS_BODY,
   validateGeoCoordinates,
   validateMacAddress,
 };

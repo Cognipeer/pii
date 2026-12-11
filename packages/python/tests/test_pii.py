@@ -59,10 +59,11 @@ def test_only_the_bare_form_is_an_unverified_tc_kimlik_a_grouped_invalid_run_is_
 
 
 def test_tr_vkn_low_confidence_without_context_higher_with_vergi_no():
-    bare = pii.detect("sipariş no 1234567899 işlendi", categories=cats("tr_vkn"), languages=["tr"])
+    # 4540536920 passes the VKN checksum (python-stdnum's tr/vkn.py doctest vector)
+    bare = pii.detect("sipariş no 4540536920 işlendi", categories=cats("tr_vkn"), languages=["tr"])
     assert len(bare["findings"]) == 1
     assert bare["findings"][0]["confidence"] < 0.5
-    with_context = pii.detect("Vergi No: 1234567899", categories=cats("tr_vkn"), languages=["tr"])
+    with_context = pii.detect("Vergi No: 4540536920", categories=cats("tr_vkn"), languages=["tr"])
     assert with_context["findings"][0]["confidence"] >= 0.5
 
 
@@ -196,9 +197,10 @@ def test_tc_kimlik_accepts_any_grouping_with_dash_or_dot_separators():
 def test_iban_and_tr_iban_accept_dash_separated_groups():
     generic = pii.detect("GB29-NWBK-6016-1331-9268-19", categories=cats("iban"))
     assert len(generic["findings"]) == 1
-    tr = pii.detect("TR78-3084-7760-7414-9124-9631-34", categories=cats("tr_iban"), languages=["tr"])
+    # A mod-97-valid IBAN: a failing one is only a finding next to the word "iban".
+    tr = pii.detect("TR33-0006-1005-1978-6457-8413-26", categories=cats("tr_iban"), languages=["tr"])
     assert len(tr["findings"]) == 1
-    assert tr["findings"][0]["value"] == "TR78-3084-7760-7414-9124-9631-34"
+    assert tr["findings"][0]["value"] == "TR33-0006-1005-1978-6457-8413-26"
 
 
 # ── Spelled-out digits (front tier only) ───────────────────────────────────

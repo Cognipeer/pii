@@ -8,13 +8,14 @@
     "src",
     "model",
     "data",
-    "README.md"
+    "README.md",
+    "NOTICE"
   ],
   "engines": {
     "node": ">=18"
   },
   "scripts": {
-    "test": "node --test test/run.js test/ner.js test/verify.js test/parity.js"
+    "test": "node --test test/run.js test/ner.js test/verify.js test/parity.js test/tr_id.js test/spelled.js"
   },
   "repository": {
     "type": "git",

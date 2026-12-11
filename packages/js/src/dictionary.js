@@ -40,7 +40,7 @@ const { trimEntitySpan } = require('./confidence');
 const fs = require('fs');
 const path = require('path');
 const { AhoCorasick, isWordBoundaryMatch, resolveAcOverlaps } = require('./ahoCorasick');
-const { foldGeneral } = require('./confidence');
+const { foldExact } = require('./confidence');
 
 // Prefer the copy vendored inside the installed package; fall back to the
 // repository's shared `data/` when running from a source checkout. Without the
@@ -310,8 +310,9 @@ function scanDictionary(text, languages) {
  */
 function scanCustomPhrases(text, phrases) {
   if (!text || !phrases || phrases.length === 0) return [];
-  const folded = foldGeneral(text);
-  const ac = new AhoCorasick(phrases.map((p) => foldGeneral(p.value)));
+  // `foldExact`, not `foldGeneral`: a caller's phrase keeps 'ı' and 'i' apart.
+  const folded = foldExact(text);
+  const ac = new AhoCorasick(phrases.map((p) => foldExact(p.value)));
   const boundaryMatches = ac.search(folded).filter((m) => isWordBoundaryMatch(text, m.start, m.end));
   const resolved = resolveAcOverlaps(boundaryMatches);
   return resolved.map((m) => {

@@ -60,11 +60,11 @@ test('only the bare form is an unverified tc_kimlik: a grouped invalid run is le
 });
 
 test('tr_vkn: low confidence without context, higher with "Vergi No"', () => {
-  // 1234567899 passes the VKN checksum (see categories.js's validateVkn) for prefix 123456789
-  const bare = pii.detect('sipariş no 1234567899 işlendi', { categories: cats('tr_vkn'), languages: ['tr'] });
+  // 4540536920 passes the VKN checksum (python-stdnum's tr/vkn.py doctest vector)
+  const bare = pii.detect('sipariş no 4540536920 işlendi', { categories: cats('tr_vkn'), languages: ['tr'] });
   assert.equal(bare.findings.length, 1);
   assert.ok(bare.findings[0].confidence < 0.5, `expected <0.5, got ${bare.findings[0].confidence}`);
-  const withContext = pii.detect('Vergi No: 1234567899', { categories: cats('tr_vkn'), languages: ['tr'] });
+  const withContext = pii.detect('Vergi No: 4540536920', { categories: cats('tr_vkn'), languages: ['tr'] });
   assert.ok(withContext.findings[0].confidence >= 0.5, `expected >=0.5, got ${withContext.findings[0].confidence}`);
 });
 
@@ -202,9 +202,10 @@ test('tc_kimlik accepts any grouping of its 11 digits (not just 3-3-3-2), with d
 test('iban (generic) and tr_iban accept dash-separated groups, not just spaces', () => {
   const generic = pii.detect('GB29-NWBK-6016-1331-9268-19', { categories: cats('iban') });
   assert.equal(generic.findings.length, 1);
-  const tr = pii.detect('TR78-3084-7760-7414-9124-9631-34', { categories: cats('tr_iban'), languages: ['tr'] });
+  // A mod-97-valid IBAN: a failing one is only a finding next to the word "iban".
+  const tr = pii.detect('TR33-0006-1005-1978-6457-8413-26', { categories: cats('tr_iban'), languages: ['tr'] });
   assert.equal(tr.findings.length, 1);
-  assert.equal(tr.findings[0].value, 'TR78-3084-7760-7414-9124-9631-34');
+  assert.equal(tr.findings[0].value, 'TR33-0006-1005-1978-6457-8413-26');
 });
 
 // ── Spelled-out digits (front tier only) ───────────────────────────────────

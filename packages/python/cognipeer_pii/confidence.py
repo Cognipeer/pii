@@ -52,8 +52,26 @@ def trim_entity_span(text: str, start: int, end: int):
 CONTEXT_WINDOW = 60
 
 
+def fold_exact(s: str) -> str:
+    """Case-fold that keeps the Turkish dotless "ı" distinct from "i".
+
+    This is the original ``fold_general``: "İ" becomes plain "i", then
+    ``lower()``. ``scan_custom_phrases`` still uses it, because a caller-supplied
+    phrase is exact data ("ısı" and "isi" are different words and must stay so).
+    ``find_context_word`` tries it first: a plain substring match with "ı" folded
+    would find the word "sayın" inside the English "saying".
+    """
+    return s.replace("İ", "i").lower()
+
+
 def fold_general(s: str) -> str:
     """Case-fold for content whose LANGUAGE IS NOT KNOWN.
+
+    Folds the Turkish dotless "ı" (U+0131) to "i" as well, so the lower case of
+    Turkish "IBAN" ("ıban") and the all-caps "SAYIN" both meet the context word
+    written with either letter. Both sides of every comparison go through this
+    one function, so a match that held before still holds; only more match. A
+    caller that must keep "ı" apart from "i" uses ``fold_exact``.
 
     Deliberately NOT a Turkish-locale fold. The two halves of the "Turkish I
     problem" pull in opposite directions and there is no single fold that
@@ -73,7 +91,7 @@ def fold_general(s: str) -> str:
     uses a separate, Turkish-aware fold for matching against the built-in
     gazetteer, where the opposite choice is correct -- see that module.
     """
-    return s.replace("İ", "i").lower()
+    return fold_exact(s).replace("ı", "i")
 
 
 def find_context_word(text: str, start: int, end: int, words):
@@ -81,18 +99,36 @@ def find_context_word(text: str, start: int, end: int, words):
         return None
     frm = max(0, start - CONTEXT_WINDOW)
     to = min(len(text), end + CONTEXT_WINDOW)
-    window = fold_general(text[frm:to])
+    window = fold_exact(text[frm:to])
+    folded_window = window.replace("ı", "i")
     for word in words:
-        if fold_general(word) in window:
+        exact = fold_exact(word)
+        if exact in window:
             return word
+        # Dotless-ı words also meet text written without it: all-caps "SAYIN",
+        # ASCII "kimlik numarasi". A word whose folded form is plain ASCII ("sayın" ->
+        # "sayin", "adına" -> "adina") is also a piece of English words ("saying",
+        # "Madina"), so it must stand alone; a phrase or a word with other Turkish
+        # letters ("kimlik numarası", "yaşadığı") is no such risk.
+        if "ı" in exact:
+            folded = exact.replace("ı", "i")
+            if folded.isascii() and " " not in folded:
+                if re.search(r"(?<![^\W_])" + re.escape(folded) + r"(?![^\W_])", folded_window):
+                    return word
+            elif folded in folded_window:
+                return word
     return None
 
 
-def find_bounded_context_word(text: str, start: int, end: int, words):
+def find_bounded_context_word(text: str, start: int, end: int, words, suffix: int = 0):
     """`find_context_word` on word boundaries. A word must not start inside a
     longer token. A word of four characters or fewer must not end inside one
     either ("tc" in "etc" or "tcp"); a longer word may, so that "kimlik numara"
     still matches the suffixed "kimlik numaram" and "kimlik numarası".
+
+    ``suffix`` lets a short word take a suffix of up to that many letters, and
+    nothing longer: ``suffix=4`` makes "iban" match "ibanım" and "ibanımız" (the
+    Turkish possessive), but still not "ibanezi" or "ibanlarımız".
     """
     if not words:
         return None
@@ -100,7 +136,12 @@ def find_bounded_context_word(text: str, start: int, end: int, words):
     to = min(len(text), end + CONTEXT_WINDOW)
     window = fold_general(text[frm:start] + " " + text[end:to])
     for word in words:
-        tail = r"(?![^\W_])" if len(word) <= 4 else ""
+        if len(word) > 4:
+            tail = ""
+        elif suffix > 0:
+            tail = r"[^\W\d_]{0," + str(int(suffix)) + r"}(?![^\W_])"
+        else:
+            tail = r"(?![^\W_])"
         if re.search(r"(?<![^\W_])" + re.escape(fold_general(word)) + tail, window):
             return word
     return None

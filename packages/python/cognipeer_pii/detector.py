@@ -9,12 +9,12 @@ import time
 from dataclasses import dataclass, field
 from typing import Any, Optional
 
-from .categories import PII_CATEGORIES, PII_CATEGORIES_BY_ID, MaskStrategy, filter_categories_by_languages, category_label, validate_luhn, TC_UNVERIFIED
+from .categories import PII_CATEGORIES, PII_CATEGORIES_BY_ID, MaskStrategy, filter_categories_by_languages, category_label, validate_luhn, validate_iban, validate_iban_length, iban_registry_shape, iban_claim_shape, IBAN_LENGTHS, TC_UNVERIFIED, TR_IBAN_UNVERIFIED, TR_IBAN_PATTERN, ISO_3166_ALPHA2, SWIFT_CONTEXT_WORDS, CRYPTO_WALLET_PATTERN, CRYPTO_WALLET_STRONG_PATTERN, ascii_pattern
 from .context_words import CONTEXT_WORDS
 from .confidence import find_context_word, find_bounded_context_word, apply_context_boost, noisy_or
 from .dictionary import scan_dictionary
 from .regex_safe import exec_rule_bounded, explain_custom_pattern_error, DEFAULT_MAX_INPUT_CHARS, DEFAULT_MAX_MATCHES, DEFAULT_BUDGET_MS, MAX_PATTERN_SOURCE_CHARS
-from .spelled_digits import find_spelled_digit_candidates
+from .spelled_digits import find_spelled_digit_candidates, is_number_words_only
 
 SEVERITY_WEIGHT = {"low": 1, "medium": 2, "high": 3}
 
@@ -45,6 +45,133 @@ DEFAULT_VERIFY = {"agreeWeight": 0.5, "floor": 0.25, "checksumFloor": 0.7, "cont
 
 def resolve_verify_options(detection: dict) -> dict:
     return {**DEFAULT_VERIFY, **((detection or {}).get("verify") or {})}
+
+
+# ── SWIFT/BIC gate (see `swift_gate`) ─────────────────────────────────────
+
+_CAPS_RUN_SEPARATORS = " \t"
+_CAPS_RUN_WORD_BREAKS = " \t\r\n"
+_CAPS_EDGE_RE = re.compile(r"^[^A-Za-z0-9ÇĞİÖŞÜçğıöşü]+|[^A-Za-z0-9ÇĞİÖŞÜçğıöşü]+$")
+_CAPS_WORD_RE = re.compile(r"[A-ZÇĞİÖŞÜ0-9]+")
+_CAPS_LETTER_RE = re.compile(r"[A-ZÇĞİÖŞÜ]")
+#: A candidate inside a run of this many ALL CAPS words (itself included) is a
+#: shouted headline word, not a bank code.
+CAPS_RUN_LIMIT = 3
+
+
+def _is_all_caps_word(token: str) -> bool:
+    """ALL CAPS word: after trimming edge punctuation only upper-case letters and
+    digits remain, and at least two of them are letters."""
+    core = _CAPS_EDGE_RE.sub("", token)
+    return bool(_CAPS_WORD_RE.fullmatch(core)) and len(_CAPS_LETTER_RE.findall(core)) >= 2
+
+
+def _caps_run_length(text: str, start: int, end: int) -> int:
+    """Number of consecutive ALL CAPS words (separated by spaces or tabs only, a
+    line break ends the run) around the word that holds ``[start, end)``,
+    counting that word itself. Counting stops at ``CAPS_RUN_LIMIT``."""
+    tok_start = start
+    while tok_start > 0 and text[tok_start - 1] not in _CAPS_RUN_WORD_BREAKS:
+        tok_start -= 1
+    tok_end = end
+    while tok_end < len(text) and text[tok_end] not in _CAPS_RUN_WORD_BREAKS:
+        tok_end += 1
+    count = 1
+    # Stop at the limit: the gate only asks "are there CAPS_RUN_LIMIT or more", and
+    # walking a whole long run for every candidate was quadratic.
+    cursor = tok_start
+    while count < CAPS_RUN_LIMIT:
+        gap = cursor
+        while gap > 0 and text[gap - 1] in _CAPS_RUN_SEPARATORS:
+            gap -= 1
+        if gap == cursor or gap == 0 or text[gap - 1] in _CAPS_RUN_WORD_BREAKS:
+            break
+        word_start = gap
+        while word_start > 0 and text[word_start - 1] not in _CAPS_RUN_WORD_BREAKS:
+            word_start -= 1
+        if not _is_all_caps_word(text[word_start:gap]):
+            break
+        count += 1
+        cursor = word_start
+    cursor = tok_end
+    while count < CAPS_RUN_LIMIT:
+        gap = cursor
+        while gap < len(text) and text[gap] in _CAPS_RUN_SEPARATORS:
+            gap += 1
+        if gap == cursor or gap == len(text) or text[gap] in _CAPS_RUN_WORD_BREAKS:
+            break
+        word_end = gap
+        while word_end < len(text) and text[word_end] not in _CAPS_RUN_WORD_BREAKS:
+            word_end += 1
+        if not _is_all_caps_word(text[gap:word_end]):
+            break
+        count += 1
+        cursor = word_end
+    return count
+
+
+def swift_gate(text: str, start: int, end: int):
+    """Does the SWIFT/BIC-shaped match ``[start, end)`` stay a finding? Yes when a
+    swift/bic/banka context word sits in the bounded window, or when its
+    positions 5-6 are an ISO 3166-1 alpha-2 country code and it is not inside an
+    ALL CAPS run of ``CAPS_RUN_LIMIT`` or more words. Returns the context word,
+    ``True`` for the country-code route, or ``None`` to drop it."""
+    word = find_bounded_context_word(text, start, end, SWIFT_CONTEXT_WORDS)
+    if word:
+        return word
+    if text[start + 4:start + 6] in ISO_3166_ALPHA2 and _caps_run_length(text, start, end) < CAPS_RUN_LIMIT:
+        return True
+    return None
+
+
+#: Whole-value tests for "this string has a crypto wallet's shape": every shape, and
+#: only the unambiguous ones (0x + 40 hex, bech32), see ``CRYPTO_WALLET_PATTERN``.
+_CRYPTO_WALLET_SHAPE = re.compile(r"(?:" + ascii_pattern(CRYPTO_WALLET_PATTERN) + r")")
+_CRYPTO_WALLET_STRONG_SHAPE = re.compile(r"(?:" + ascii_pattern(CRYPTO_WALLET_STRONG_PATTERN) + r")")
+
+#: Whole-value test for the ``tr_iban`` shape (TR + 24 digits, spaces or dashes between groups).
+_TR_IBAN_SHAPE = re.compile(r"(?:" + ascii_pattern(TR_IBAN_PATTERN) + r")")
+
+#: The two IBAN categories. A failed IBAN claims its span from every OTHER category.
+_IBAN_CATEGORIES = ("iban", "tr_iban")
+
+_ASCII_ALNUM = frozenset("0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz")
+
+
+def _iban_split(value: str):
+    """The generic ``iban`` pattern is greedy: it takes the group after an IBAN too
+    ("TR33 ... 26 TL", "DE89 ... 00 150"), or letters glued to its end ("... 26TL"), and
+    a span that long fails mod-97. For such a match that fails: ("valid", n) when its
+    first n characters are a valid IBAN of their own country (the right length for the
+    country code AND mod-97; the cut may fall inside a group when something is glued to
+    the IBAN), ("shaped", n) when none is valid but the first n, cut at a group
+    boundary, are within one character of the length of an IBAN of their country (a
+    mistyped IBAN followed by something; the longest such prefix), else None. A match
+    that already has the length of an IBAN of its own country is a mistyped IBAN as it
+    stands (None)."""
+    if iban_registry_shape(value):
+        return None
+    want = IBAN_LENGTHS.get(value[:2])
+    if want is None:
+        return None
+    # Characters of the prefix that is cut at each place, grouping separators not counted.
+    boundary: list[tuple[int, int]] = []  # (cut, compact length) at a group boundary, longest first
+    valid_cut = None
+    seen = 0
+    for i, ch in enumerate(value):
+        if ch in " -":
+            if i >= 15 and i > 0 and value[i - 1] in _ASCII_ALNUM:
+                boundary.append((i, seen))
+            continue
+        seen += 1
+        if seen == want and i + 1 < len(value):
+            valid_cut = i + 1
+    if valid_cut is not None and validate_iban(value[:valid_cut]):
+        return "valid", valid_cut
+    for cut, compact in reversed(boundary):
+        if abs(compact - want) <= 1:
+            return "shaped", cut
+    return None
 
 
 def _ranges_overlap(a: dict, b: dict) -> bool:
@@ -179,8 +306,22 @@ def _redact_replacement(category_id: str) -> str:
     return f"[REDACTED_{category_id.upper()}]"
 
 
+def _overlap_weight(f: dict) -> int:
+    """Severity rank for overlap resolution. A ``tr_vkn`` with no context word is a
+    10-digit number that passes a checksum 1 time in 10, whatever it is: it ranks
+    below everything else (it still stands alone), so it never takes a phone
+    number's span from it."""
+    if f.get("category") == "tr_vkn":
+        evidence = f.get("evidence") or []
+        # a spelled-out VKN is always gated by a vergi/VKN trigger
+        if "spelled digits" not in evidence and not any(e.startswith('context word "') for e in evidence):
+            return 0
+    return SEVERITY_WEIGHT[f["severity"]]
+
+
 def _resolve_overlaps(findings: list[dict]) -> list[dict]:
-    """Drop overlapping findings: higher severity wins; ties by length."""
+    """Drop overlapping findings: higher severity wins; ties by length. A
+    context-less ``tr_vkn`` counts below the lowest severity (``_overlap_weight``)."""
     if len(findings) <= 1:
         return findings
     ordered = sorted(findings, key=lambda f: (f["start"], -(f["end"] - f["start"])))
@@ -189,8 +330,8 @@ def _resolve_overlaps(findings: list[dict]) -> list[dict]:
         if not out or f["start"] >= out[-1]["end"]:
             out.append(f)
             continue
-        score_a = SEVERITY_WEIGHT[out[-1]["severity"]] * 1000 + (out[-1]["end"] - out[-1]["start"])
-        score_b = SEVERITY_WEIGHT[f["severity"]] * 1000 + (f["end"] - f["start"])
+        score_a = _overlap_weight(out[-1]) * 1000 + (out[-1]["end"] - out[-1]["start"])
+        score_b = _overlap_weight(f) * 1000 + (f["end"] - f["start"])
         if score_b > score_a:
             out[-1] = f
     return out
@@ -210,9 +351,16 @@ def detect(text: str, config: Optional[dict] = None, action_mode: str = "detect"
     """Detect PII findings in `text`. L1 (pattern) only, synchronous, zero
     dependency on the dictionary pass -- see `detect_async` for that.
     """
+    return _detect_core(text, config, action_mode)[0]
+
+
+def _detect_core(text: str, config: Optional[dict], action_mode: str):
+    """``detect()``'s work. Returns ``(findings, rejected_ibans)``: the spans of
+    IBAN-shaped values dropped for failing mod-97, which ``detect_async`` needs to
+    keep out of the candidates it adds afterwards."""
     config = config or {}
     if not text:
-        return []
+        return [], []
 
     locale = config.get("locale", "en")
     builtins: list[_Compiled] = []
@@ -243,18 +391,78 @@ def detect(text: str, config: Optional[dict] = None, action_mode: str = "detect"
 
     raw: list[dict] = []
 
-    def push(c: _Compiled, value: str, start: int) -> None:
+    wallet_active = any(c.category_id == "cryptoWallet" for c in builtins)
+    tr_iban_active = any(c.category_id == "tr_iban" for c in builtins)
+    iban_active = tr_iban_active or any(c.category_id == "iban" for c in builtins)
+    #: Spans of IBAN-shaped values (the length of an IBAN of their country, give or take
+    #: one character, and an account part that has digits: ``iban_claim_shape``) dropped
+    #: for failing mod-97 without an "iban" word. Nothing else built in is reported from
+    #: inside one: no fragment of a rejected IBAN. A code that only begins like an IBAN
+    #: ("TR34 ISTANBUL 0532...", "CA94105 415-555-0132") or a name that has the length
+    #: of one ("NO12 AHMET YILMAZ") claims nothing.
+    rejected_ibans: list[tuple[int, int]] = []
+
+    def push(c: _Compiled, value: str, start: int) -> Optional[int]:
+        """Push one match. Returns where the scan should resume when the match was the
+        generic ``iban`` pattern's over-long one and only its first part was used."""
+        valid = c.validate(value) if c.validate else None
+        if valid and c.source == "builtin" and c.category_id == "iban" and value[:2] in IBAN_LENGTHS and not iban_registry_shape(value):
+            # Passes mod-97 by chance (one in 97) with the wrong length for its own country: an
+            # IBAN and a group or a character after it, or no IBAN. The same rule as for a prefix.
+            valid = False
+        if c.source == "builtin" and c.category_id == "iban" and c.validate and not valid:
+            split = _iban_split(value)
+            if split:
+                cut = split[1]
+                push_one(c, value[:cut], start)
+                # Past the separator when the cut is a group boundary; right at the cut when
+                # something is glued to the IBAN.
+                return start + cut + (1 if value[cut] in " -" else 0)
+        push_one(c, value, start, valid)
+        return None
+
+    def push_one(c: _Compiled, value: str, start: int, valid: Optional[bool] = None) -> None:
+        """``valid`` is ``c.validate(value)`` when the caller already has it."""
         end = start + len(value)
         evidence = []
-        if c.validate and not c.validate(value):
-            # See `TC_UNVERIFIED`: the one validator failure that can still be a finding.
-            if c.category_id != "tc_kimlik" or not TC_UNVERIFIED["shape"].fullmatch(value):
+        if c.source == "builtin" and c.category_id == "swift" and not swift_gate(text, start, end):
+            return
+        # `apiKey` leaves a string with a crypto wallet's shape to `cryptoWallet`. With
+        # that category off, only the unambiguous shapes (0x + 40 hex, bech32) are
+        # left out: the legacy base58 shape is 26-35 characters of a common
+        # alphabet, and a real 32-character secret that starts with 1 or 3 would
+        # otherwise be reported by neither category.
+        if c.source == "builtin" and c.category_id == "apiKey" and (
+                _CRYPTO_WALLET_SHAPE if wallet_active else _CRYPTO_WALLET_STRONG_SHAPE).fullmatch(value):
+            return
+        # A dashed Turkish IBAN is 32 characters, an `apiKey`'s length, and `apiKey` outranks
+        # the unverified `tr_iban` tier (0.7 against 0.6), so it must not claim one. Like the wallet
+        # rule, by shape and only while an IBAN category is there to take the value.
+        if c.source == "builtin" and c.category_id == "apiKey" and iban_active and _TR_IBAN_SHAPE.fullmatch(value):
+            return
+        if c.validate and not (c.validate(value) if valid is None else valid):
+            # See `TC_UNVERIFIED` / `TR_IBAN_UNVERIFIED`: the validator failures that can still be a finding.
+            if c.category_id == "tc_kimlik" and TC_UNVERIFIED["shape"].fullmatch(value):
+                unverified = TC_UNVERIFIED
+            elif c.category_id == "tr_iban":
+                unverified = TR_IBAN_UNVERIFIED
+            elif c.category_id == "iban" and validate_iban_length(value) and value[:2] in ISO_3166_ALPHA2:
+                # A plausible length and a real country code with a failing mod-97: the same tier as
+                # `tr_iban`. (Any two letters match the generic pattern; "JF26FGG19XXCX0PR4", a chassis
+                # number, is not an IBAN next to the word "iban".) A value of the `tr_iban` shape is
+                # `tr_iban`'s while that category is on (one finding, not two).
+                if tr_iban_active and _TR_IBAN_SHAPE.fullmatch(value):
+                    return
+                unverified = TR_IBAN_UNVERIFIED
+            else:
                 return
-            tc_word = find_bounded_context_word(text, start, end, TC_UNVERIFIED["contextWords"])
-            if not tc_word:
+            word = find_bounded_context_word(text, start, end, unverified["contextWords"], unverified.get("suffix", 0))
+            if not word:
+                if c.category_id in _IBAN_CATEGORIES and iban_claim_shape(value):
+                    rejected_ibans.append((start, end))
                 return
-            confidence = TC_UNVERIFIED["score"]
-            evidence += ["checksum failed", f'context word "{tc_word}"']
+            confidence = unverified["score"]
+            evidence += ["checksum failed", f'context word "{word}"']
         else:
             context_word = find_context_word(text, start, end, CONTEXT_WORDS.get(c.category_id)) if context_boost_enabled else None
             confidence = apply_context_boost(c.base_score, bool(context_word))
@@ -271,16 +479,22 @@ def detect(text: str, config: Optional[dict] = None, action_mode: str = "detect"
         })
 
     for c in builtins:
-        for m in c.regex.finditer(text):
-            if c.value_group:
-                start, end = m.start(c.value_group), m.end(c.value_group)
-                if start == -1 or start == end:
-                    continue
-                push(c, m.group(c.value_group), start)
-            else:
-                if m.start() == m.end():
-                    continue
-                push(c, m.group(0), m.start())
+        pos = 0
+        while pos is not None:
+            resume = None
+            for m in c.regex.finditer(text, pos):
+                if c.value_group:
+                    start, end = m.start(c.value_group), m.end(c.value_group)
+                    if start == -1 or start == end:
+                        continue
+                    resume = push(c, m.group(c.value_group), start)
+                else:
+                    if m.start() == m.end():
+                        continue
+                    resume = push(c, m.group(0), m.start())
+                if resume is not None:
+                    break  # scan again from there: a second IBAN may follow the first
+            pos = resume
 
     # Spelled-out digits ("tc sıfır sekiz iki beş üç dört beş dokuz yedi altı
     # dokuz") -- see spelled_digits.py's module docstring for why this is
@@ -298,7 +512,12 @@ def detect(text: str, config: Optional[dict] = None, action_mode: str = "detect"
             "category": c.category_id, "source": c.source, "severity": c.severity, "value": cand["value"],
             "start": cand["start"], "end": cand["end"], "label": c.label, "message": _format_message(c.label, locale),
             "action": action_mode, "block": action_mode == "block", "replacement": replacement,
-            "confidence": c.base_score, "detector": "pattern", "evidence": ["spelled digits"],
+            # Tier A (validator passed): the category's own score and exactly
+            # ['spelled digits']. Tiers B-D carry their own confidence and
+            # evidence (see spelled_digits.py).
+            "confidence": cand["confidence"] if "confidence" in cand
+            else (apply_context_boost(c.base_score, True) if cand.get("contextBoost") else c.base_score),
+            "detector": "pattern", "evidence": list(cand.get("evidence") or ["spelled digits"]),
         })
 
     if customs:
@@ -326,11 +545,21 @@ def detect(text: str, config: Optional[dict] = None, action_mode: str = "detect"
                 if hit_cap and c.custom:
                     skip(c.custom, f"stopped after {DEFAULT_MAX_MATCHES} matches")
 
+    if rejected_ibans:
+        raw = [f for f in raw if not (
+            f["source"] == "builtin" and f["category"] not in _IBAN_CATEGORIES
+            and any(s <= f["start"] and f["end"] <= e for s, e in rejected_ibans))]
+
     resolved = _resolve_overlaps(raw)
     min_confidence = detection.get("minConfidence")
     if not min_confidence or min_confidence <= 0:
-        return resolved
-    return [f for f in resolved if (f.get("confidence") if f.get("confidence") is not None else 1) >= min_confidence]
+        return resolved, rejected_ibans
+    return [f for f in resolved if (f.get("confidence") if f.get("confidence") is not None else 1) >= min_confidence], rejected_ibans
+
+
+def _in_rejected_iban(c: dict, rejected: list) -> bool:
+    """Is this candidate (not an IBAN itself) wholly inside a rejected IBAN's span?"""
+    return c["category"] not in _IBAN_CATEGORIES and any(s <= c["start"] and c["end"] <= e for s, e in rejected)
 
 
 # ── Fusion (L1 + L2 + L3) ─────────────────────────────────────────────────
@@ -404,6 +633,19 @@ def fuse_candidates(text: str, candidates: list[dict], min_confidence: float) ->
     return [c for c in resolved if c["baseScore"] >= min_confidence]
 
 
+def _drop_number_word_names(candidates: list[dict]) -> list[dict]:
+    """A gazetteer or CNN PERSON/ORG/LOC span made only of number words
+    ("Elli", "Yüz Yirmi") that overlaps a spelled-number finding is dropped
+    before fusion, so it can neither beat nor split that finding."""
+    spelled = [c for c in candidates if _has_spelled_digits_evidence(c)]
+    if not spelled:
+        return candidates
+    return [c for c in candidates
+            if not (c["category"] in NAME_CATEGORIES and not _has_spelled_digits_evidence(c)
+                    and any(_ranges_overlap(c, s) for s in spelled)
+                    and is_number_words_only(c["value"]))]
+
+
 def _find_unvalidated_card_candidates(text: str, locale: str) -> list[dict]:
     """'pattern+ner-verified'-ONLY: a 13-19 digit, card-shaped number (issuer
     prefix 3/4/5/6/9792) that FAILS Luhn still becomes a ``creditCard``
@@ -432,7 +674,7 @@ def _find_unvalidated_card_candidates(text: str, locale: str) -> list[dict]:
     for m in shape.finditer(text):
         if m.start() == m.end():
             continue
-        digits = re.sub(r"\D", "", m.group(0))
+        digits = re.sub(r"[^0-9]", "", m.group(0))
         if not re.match(r"(?:[3-6]|9792)", digits):
             continue
         if validate_luhn(m.group(0)):
@@ -477,8 +719,15 @@ async def detect_async(text: str, config: Optional[dict] = None, action_mode: st
 
     pattern_config = dict(config)
     pattern_config["detection"] = {**detection, "minConfidence": 0}
-    pattern_findings = detect(text, pattern_config, action_mode)
+    pattern_findings, rejected_ibans = _detect_core(text, pattern_config, action_mode)
     candidates = [_finding_to_candidate(f) for f in pattern_findings]
+
+    def add(c: dict) -> None:
+        # What `detect()` does for the regex front: nothing is reported from inside a
+        # rejected IBAN's span, whichever tier found it (dictionary, NER, an
+        # unvalidated card candidate).
+        if not _in_rejected_iban(c, rejected_ibans):
+            candidates.append(c)
 
     def boost(c: dict) -> dict:
         if not context_boost_enabled:
@@ -493,7 +742,7 @@ async def detect_async(text: str, config: Optional[dict] = None, action_mode: st
 
     if mode in ("pattern+dictionary", "pattern+dictionary+ner", "pattern+ner-verified"):
         for c in scan_dictionary(text, config.get("languages")):
-            candidates.append(boost(c))
+            add(boost(c))
 
     if mode == "pattern+dictionary+ner":
         from . import ner  # lazy: onnxruntime is an optional dependency
@@ -505,7 +754,7 @@ async def detect_async(text: str, config: Optional[dict] = None, action_mode: st
         # recall on a held-out identifier-probe set from 0.79 to 0.15.
         for c in ner_result["candidates"]:
             if c["category"] in NAME_CATEGORIES:
-                candidates.append(boost(c))
+                add(boost(c))
         for note in ner_result["degraded"]:
             degraded.append(f"ner: {note['reason']}")
 
@@ -520,7 +769,7 @@ async def detect_async(text: str, config: Optional[dict] = None, action_mode: st
         # judging like any other `creditCard` candidate.
         if any(c.id == "creditCard" for c in _pick_active_builtins(config)):
             for cand in _find_unvalidated_card_candidates(text, locale):
-                candidates.append(boost(cand))
+                add(boost(cand))
 
         to_judge_idx: list[int] = []
         spans_for_judge: list[dict] = []
@@ -582,7 +831,7 @@ async def detect_async(text: str, config: Optional[dict] = None, action_mode: st
                 typ = CATEGORY_TO_CNN_TYPE.get(s["category"])
                 is_identifier = typ in ("PHONE", "EMAIL", "ID", "FIN")
                 if not is_identifier:
-                    candidates.append(s)
+                    add(s)
                     continue
                 # The regex front owns identifier existence and type wherever it
                 # fired (it has the checksums); the CNN adds an identifier only
@@ -601,8 +850,9 @@ async def detect_async(text: str, config: Optional[dict] = None, action_mode: st
                 w = verify["nerOnlyWeight"] if typ == "EMAIL" else verify["nerOnlyNumberWeight"]
                 s["baseScore"] = s["baseScore"] * w
                 s["evidence"] = s["evidence"] + [f"ner-only weight={w:.2f}"]
-                candidates.append(s)
+                add(s)
 
+    candidates = _drop_number_word_names(candidates)
     fused = fuse_candidates(text, candidates, min_confidence)
     findings = sorted((_candidate_to_finding(c, locale, action_mode) for c in fused), key=lambda f: f["start"])
     return {"findings": findings, "degraded": degraded}

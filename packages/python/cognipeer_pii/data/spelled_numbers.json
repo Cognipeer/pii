@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "doc": "Tables of the spelled-number scanner (spelled_digits.py / spelledDigits.js). Both ports load this file, so the words, the gate table, the guards and the tier constants cannot drift apart. This copy and packages/js/data/spelled_numbers.json must stay byte-identical (a test checks it). Every word and trigger is written in the ASCII fold (i, s, g, u, o, c; lower case); the code folds the text the same way, one character to one character.",
+  "limits": {
+    "gate_window": 44,
+    "gate_max_filler_words": 2,
+    "gate_suffix_min_word_letters": 4,
+    "gate_suffix_max_letters": 4,
+    "max_run_tokens": 40,
+    "min_number_words": 2,
+    "truncation_lookahead": 6,
+    "min_digits_gated_tier_c": 8,
+    "max_digits_gated_tier_c": 34,
+    "min_digits_truncated_iban": 10,
+    "min_groups_ungated_tckn": 5,
+    "min_groups_ungated_card": 7,
+    "min_groups_ungated_phone": 6,
+    "progression_min_groups": 4,
+    "clock_max_group": 59,
+    "year_first_groups": [19, 20]
+  },
+  "tiers": {
+    "unverified": { "confidence": 0.6, "evidence": ["spelled digits", "unverified"] },
+    "length_mismatch": { "confidence": 0.45, "evidence": ["spelled digits", "length mismatch"] },
+    "truncated": { "confidence": 0.5, "evidence": ["spelled digits", "truncated"] }
+  },
+  "separators": {
+    "run": " \t\n\r\f\u000b ,-",
+    "gate": " \t\n\r\f\u000b :=,'’\"“”()-/#"
+  },
+  "words": {
+    "tr_unit": { "sifir": 0, "bir": 1, "iki": 2, "uc": 3, "dort": 4, "bes": 5, "alti": 6, "yedi": 7, "sekiz": 8, "dokuz": 9 },
+    "tr_tens": { "on": 10, "yirmi": 20, "otuz": 30, "kirk": 40, "elli": 50, "altmis": 60, "yetmis": 70, "seksen": 80, "doksan": 90 },
+    "tr_hundred": ["yuz"],
+    "thousand": ["bin"],
+    "en_unit": { "zero": 0, "oh": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9 },
+    "en_teen": { "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15, "sixteen": 16, "seventeen": 17, "eighteen": 18, "nineteen": 19 },
+    "en_tens": { "twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90 },
+    "en_repeat": { "double": 2, "triple": 3 }
+  },
+  "weak_anchors": ["on", "oh", "one", "bin"],
+  "raw_collisions": { "on": ["ö", "Ö"] },
+  "gates": {
+    "TCKN": [
+      "tc", "t.c.", "tckn", "tc kimlik", "tc kimlik no", "tc kimlik numara", "tc no",
+      "kimlik no", "kimlik numara", "vatandaslik no", "vatandaslik numara", "nufus cuzdani",
+      "national id", "id number"
+    ],
+    "CARD": [
+      "kart", "kart no", "kart numara", "kredi kart", "kredi kart no", "kredi kart numara",
+      "banka kart", "banka kart no", "card", "card number", "credit card", "credit card number",
+      "debit card", "debit card number", "visa", "mastercard", "master card", "amex"
+    ],
+    "IBAN": ["iban", "iban no", "iban numara", "tr iban"],
+    "VKN": [
+      "vkn", "vergi no", "vergi numara", "vergi kimlik", "vergi kimlik no", "vergi kimlik numara"
+    ],
+    "PHONE": [
+      "tel", "tel no", "telefon", "telefon no", "telefon numara", "gsm", "gsm no", "cep", "cep no",
+      "cep telefon", "cep telefon numara", "phone", "phone number", "mobile", "mobile number",
+      "cell", "cell phone", "cellphone", "cell number", "call me"
+    ]
+  },
+  "guards": {
+    "words": [
+      "yas", "yasinda", "yasindaki", "yasindayim", "lira", "liralik", "tl", "euro", "dolar", "dolarlik",
+      "saat", "saatte", "dakika", "dakikada", "saniye", "saniyede", "yil", "yili", "yilin", "yilinda",
+      "kat", "kati", "katta", "daire", "dairesi", "numara",
+      "iphone", "ipad", "galaxy", "pixel", "macbook", "playstation", "xbox", "windows",
+      "years", "year", "dollars", "dollar", "euros", "pounds", "hours", "hour", "minutes", "minute",
+      "seconds", "second", "floor", "apartment"
+    ],
+    "symbols": ["₺", "€", "$", "£"]
+  }
+}

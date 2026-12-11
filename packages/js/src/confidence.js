@@ -68,23 +68,77 @@ const CONTEXT_WINDOW = 60;
  * plain ASCII 'I' folds the English way. `dictionary.js` uses a SEPARATE,
  * Turkish-locale fold for matching against the Turkish gazetteer, where the
  * opposite choice is correct -- see that file's header.
+ *
+ * It also folds the Turkish dotless 'ı' (U+0131) to 'i', so the lower case of
+ * Turkish "IBAN" ("ıban") and the all-caps "SAYIN" both meet a context word
+ * written with either letter. Both sides of every comparison go through this
+ * one function, so a match that held before still holds; only more match. A
+ * caller that must keep 'ı' apart from 'i' uses `foldExact`.
  */
 function foldGeneral(s) {
+  return foldExact(s).replace(/ı/g, 'i');
+}
+
+/**
+ * The original `foldGeneral`: 'İ' becomes plain 'i', then `toLowerCase()`, and
+ * the dotless 'ı' stays distinct from 'i'. `scanCustomPhrases` uses it, because
+ * a caller-supplied phrase is exact data ("ısı" and "isi" are different words).
+ */
+function foldExact(s) {
   return s.replace(/İ/g, 'i').toLowerCase();
 }
 
 /**
+ * The context window around [start, end) (UTF-16 offsets) as [from, to): up to
+ * CONTEXT_WINDOW CODE POINTS either side, a surrogate pair counting once, as in
+ * the Python port (where a string index is a code point). Counting UTF-16 units
+ * here would let an emoji between a word and its value push the word out of the
+ * window in one port only.
+ */
+function contextBounds(text, start, end) {
+  let from = start;
+  for (let n = 0; n < CONTEXT_WINDOW && from > 0; n++) {
+    from--;
+    if (from > 0 && isLowSurrogate(text.charCodeAt(from)) && isHighSurrogate(text.charCodeAt(from - 1))) from--;
+  }
+  let to = end;
+  for (let n = 0; n < CONTEXT_WINDOW && to < text.length; n++) {
+    to += isHighSurrogate(text.charCodeAt(to)) && to + 1 < text.length && isLowSurrogate(text.charCodeAt(to + 1)) ? 2 : 1;
+  }
+  return [from, to];
+}
+
+function isHighSurrogate(code) { return code >= 0xd800 && code <= 0xdbff; }
+function isLowSurrogate(code) { return code >= 0xdc00 && code <= 0xdfff; }
+
+/**
  * Case-insensitive substring search for any of `words` within
- * CONTEXT_WINDOW characters either side of [start, end). Returns the first
- * matching word or null.
+ * CONTEXT_WINDOW characters (code points) either side of [start, end).
+ * Returns the first matching word or null.
+ *
+ * Tries `foldExact` first: a plain substring match with 'ı' folded would find the
+ * word "sayın" inside the English "saying".
  */
 function findContextWord(text, start, end, words) {
   if (!words || words.length === 0) return null;
-  const from = Math.max(0, start - CONTEXT_WINDOW);
-  const to = Math.min(text.length, end + CONTEXT_WINDOW);
-  const window = foldGeneral(text.slice(from, to));
+  const [from, to] = contextBounds(text, start, end);
+  const window = foldExact(text.slice(from, to));
+  const foldedWindow = window.replace(/ı/g, 'i');
   for (const word of words) {
-    if (window.includes(foldGeneral(word))) return word;
+    const exact = foldExact(word);
+    if (window.includes(exact)) return word;
+    // Dotless-ı words also meet text written without it: all-caps "SAYIN",
+    // ASCII "kimlik numarasi". A word whose folded form is plain ASCII ("sayın" ->
+    // "sayin", "adına" -> "adina") is also a piece of English words ("saying",
+    // "Madina"), so it must stand alone; a phrase or a word with other Turkish
+    // letters ("kimlik numarası", "yaşadığı") is no such risk.
+    if (exact.includes('ı')) {
+      const folded = exact.replace(/ı/g, 'i');
+      if (/^[\x00-\x7f]*$/.test(folded) && !folded.includes(' ')) {
+        const escaped = folded.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        if (new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`, 'u').test(foldedWindow)) return word;
+      } else if (foldedWindow.includes(folded)) return word;
+    }
   }
   return null;
 }
@@ -94,15 +148,21 @@ function findContextWord(text, start, end, words) {
  * longer token. A word of four characters or fewer must not end inside one
  * either ("tc" in "etc" or "tcp"); a longer word may, so that "kimlik numara"
  * still matches the suffixed "kimlik numaram" and "kimlik numarası".
+ *
+ * `suffix` lets a short word take a suffix of up to that many letters, and
+ * nothing longer: `suffix = 4` makes "iban" match "ibanım" and "ibanımız" (the
+ * Turkish possessive), but still not "ibanezi" or "ibanlarımız".
  */
-function findBoundedContextWord(text, start, end, words) {
+function findBoundedContextWord(text, start, end, words, suffix) {
   if (!words || words.length === 0) return null;
-  const from = Math.max(0, start - CONTEXT_WINDOW);
-  const to = Math.min(text.length, end + CONTEXT_WINDOW);
+  const [from, to] = contextBounds(text, start, end);
   const window = foldGeneral(`${text.slice(from, start)} ${text.slice(end, to)}`);
   for (const word of words) {
     const folded = foldGeneral(word).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const tail = word.length <= 4 ? '(?![\\p{L}\\p{N}])' : '';
+    let tail = '';
+    // The suffix letters are Python's `[^\W\d_]`: letters and the numeric letters
+    // (Nl, No: superscripts, Roman numerals), which `str.isalnum` counts as alphanumeric.
+    if (word.length <= 4) tail = suffix > 0 ? `[\\p{L}\\p{Nl}\\p{No}]{0,${Math.floor(suffix)}}(?![\\p{L}\\p{N}])` : '(?![\\p{L}\\p{N}])';
     if (new RegExp(`(?<![\\p{L}\\p{N}])${folded}${tail}`, 'u').test(window)) return word;
   }
   return null;
@@ -130,4 +190,4 @@ function noisyOr(scores) {
 }
 
 module.exports = {
-  trimEntitySpan, CONTEXT_WINDOW, foldGeneral, findContextWord, findBoundedContextWord, applyContextBoost, noisyOr };
+  trimEntitySpan, CONTEXT_WINDOW, foldGeneral, foldExact,findContextWord, findBoundedContextWord, applyContextBoost, noisyOr };

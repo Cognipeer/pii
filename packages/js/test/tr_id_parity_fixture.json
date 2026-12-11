@@ -1,0 +1,2949 @@
+{
+ "description": "Shared fixture for the Turkish-identifier work (spec sections A and C) and the review fixes after it. Read by packages/python/tests/test_tr_id.py and packages/js/test/tr_id.js. Expectations are hand-written: category, value, confidence, evidence; start/end follow the text. A case with \"astral\": true has a character outside the BMP before its matches: its start/end are CODE POINTS; Python reports code points natively and the JavaScript test converts its UTF-16 offsets before comparing (finding offsets are native to each port: code points in Python, UTF-16 code units in JavaScript).",
+ "lcg": "x = (x * 1664525 + 1013904223) mod 2^32; a digit is floor(x * 10 / 2^32)",
+ "vkn": {
+  "valid": [
+   "4540536920",
+   "1000000000",
+   "1000000018",
+   "1000000026",
+   "1000000034",
+   "1000000041"
+  ],
+  "invalid": [
+   "1234567899",
+   "4540536921",
+   "0000000000",
+   "454053692",
+   "45405369200",
+   "45405369２0"
+  ],
+  "seed": 20261210,
+  "count": 10000,
+  "bits": "0010000000000000000000000000000000000110000000000011000001010000001000010010000000010000010100000000000100000000000000000000001100000000010101000000100000000000000000000000000010010100000100000000000001000010000000001000000000000000000100000000001100000010100000000000000010000101000000000100100000110000000000000000000001000001000100010010000001100000001000000000000000000000000000100010000000000000000010000100000110000000000000100000000000100000010000000000100000010000000100010000000000000000001001000000000000011000110001000000000100000010000000001000000000001000000000000001000000000000000010000000100000000000000000001000000000001000000000000000000000101101000000000000000000000000000000000110001000000000000000000000000000000000100000000010000100000000000000000000000110100000000100000000000000000000000000000000001000001010000000000000010000000000000000000000000001000100000000000000001000000000001000000000000000000010000000000001000000000000000000001000100001000000010000000000000000000000000001001000010101100000000000000001010000100001000010110000100000000000000000010000000001000000000000000000000000000000000000000000000000000000000000000001000000100000000100000000100000000000100000000010100000000010000001000000000000000000000000000000000000100110000010001000110000010001001010000100010000000100000000000000001000001000000000000000000000000000000010010000100000000000000000001000000000010100000000000011001000000000000100100000000001000001000010000000000000111010000001010000001000100100000010000000000000000000001000000110000000000000000010000000000000011000100000010000001010000000000000000000100000010001000000100000000000100101000000000000100000000000000010000000010000001110000000000000010000000000000000001001000000000000000000000000010000000000100001000000000000000000000000001000010000100000000000001010000101000000100000000100100000000001000000000000100000001000000000010111010000000000001101010000101000000000010000000000000000000000100000000000010000000000000000010000100000000000000000000000000000010010001000000000000000000000000010000000000000010001010000000000000000010000001001000010010000000000000010000000001000000001000000000010000001010000000000010010000100000000000000000100000101010000000000000000000101100000000000000000001000000001000010000010100000000000000000000001000000000100000000000000000000100000000100110000010000000000010000000000001000000000010000000000000000000000000000000000000000100000000000000000000010000000000000000000001100000000001000100010000100000010000000000000000000000001000000000100000010000000000000100000010000000000000100000000000000000000000100000000000000100000000110100000000000100000001000000000000000000000000000010000000000000000001000000000010001000000001000100000000100000000101010000010100000000010000100100100000000010000000000000011010000100000110000001000000100011000000000000000000000000000001000000000000001010000000000000000000100000000001000000000000000010100000000000000000001000000010000100000110000000000100000101000000000010001000000000000000000001100010100100000000000000000000000000000000000000000000000000000000000001000000000010000000000000000000000000000000000000000000010100000010000100000001000000010000000000000000000000010000000000000100000000000000000000000000000000010000000000000000010000000011000000000000000000000000000000000000000000000000000000110000000000000000000000000000100010000000000000000000000100000100000000000000000000000001001000010000000101000010000000000000000000000000000000100000101010000000100110000100000001000000000000000000000000000000010000001101000010000000100000100000000000000010100010000000000000010000000001001000000000000000000000001000000000000010000000000000000000001000000100000000000000000000000001000000010000000001000000010000011001000000000000011000000000000000000000100100000100000000000000000000000000000000000010010001000001001010000000000000001010000000000000000000001001000000000001000000001000000000000000000000000000100001000100000100000000000000000000010000000010000000000000010000000010010000000000110000000000000001000000110000000000000000000010100000000000000001001000001000000000000000000010000000000000000000000001000000000000010000010000000000110000000000000000101000000000000000110101000000000000100000100000000011000000000000000011000000000000000000001000000000010001000000000000000000000000000000000000000000000000000000001000001001000001000001000000001000100000000000000000000000000000000000000000010000000001000000000000000000000000010000000001010000000000000000000000000100000100000000000000000000000010000000000000001000000010000000000000000000000000000000000000010000000011100000000100000000000000000000000000000100000000010001100000001000000000000000110001000000000100001000000001000010010000011000000000100000000000000000000000100100101000000100000100010000000000000000000001000000000101000010000100100000000000000000100001000000000100000010100000010000100000001000100000100000000000000100000000000000101000000000100000000000000010000010000000000000000000100001000000000000000000000000000000000000000000000000000000000000010000000010010100000000000010010001001000010000000000000000000010001000000000000000000100000000000000000000000000000000000000000000000000000000000000010000000101000000000000010000000000000100000000000000010000000000000000000000000000000000000010000000000001000000000010000000000000000000100000000000000001000000000000000000000100001000000000100000000010000000000000000000000010010100101000000000100000000000000001000001000000000010100000000100000000000100110001000000000000000000000000000000001000000000000000000000010000000000000100000001000000000000000000000001000000000000000000001000100000000001000000000000010000000000000000000000000100000000000000000000000000000000000000000000000000100000001110000100000000000100110000000100000000001000010000000001000000000010000010000000000110010000000000000000000011000000010000000000000000000000000000000000000000000000000000000001100000010000000000000001000000101000000000000000000000000000000010001000000000000100000000000000000000000000100000010000000010000000000000000010000000000110000001000000100000000000000000100000000000000000000001100000000000000001000000000000001001000000000000000010000000000000000001000100000000000000100100000000000110000000001001000000000000101000000100000000100000010000010100001000001000010000000000000000000000000000000000000000001000000000000000001000000001000000100000000000100000000000000000000100001000000000010000000000000000000000000000010000000000100000000000000000000000000000000000000000000000000100110000000000000010010000000000000000000001000000000000000000010000000000000010000100010100000000000000000000000100000000100000000000000100000010000000000000000000000000000000000100010000000000000000010000000000000000000000000100001000000000000000000000000000000000000000000001000000000000000000000000000100000000010000000100000010010000000100001100000001000010000010000000001010000000000100000000000000001010001000000000000000100000000110100000000010000000000000000000000000001000000010010000000010010000000000100000000000000000011000000000100000100001000000000000010100000010001000000000100001000000000001000100100000010000000000000000000000000000000000000000000001000000001000100000010000000000001110000000100100000000001000000000000010000000010000000100000000110000000000000000010110100101000000000000000000000000000101001000000000000000000000000000100000000000000000000000000000000000010000000000000000100000000000001000100000000000010000000010000000000000000010000000000000000000011001000000000011000000000000000000000100000000001000000100001000110000000000011000000000000000001000000000000000000010000000010000100000001000100101000000000000000000000000000000010000100000000000000001100000001000000000001011000000001000000000000000000000000000001100000000000000000000000001000000000000000001001000000000000001000000011001000000010000010000000100010000001000100000000000000001000000000101000000000000000000000000000000000000000010001000000000000001100000010000000000000000001000000000000001000000000010000000000000000010001000000000000000000100000010000010000000100000000000000000000000000001100000000100000000001000010000000000000000000000000001000000010000000000000000000000000000000000000000000100010001001000000000000001000000000000100010000000000000000100000000010000000000001000000000000000000000000000001000000000000000100000000010000001000000000000000000000000001000000000010000111010000110000101000000000000011100010000000000000100011001000000000000100000000000000000010000000010000010100000000010100010001000001000000000101010000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000100000000001000000000000000000000000000000011000000000000000101000000000000100000000010101000000000000000000000000100000000100000110000000000001010000000011000000000000000000000000000010000000000101000000010000000001110000001000000000000000000000001001000100100000000100000000000000001010001001000000010000001100001000000000000000001000010000100100000000000000000010000000000000000000010000000010000000100000000000000000000000001000000100000000100000000010000100001000000000000000000000000000000010000010001000100000000000000001000000001000000000000000000000000000000000100001000000000010000100000000000100000000000000000000000000000000000100000000000000000000000000000000010000000001000000000000000000000000001000000001000000000000000000000000000110000000000000000001101001000000100000011000000100010000010100000001000000000000000000100000000000011000000010001000000000110000000000000000000000001000000000000001000000000000000000000000000010001011000000000000001010000010000010000000001010100000000000000100000000000100100000000000000000000000000000100010001000010010000000100000100000000000011100000000000000000000000000010100100000010000001000000100010000000000000000000000100100010000000000000100000100010010000000000010110000000000001100000000000010000000000000000000010100000100000000000000000"
+ },
+ "iban": {
+  "valid": [
+   "TR330006100519786457841326",
+   "TR33 0006 1005 1978 6457 8413 26",
+   "TR33-0006-1005-1978-6457-8413-26",
+   "GB29 NWBK 6016 1331 9268 19",
+   "GB29NWBK60161331926819",
+   "DE89 3704 0044 0532 0130 00",
+   "FR14 2004 1010 0505 0001 3M02 606",
+   "gb29nwbk60161331926819"
+  ],
+  "invalid": [
+   "TR330006100519786457841327",
+   "TR780000000000000000000000",
+   "GB29 NWBK 6016 1331 9268 18",
+   "VF15R0M0H12345678",
+   "TR33",
+   "",
+   "TR33 0006 1005 1978 6457 8413 2６",
+   "GB29 NWBK 6016 1331 9268 1é"
+  ],
+  "seed": 97,
+  "count": 2000,
+  "bits": "00001010001100101001101101000101000101111100100100100011110101011010010101000001101011011010110010101011101001010101010010011010100000101100001000011111010110001101110100010101010101001111011101100100011110100010000110101000111110011100110001000010000000111011111111100111010101100101101000100111110001101110011111111000110101100010110000011001101100100110101100110001100010010110100000001010000100111111101100101110001010000111000011001100010101001110101101000000111101111011110111110000110110111010110100100100000100001011011010010110110011001001010000011111001000010111100000000101011111001010101101000111101111000101001111001001111110110101100000110101110000101101001110010011001011000000000000001100001010001100111101100110110001000100100010100001110100100011100101011001111010110110100011001110001101101011000010011000101111100101110011000100100010011100111111111110001000111000010010101001001001111011111000010111111101000011001010110101011001010100100100111011010000010111000001101011001000111011010010100101111000011001111000111111011011000100010011010100111110010001100111110011011011100111001000011100101101100010010000101101011110101011000101100110101111000110011100000001011111001101010000101101101100101000000000000010100010010000011010110110110011000010010100001001100111101100111110001011000010111000111100011010111010000101100100011001110000001111111110111101010000111000010111111000001001011111100101010011110010001001100000101001101101010110000110101100101101110110011111111100101000111011011011110000100111001111011000100011011010101000100001011110101000100101111110010010101100001001010110010011110110011110101000000000100000110000100000001000010111101101111001000011100110100110011001000100000101011001111010110100101010011110110110000010011000010111011111111001001111101010101000100001001100000000000011000110011100011110010010010100010000100010101011001100000001011101011011001010010001101110001101100100000011110100111010001000000101001000010100111011000010100000100101110101"
+ },
+ "isoAlpha2": [
+  "AD",
+  "AE",
+  "AF",
+  "AG",
+  "AI",
+  "AL",
+  "AM",
+  "AO",
+  "AQ",
+  "AR",
+  "AS",
+  "AT",
+  "AU",
+  "AW",
+  "AX",
+  "AZ",
+  "BA",
+  "BB",
+  "BD",
+  "BE",
+  "BF",
+  "BG",
+  "BH",
+  "BI",
+  "BJ",
+  "BL",
+  "BM",
+  "BN",
+  "BO",
+  "BQ",
+  "BR",
+  "BS",
+  "BT",
+  "BV",
+  "BW",
+  "BY",
+  "BZ",
+  "CA",
+  "CC",
+  "CD",
+  "CF",
+  "CG",
+  "CH",
+  "CI",
+  "CK",
+  "CL",
+  "CM",
+  "CN",
+  "CO",
+  "CR",
+  "CU",
+  "CV",
+  "CW",
+  "CX",
+  "CY",
+  "CZ",
+  "DE",
+  "DJ",
+  "DK",
+  "DM",
+  "DO",
+  "DZ",
+  "EC",
+  "EE",
+  "EG",
+  "EH",
+  "ER",
+  "ES",
+  "ET",
+  "FI",
+  "FJ",
+  "FK",
+  "FM",
+  "FO",
+  "FR",
+  "GA",
+  "GB",
+  "GD",
+  "GE",
+  "GF",
+  "GG",
+  "GH",
+  "GI",
+  "GL",
+  "GM",
+  "GN",
+  "GP",
+  "GQ",
+  "GR",
+  "GS",
+  "GT",
+  "GU",
+  "GW",
+  "GY",
+  "HK",
+  "HM",
+  "HN",
+  "HR",
+  "HT",
+  "HU",
+  "ID",
+  "IE",
+  "IL",
+  "IM",
+  "IN",
+  "IO",
+  "IQ",
+  "IR",
+  "IS",
+  "IT",
+  "JE",
+  "JM",
+  "JO",
+  "JP",
+  "KE",
+  "KG",
+  "KH",
+  "KI",
+  "KM",
+  "KN",
+  "KP",
+  "KR",
+  "KW",
+  "KY",
+  "KZ",
+  "LA",
+  "LB",
+  "LC",
+  "LI",
+  "LK",
+  "LR",
+  "LS",
+  "LT",
+  "LU",
+  "LV",
+  "LY",
+  "MA",
+  "MC",
+  "MD",
+  "ME",
+  "MF",
+  "MG",
+  "MH",
+  "MK",
+  "ML",
+  "MM",
+  "MN",
+  "MO",
+  "MP",
+  "MQ",
+  "MR",
+  "MS",
+  "MT",
+  "MU",
+  "MV",
+  "MW",
+  "MX",
+  "MY",
+  "MZ",
+  "NA",
+  "NC",
+  "NE",
+  "NF",
+  "NG",
+  "NI",
+  "NL",
+  "NO",
+  "NP",
+  "NR",
+  "NU",
+  "NZ",
+  "OM",
+  "PA",
+  "PE",
+  "PF",
+  "PG",
+  "PH",
+  "PK",
+  "PL",
+  "PM",
+  "PN",
+  "PR",
+  "PS",
+  "PT",
+  "PW",
+  "PY",
+  "QA",
+  "RE",
+  "RO",
+  "RS",
+  "RU",
+  "RW",
+  "SA",
+  "SB",
+  "SC",
+  "SD",
+  "SE",
+  "SG",
+  "SH",
+  "SI",
+  "SJ",
+  "SK",
+  "SL",
+  "SM",
+  "SN",
+  "SO",
+  "SR",
+  "SS",
+  "ST",
+  "SV",
+  "SX",
+  "SY",
+  "SZ",
+  "TC",
+  "TD",
+  "TF",
+  "TG",
+  "TH",
+  "TJ",
+  "TK",
+  "TL",
+  "TM",
+  "TN",
+  "TO",
+  "TR",
+  "TT",
+  "TV",
+  "TW",
+  "TZ",
+  "UA",
+  "UG",
+  "UM",
+  "US",
+  "UY",
+  "UZ",
+  "VA",
+  "VC",
+  "VE",
+  "VG",
+  "VI",
+  "VN",
+  "VU",
+  "WF",
+  "WS",
+  "YE",
+  "YT",
+  "ZA",
+  "ZM",
+  "ZW"
+ ],
+ "detect": [
+  {
+   "id": "vkn-valid-context",
+   "text": "Vergi No: 4540536920",
+   "categories": [
+    "tr_vkn"
+   ],
+   "expected": [
+    {
+     "category": "tr_vkn",
+     "value": "4540536920",
+     "start": 10,
+     "end": 20,
+     "confidence": 0.6,
+     "evidence": [
+      "checksum/format validated",
+      "context word \"vergi no\""
+     ]
+    }
+   ],
+   "languages": [
+    "tr"
+   ]
+  },
+  {
+   "id": "vkn-valid-no-context",
+   "text": "sipariş no 4540536920 işlendi",
+   "categories": [
+    "tr_vkn"
+   ],
+   "expected": [
+    {
+     "category": "tr_vkn",
+     "value": "4540536920",
+     "start": 11,
+     "end": 21,
+     "confidence": 0.25,
+     "evidence": [
+      "checksum/format validated"
+     ]
+    }
+   ],
+   "languages": [
+    "tr"
+   ]
+  },
+  {
+   "id": "vkn-old-algorithm-vector-now-invalid",
+   "text": "Vergi No: 1234567899",
+   "categories": [
+    "tr_vkn"
+   ],
+   "expected": [],
+   "languages": [
+    "tr"
+   ],
+   "note": "valid under the old tmp==0 adds 9 rule, invalid under GIB"
+  },
+  {
+   "id": "vkn-leading-one-valid",
+   "text": "VKN 1000000000 kayıtlı",
+   "categories": [
+    "tr_vkn"
+   ],
+   "expected": [
+    {
+     "category": "tr_vkn",
+     "value": "1000000000",
+     "start": 4,
+     "end": 14,
+     "confidence": 0.6,
+     "evidence": [
+      "checksum/format validated",
+      "context word \"vkn\""
+     ]
+    }
+   ],
+   "languages": [
+    "tr"
+   ],
+   "note": "first digit 1 always hits the tmp == 0 branch"
+  },
+  {
+   "id": "iban-generic-valid",
+   "text": "GB29 NWBK 6016 1331 9268 19",
+   "categories": [
+    "iban"
+   ],
+   "expected": [
+    {
+     "category": "iban",
+     "value": "GB29 NWBK 6016 1331 9268 19",
+     "start": 0,
+     "end": 27,
+     "confidence": 0.85,
+     "evidence": [
+      "checksum/format validated"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iban-generic-valid-letters",
+   "text": "FR14 2004 1010 0505 0001 3M02 606",
+   "categories": [
+    "iban"
+   ],
+   "expected": [
+    {
+     "category": "iban",
+     "value": "FR14 2004 1010 0505 0001 3M02 606",
+     "start": 0,
+     "end": 33,
+     "confidence": 0.85,
+     "evidence": [
+      "checksum/format validated"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iban-generic-invalid-dropped",
+   "text": "GB29 NWBK 6016 1331 9268 18",
+   "categories": [
+    "iban"
+   ],
+   "expected": []
+  },
+  {"id": "iban-dotless-lower-case-word", "text": "ıban TR78 3084 7760 7414 9124 9631 34", "categories": ["tr_iban"], "expected": [{"category": "tr_iban", "value": "TR78 3084 7760 7414 9124 9631 34", "start": 5, "end": 37, "confidence": 0.6, "evidence": ["checksum failed", "context word \"iban\""]}], "languages": ["tr"], "note": "the lower case of Turkish IBAN is 'ıban' (dotless); the context word is 'iban'"},
+  {"id": "iban-dotless-lower-case-possessive", "text": "ıbanım TR78-3084-7760-7414-9124-9631-34", "categories": ["tr_iban"], "expected": [{"category": "tr_iban", "value": "TR78-3084-7760-7414-9124-9631-34", "start": 7, "end": 39, "confidence": 0.6, "evidence": ["checksum failed", "context word \"iban\""]}], "languages": ["tr"]},
+  {"id": "iban-dotless-word-generic", "text": "ıban: GB29 NWBK 6016 1331 9268 18", "categories": ["iban"], "expected": [{"category": "iban", "value": "GB29 NWBK 6016 1331 9268 18", "start": 6, "end": 33, "confidence": 0.6, "evidence": ["checksum failed", "context word \"iban\""]}], "note": "the same for the generic iban category"},
+  {"id": "iban-dotless-word-inside-another-word", "text": "kaıban TR78 3084 7760 7414 9124 9631 34", "categories": ["tr_iban"], "expected": [], "languages": ["tr"], "note": "the word must still start a token"},
+  {"id": "ic-context-word-all-caps-tckn", "text": "KİMLİK NUMARASI 10000000146", "categories": ["tc_kimlik"], "expected": [{"category": "tc_kimlik", "value": "10000000146", "start": 16, "end": 27, "confidence": 0.99, "evidence": ["checksum/format validated", "context word \"kimlik numarası\""]}], "languages": ["tr"], "note": "all-caps Turkish text lower-cases to 'numarasi' with an ASCII i; the word is 'numarası'"},
+  {"id": "ic-context-word-ascii-tckn", "text": "kimlik numarasi 10000000146", "categories": ["tc_kimlik"], "expected": [{"category": "tc_kimlik", "value": "10000000146", "start": 16, "end": 27, "confidence": 0.99, "evidence": ["checksum/format validated", "context word \"kimlik numarası\""]}], "languages": ["tr"], "note": "text typed without Turkish letters meets the word written with ı"},
+  {"id": "tr-iban-dashed-not-an-apikey-with-word", "text": "IBAN: TR32-0028-9929-4040-8507-2846-34", "categories": ["tr_iban", "apiKey"], "expected": [{"category": "tr_iban", "value": "TR32-0028-9929-4040-8507-2846-34", "start": 6, "end": 38, "confidence": 0.6, "evidence": ["checksum failed", "context word \"iban\""]}], "languages": ["tr"], "note": "a dashed TR IBAN is 32 characters: apiKey (0.7) used to beat the unverified tr_iban (0.6)"},
+  {"id": "tr-iban-dashed-not-an-apikey-no-word", "text": "TR32-0028-9929-4040-8507-2846-34", "categories": ["tr_iban", "apiKey"], "expected": [], "languages": ["tr"], "note": "no iban word: dropped like the undashed form, and not an apiKey either"},
+  {"id": "tr-iban-dashed-not-an-apikey-generic-iban-only", "text": "TR32-0028-9929-4040-8507-2846-34", "categories": ["iban", "apiKey"], "expected": [], "languages": ["tr"], "note": "with only the generic iban on, the same rule"},
+  {"id": "tr-iban-dashed-valid-with-apikey", "text": "TR33-0006-1005-1978-6457-8413-26", "categories": ["tr_iban", "apiKey"], "expected": [{"category": "tr_iban", "value": "TR33-0006-1005-1978-6457-8413-26", "start": 0, "end": 32, "confidence": 0.9, "evidence": ["checksum/format validated"]}], "languages": ["tr"]},
+  {"id": "tr-iban-dashed-is-an-apikey-when-no-iban-category", "text": "TR32-0028-9929-4040-8507-2846-34", "categories": ["apiKey"], "expected": [{"category": "apiKey", "value": "TR32-0028-9929-4040-8507-2846-34", "start": 0, "end": 32, "confidence": 0.7, "evidence": []}], "languages": ["tr"], "note": "no IBAN category on: the value is left to apiKey as before"},
+  {"id": "tr-iban-dashed-longer-token-stays-an-apikey", "text": "TR32-0028-9929-4040-8507-2846-34-ABCDEF", "categories": ["tr_iban", "apiKey"], "expected": [{"category": "apiKey", "value": "TR32-0028-9929-4040-8507-2846-34-ABCDEF", "start": 0, "end": 39, "confidence": 0.7, "evidence": []}], "languages": ["tr"], "note": "the whole token is not the IBAN shape"},
+  {"id": "iban-odd-grouping-with-word", "text": "IBAN TR0325 8143 2543 9673 5184 6278", "categories": ["iban", "tr_iban"], "expected": [{"category": "iban", "value": "TR0325 8143 2543 9673 5184 6278", "start": 5, "end": 36, "confidence": 0.6, "evidence": ["checksum failed", "context word \"iban\""]}], "languages": ["tr"], "note": "TR with a non-standard grouping is not the tr_iban shape: the generic iban keeps it at the unverified tier"},
+  {"id": "iban-odd-grouping-no-word", "text": "TR0325 8143 2543 9673 5184 6278", "categories": ["iban", "tr_iban"], "expected": [], "languages": ["tr"]},
+  {"id": "iban-generic-invalid-with-context-unverified", "text": "IBAN: GB29 NWBK 6016 1331 9268 18", "categories": ["iban"], "expected": [{"category": "iban", "value": "GB29 NWBK 6016 1331 9268 18", "start": 6, "end": 33, "confidence": 0.6, "evidence": ["checksum failed", "context word \"iban\""]}], "note": "a failing generic IBAN next to the word is kept at the same 0.6 tier as tr_iban"},
+  {"id": "iban-generic-invalid-with-context-over-phone-fragment", "text": "IBAN GB29 NWBK 6016 1331 9268 18", "categories": ["iban", "phone"], "expected": [{"category": "iban", "value": "GB29 NWBK 6016 1331 9268 18", "start": 5, "end": 32, "confidence": 0.6, "evidence": ["checksum failed", "context word \"iban\""]}], "note": "one finding over the whole value, not a phone fragment of it"},
+  {"id": "iban-generic-invalid-possessive-word", "text": "ibanım GB29 NWBK 6016 1331 9268 18", "categories": ["iban"], "expected": [{"category": "iban", "value": "GB29 NWBK 6016 1331 9268 18", "start": 7, "end": 34, "confidence": 0.6, "evidence": ["checksum failed", "context word \"iban\""]}]},
+  {"id": "iban-generic-invalid-no-context-no-phone-fragment", "text": "GB29 NWBK 6016 1331 9268 18", "categories": ["iban", "phone"], "expected": [], "note": "dropped, and no phone finding on its digits"},
+  {"id": "iban-generic-invalid-no-context-no-fragment-in-sentence", "text": "hesap GB29 NWBK 6016 1331 9268 18 ile", "categories": ["iban", "phone", "creditCard"], "expected": []},
+  {"id": "iban-generic-invalid-no-context-other-text-survives", "text": "tel 0532 123 45 67, hesap GB29 NWBK 6016 1331 9268 18", "categories": ["iban", "phone"], "expected": [{"category": "phone", "value": "0532 123 45 67", "start": 4, "end": 18, "confidence": 0.85, "evidence": ["checksum/format validated", "context word \"tel\""]}], "note": "only what lies inside the rejected value is dropped"},
+  {"id": "iban-generic-chassis-number-with-context-dropped", "text": "IBAN değil, şase JF26FGG19XXCX0PR4 kayıtlı", "categories": ["iban"], "expected": [], "note": "JF is not a country code: not an IBAN even next to the word"},
+  {"id": "iban-generic-too-short-with-context-dropped", "text": "IBAN GB29 NWBK 6016 13", "categories": ["iban"], "expected": [], "note": "the length is not an IBAN's: dropped outright"},
+  {"id": "iban-generic-unknown-country-no-claim-on-fragment", "text": "IBAN ZZ29 NWBK 6016 1331 9268 18", "categories": ["iban", "phone"], "expected": [{"category": "phone", "value": "6016 1331 9268 18", "start": 15, "end": 32, "confidence": 0.5, "evidence": ["checksum/format validated"]}], "note": "not an IBAN shape (ZZ is no country), so it claims nothing: the phone finding stays"},
+  {
+   "id": "iban-chassis-number-dropped",
+   "text": "şase no VF15R0M0H12345678 kayıtlı",
+   "categories": [
+    "iban"
+   ],
+   "expected": [],
+   "note": "17-character chassis number with the generic IBAN shape"
+  },
+  {
+   "id": "tr-iban-valid",
+   "text": "TR33 0006 1005 1978 6457 8413 26",
+   "categories": [
+    "tr_iban"
+   ],
+   "expected": [
+    {
+     "category": "tr_iban",
+     "value": "TR33 0006 1005 1978 6457 8413 26",
+     "start": 0,
+     "end": 32,
+     "confidence": 0.9,
+     "evidence": [
+      "checksum/format validated"
+     ]
+    }
+   ],
+   "languages": [
+    "tr"
+   ]
+  },
+  {
+   "id": "tr-iban-valid-dashed",
+   "text": "TR33-0006-1005-1978-6457-8413-26",
+   "categories": [
+    "tr_iban"
+   ],
+   "expected": [
+    {
+     "category": "tr_iban",
+     "value": "TR33-0006-1005-1978-6457-8413-26",
+     "start": 0,
+     "end": 32,
+     "confidence": 0.9,
+     "evidence": [
+      "checksum/format validated"
+     ]
+    }
+   ],
+   "languages": [
+    "tr"
+   ]
+  },
+  {
+   "id": "tr-iban-invalid-no-context-dropped",
+   "text": "TR78-3084-7760-7414-9124-9631-34",
+   "categories": [
+    "tr_iban"
+   ],
+   "expected": [],
+   "languages": [
+    "tr"
+   ]
+  },
+  {
+   "id": "tr-iban-invalid-iban-word",
+   "text": "IBAN: TR78-3084-7760-7414-9124-9631-34",
+   "categories": [
+    "tr_iban"
+   ],
+   "expected": [
+    {
+     "category": "tr_iban",
+     "value": "TR78-3084-7760-7414-9124-9631-34",
+     "start": 6,
+     "end": 38,
+     "confidence": 0.6,
+     "evidence": [
+      "checksum failed",
+      "context word \"iban\""
+     ]
+    }
+   ],
+   "languages": [
+    "tr"
+   ]
+  },
+  {
+   "id": "tr-iban-invalid-iban-lower-case-and-colon",
+   "text": "iban: TR78 3084 7760 7414 9124 9631 34",
+   "categories": [
+    "tr_iban"
+   ],
+   "expected": [
+    {
+     "category": "tr_iban",
+     "value": "TR78 3084 7760 7414 9124 9631 34",
+     "start": 6,
+     "end": 38,
+     "confidence": 0.6,
+     "evidence": [
+      "checksum failed",
+      "context word \"iban\""
+     ]
+    }
+   ],
+   "languages": [
+    "tr"
+   ]
+  },
+  {
+   "id": "tr-iban-invalid-hesap-no-is-not-enough",
+   "text": "hesap no TR78 3084 7760 7414 9124 9631 34",
+   "categories": [
+    "tr_iban"
+   ],
+   "expected": [],
+   "languages": [
+    "tr"
+   ]
+  },
+  {
+   "id": "tr-iban-invalid-with-generic-iban-enabled",
+   "text": "IBAN: TR78 3084 7760 7414 9124 9631 34",
+   "categories": [
+    "tr_iban",
+    "iban"
+   ],
+   "expected": [
+    {
+     "category": "tr_iban",
+     "value": "TR78 3084 7760 7414 9124 9631 34",
+     "start": 6,
+     "end": 38,
+     "confidence": 0.6,
+     "evidence": [
+      "checksum failed",
+      "context word \"iban\""
+     ]
+    }
+   ],
+   "languages": [
+    "tr"
+   ],
+   "note": "the generic iban fails mod-97 and is dropped, tr_iban keeps the 0.6 tier"
+  },
+  {
+   "id": "tr-iban-valid-with-generic-iban-enabled",
+   "text": "IBAN: TR33 0006 1005 1978 6457 8413 26",
+   "categories": [
+    "tr_iban",
+    "iban"
+   ],
+   "expected": [
+    {
+     "category": "iban",
+     "value": "TR33 0006 1005 1978 6457 8413 26",
+     "start": 6,
+     "end": 38,
+     "confidence": 0.99,
+     "evidence": [
+      "checksum/format validated",
+      "context word \"iban\""
+     ]
+    }
+   ],
+   "languages": [
+    "tr"
+   ],
+   "note": "both categories pass on the same span; equal severity and length, so the first category in catalogue order (iban) is kept"
+  },
+  {
+   "id": "ascii-fullwidth-vkn-none",
+   "text": "Vergi No: １２３４５６７８９０",
+   "categories": [
+    "tr_vkn"
+   ],
+   "expected": [],
+   "languages": [
+    "tr"
+   ]
+  },
+  {
+   "id": "ascii-arabic-indic-vkn-none",
+   "text": "Vergi No: ٤٥٤٠٥٣٦٩٢٠",
+   "categories": [
+    "tr_vkn"
+   ],
+   "expected": [],
+   "languages": [
+    "tr"
+   ]
+  },
+  {
+   "id": "ascii-fullwidth-neighbour-keeps-boundary",
+   "text": "Vergi No: １4540536920",
+   "categories": [
+    "tr_vkn"
+   ],
+   "expected": [
+    {
+     "category": "tr_vkn",
+     "value": "4540536920",
+     "start": 11,
+     "end": 21,
+     "confidence": 0.6,
+     "evidence": [
+      "checksum/format validated",
+      "context word \"vergi no\""
+     ]
+    }
+   ],
+   "languages": [
+    "tr"
+   ],
+   "note": "a fullwidth digit is not a word character in JS, and now not in Python either"
+  },
+  {
+   "id": "ascii-fullwidth-tckn-none",
+   "text": "TC １０００００００１４６",
+   "categories": [
+    "tc_kimlik",
+    "phone",
+    "tr_phone"
+   ],
+   "expected": [],
+   "languages": [
+    "tr"
+   ]
+  },
+  {
+   "id": "ascii-fullwidth-card-none",
+   "text": "kart ４５３２０１５１１２８３０３６６",
+   "categories": [
+    "creditCard",
+    "phone"
+   ],
+   "expected": []
+  },
+  {
+   "id": "ascii-fullwidth-iban-digits-none",
+   "text": "IBAN TR33 ０００６ １００５ １９７８ ６４５７ ８４１３ ２６",
+   "categories": [
+    "tr_iban",
+    "iban"
+   ],
+   "expected": [],
+   "languages": [
+    "tr"
+   ]
+  },
+  {
+   "id": "ascii-fullwidth-ip-octet-none",
+   "text": "server １９２.168.1.1",
+   "categories": [
+    "ipAddress"
+   ],
+   "expected": []
+  },
+  {
+   "id": "ascii-fullwidth-cvv-none",
+   "text": "cvv １２３",
+   "categories": [
+    "cardCvv"
+   ],
+   "expected": []
+  },
+  {
+   "id": "ascii-fullwidth-date-none",
+   "text": "doğum ２９.０２.２０２４",
+   "categories": [
+    "birthDate"
+   ],
+   "expected": []
+  },
+  {
+   "id": "swift-context-swift",
+   "text": "SWIFT: DEUTDEFF",
+   "categories": [
+    "swift"
+   ],
+   "expected": [
+    {
+     "category": "swift",
+     "value": "DEUTDEFF",
+     "start": 7,
+     "end": 15,
+     "confidence": 0.5,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "id": "swift-context-bic-lower",
+   "text": "bic kodu deutdeff",
+   "categories": [
+    "swift"
+   ],
+   "expected": [],
+   "note": "lower case never matches the pattern"
+  },
+  {
+   "id": "swift-context-bic-11",
+   "text": "BIC DEUTDEFF500 hesabı",
+   "categories": [
+    "swift"
+   ],
+   "expected": [
+    {
+     "category": "swift",
+     "value": "DEUTDEFF500",
+     "start": 4,
+     "end": 15,
+     "confidence": 0.5,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "id": "swift-context-banka-suffixed",
+   "text": "Bankası kodu: ZZZZZZZZ",
+   "categories": [
+    "swift"
+   ],
+   "expected": [
+    {
+     "category": "swift",
+     "value": "ZZZZZZZZ",
+     "start": 14,
+     "end": 22,
+     "confidence": 0.5,
+     "evidence": []
+    }
+   ],
+   "note": "context word saves a token whose positions 5-6 are not a country code"
+  },
+  {
+   "id": "swift-country-code-single-word",
+   "text": "Gönderen DEUTDEFF alıcı",
+   "categories": [
+    "swift"
+   ],
+   "expected": [
+    {
+     "category": "swift",
+     "value": "DEUTDEFF",
+     "start": 9,
+     "end": 17,
+     "confidence": 0.5,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "id": "swift-country-code-two-word-run",
+   "text": "GENEL SORUMLUK",
+   "categories": [
+    "swift"
+   ],
+   "expected": [
+    {
+     "category": "swift",
+     "value": "SORUMLUK",
+     "start": 6,
+     "end": 14,
+     "confidence": 0.5,
+     "evidence": []
+    }
+   ],
+   "note": "a run of two ALL CAPS words is below the limit"
+  },
+  {
+   "id": "swift-not-a-country-dropped",
+   "text": "ISTANBUL",
+   "categories": [
+    "swift"
+   ],
+   "expected": [],
+   "note": "positions 5-6 BU is not an ISO 3166-1 code"
+  },
+  {
+   "id": "swift-three-word-caps-run-dropped",
+   "text": "GENEL SORUMLUK SARTLARI",
+   "categories": [
+    "swift"
+   ],
+   "expected": [],
+   "note": "SORUMLUK (ML) and SARTLARI (LA) have valid country codes but sit in a run of 3"
+  },
+  {
+   "id": "swift-caps-run-with-banka-kept",
+   "text": "BANKA GENEL SORUMLUK SARTLARI",
+   "categories": [
+    "swift"
+   ],
+   "expected": [
+    {
+     "category": "swift",
+     "value": "SORUMLUK",
+     "start": 12,
+     "end": 20,
+     "confidence": 0.5,
+     "evidence": []
+    },
+    {
+     "category": "swift",
+     "value": "SARTLARI",
+     "start": 21,
+     "end": 29,
+     "confidence": 0.5,
+     "evidence": []
+    }
+   ],
+   "note": "banka is a context word"
+  },
+  {
+   "id": "swift-caps-run-broken-by-newline",
+   "text": "GENEL SORUMLUK\nSARTLARI VAR",
+   "categories": [
+    "swift"
+   ],
+   "expected": [
+    {
+     "category": "swift",
+     "value": "SORUMLUK",
+     "start": 6,
+     "end": 14,
+     "confidence": 0.5,
+     "evidence": []
+    },
+    {
+     "category": "swift",
+     "value": "SARTLARI",
+     "start": 15,
+     "end": 23,
+     "confidence": 0.5,
+     "evidence": []
+    }
+   ],
+   "note": "a line break ends the run"
+  },
+  {
+   "id": "swift-bic-must-be-a-whole-word",
+   "text": "bicycle ISTANBUL",
+   "categories": [
+    "swift"
+   ],
+   "expected": []
+  },
+  {
+   "id": "swift-false-alarm-headline",
+   "text": "YONETIM KURULU TOPLANTISI HAKKINDA",
+   "categories": [
+    "swift"
+   ],
+   "expected": []
+  },
+  {
+   "id": "crypto-bech32-lower",
+   "text": "send to bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4 now",
+   "categories": [
+    "cryptoWallet",
+    "apiKey"
+   ],
+   "expected": [
+    {
+     "category": "cryptoWallet",
+     "value": "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4",
+     "start": 8,
+     "end": 50,
+     "confidence": 0.6,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "id": "crypto-bech32-upper",
+   "text": "send to BC1QW508D6QEJXTDG4Y5R3ZARVARY0C5XW7KV8F3T4 now",
+   "categories": [
+    "cryptoWallet",
+    "apiKey"
+   ],
+   "expected": [
+    {
+     "category": "cryptoWallet",
+     "value": "BC1QW508D6QEJXTDG4Y5R3ZARVARY0C5XW7KV8F3T4",
+     "start": 8,
+     "end": 50,
+     "confidence": 0.6,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "id": "crypto-bech32-taproot",
+   "text": "send to bc1p0xlxvlhemja6c4dqv22uapctqupfhlxm9h8z3k2e72q4k9hcz7vqzk5jj0 now",
+   "categories": [
+    "cryptoWallet",
+    "apiKey"
+   ],
+   "expected": [
+    {
+     "category": "cryptoWallet",
+     "value": "bc1p0xlxvlhemja6c4dqv22uapctqupfhlxm9h8z3k2e72q4k9hcz7vqzk5jj0",
+     "start": 8,
+     "end": 70,
+     "confidence": 0.6,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "id": "crypto-legacy-base58",
+   "text": "send to 1BvBMSEYstWetqTFn5Au4m4GFg7xJaNVN2 now",
+   "categories": [
+    "cryptoWallet",
+    "apiKey"
+   ],
+   "expected": [
+    {
+     "category": "cryptoWallet",
+     "value": "1BvBMSEYstWetqTFn5Au4m4GFg7xJaNVN2",
+     "start": 8,
+     "end": 42,
+     "confidence": 0.6,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "id": "crypto-ethereum",
+   "text": "send to 0x71C7656EC7ab88b098defB751B7401B5f6d8976F now",
+   "categories": [
+    "cryptoWallet",
+    "apiKey"
+   ],
+   "expected": [
+    {
+     "category": "cryptoWallet",
+     "value": "0x71C7656EC7ab88b098defB751B7401B5f6d8976F",
+     "start": 8,
+     "end": 50,
+     "confidence": 0.6,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "id": "crypto-wallet-only-enabled",
+   "text": "send to bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4 now",
+   "categories": [
+    "cryptoWallet"
+   ],
+   "expected": [
+    {
+     "category": "cryptoWallet",
+     "value": "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4",
+     "start": 8,
+     "end": 50,
+     "confidence": 0.6,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "id": "crypto-apikey-does-not-claim-a-wallet",
+   "text": "send to bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4 now",
+   "categories": [
+    "apiKey"
+   ],
+   "expected": [],
+   "note": "even when cryptoWallet is off"
+  },
+  {
+   "id": "crypto-apikey-still-claims-a-token",
+   "text": "key: demo_token_abcdefghijklmnopqrstuvwx1234",
+   "categories": [
+    "cryptoWallet",
+    "apiKey"
+   ],
+   "expected": [
+    {
+     "category": "apiKey",
+     "value": "demo_token_abcdefghijklmnopqrstuvwx1234",
+     "start": 5,
+     "end": 44,
+     "confidence": 0.7,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "id": "crypto-mixed-case-bc1-is-not-a-wallet",
+   "text": "key: bc1QW508D6QEJXTDG4Y5R3ZARVARY0C5XW7KV8F3T4",
+   "categories": [
+    "cryptoWallet",
+    "apiKey"
+   ],
+   "expected": [
+    {
+     "category": "apiKey",
+     "value": "bc1QW508D6QEJXTDG4Y5R3ZARVARY0C5XW7KV8F3T4",
+     "start": 5,
+     "end": 47,
+     "confidence": 0.7,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "id": "crypto-bc1-too-short",
+   "text": "bc1qshort",
+   "categories": [
+    "cryptoWallet",
+    "apiKey"
+   ],
+   "expected": []
+  },
+  {
+   "id": "ascii-turkish-letter-neighbour-boundary",
+   "text": "ş4540536920ş",
+   "categories": [
+    "tr_vkn"
+   ],
+   "expected": [],
+   "languages": [
+    "tr"
+   ],
+   "note": "a Turkish letter next to a digit run is part of the same word: no boundary, in both ports (it used to be a boundary in JavaScript only)"
+  },
+  {
+   "id": "boundary-swift-all-caps-turkish-word-1",
+   "text": "ÇALIŞMAKTADIR",
+   "categories": [
+    "swift"
+   ],
+   "expected": [],
+   "note": "one long ALL CAPS Turkish word: the Turkish capital does not open a word for the ASCII capitals after it"
+  },
+  {
+   "id": "boundary-swift-all-caps-turkish-word-2",
+   "text": "ŞİKAYETLERİMİZ",
+   "categories": [
+    "swift"
+   ],
+   "expected": []
+  },
+  {
+   "id": "boundary-swift-all-caps-turkish-word-3",
+   "text": "ÇOCUKLARIMIZ",
+   "categories": [
+    "swift"
+   ],
+   "expected": []
+  },
+  {
+   "id": "boundary-swift-all-caps-turkish-word-4",
+   "text": "ÇOCUKLARINIZ",
+   "categories": [
+    "swift"
+   ],
+   "expected": []
+  },
+  {
+   "id": "boundary-swift-all-caps-turkish-word-5",
+   "text": "ŞARTLARIMIZI",
+   "categories": [
+    "swift"
+   ],
+   "expected": []
+  },
+  {
+   "id": "boundary-swift-all-caps-turkish-word-in-sentence",
+   "text": "SÖZLEŞME ÇALIŞMAKTADIR bugün",
+   "categories": [
+    "swift"
+   ],
+   "expected": []
+  },
+  {
+   "id": "boundary-card-after-turkish-letter-none",
+   "text": "ğ4111111111111111",
+   "categories": [
+    "creditCard"
+   ],
+   "expected": [],
+   "note": "a Turkish letter next to a digit run is one word, as in Python's own \\b"
+  },
+  {
+   "id": "boundary-card-after-punctuation-found",
+   "text": "no:4111111111111111",
+   "categories": [
+    "creditCard"
+   ],
+   "expected": [
+    {
+     "category": "creditCard",
+     "value": "4111111111111111",
+     "start": 3,
+     "end": 19,
+     "confidence": 0.9,
+     "evidence": [
+      "checksum/format validated"
+     ]
+    }
+   ],
+   "note": "control: ':' is a boundary"
+  },
+  {
+   "id": "boundary-apikey-after-turkish-letter-none",
+   "text": "şifre3Kf9aB2cD4eF6gH8jK1mN3pQ5rS7tU9vABCD",
+   "categories": [
+    "apiKey"
+   ],
+   "expected": [],
+   "note": "no partial span 'ifre3Kf9...' starting after the Turkish letter"
+  },
+  {
+   "id": "boundary-tckn-after-ascii-letter-none",
+   "text": "müşteri10000000146",
+   "categories": [
+    "tc_kimlik"
+   ],
+   "expected": []
+  },
+  {
+   "id": "boundary-tckn-before-turkish-letter-none",
+   "text": "10000000146ğ",
+   "categories": [
+    "tc_kimlik"
+   ],
+   "expected": []
+  },
+  {
+   "id": "apikey-wallet-lookalike-reported-when-wallet-off-1",
+   "text": "api key: 3Kf9aB2cD4eF6gH8jK1mN3pQ5rS7tU9v",
+   "categories": [
+    "apiKey"
+   ],
+   "expected": [
+    {
+     "category": "apiKey",
+     "value": "3Kf9aB2cD4eF6gH8jK1mN3pQ5rS7tU9v",
+     "start": 9,
+     "end": 41,
+     "confidence": 0.7,
+     "evidence": []
+    }
+   ],
+   "note": "a 32-character secret that happens to fit the legacy base58 wallet shape"
+  },
+  {
+   "id": "apikey-wallet-lookalike-reported-when-wallet-off-2",
+   "text": "key=1a2b3c4d5e6f7a8b9c1d2e3f4a5b6c7d",
+   "categories": [
+    "apiKey"
+   ],
+   "expected": [
+    {
+     "category": "apiKey",
+     "value": "1a2b3c4d5e6f7a8b9c1d2e3f4a5b6c7d",
+     "start": 4,
+     "end": 36,
+     "confidence": 0.7,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "id": "apikey-wallet-lookalike-reported-when-wallet-off-3",
+   "text": "API_KEY=3b8f2a9c1d4e5f6a7b8c9d1e2f3a4b5c",
+   "categories": [
+    "apiKey"
+   ],
+   "expected": [
+    {
+     "category": "apiKey",
+     "value": "3b8f2a9c1d4e5f6a7b8c9d1e2f3a4b5c",
+     "start": 8,
+     "end": 40,
+     "confidence": 0.7,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "id": "apikey-wallet-lookalike-is-a-wallet-when-wallet-on-1",
+   "text": "api key: 3Kf9aB2cD4eF6gH8jK1mN3pQ5rS7tU9v",
+   "categories": [
+    "apiKey",
+    "cryptoWallet"
+   ],
+   "expected": [
+    {
+     "category": "cryptoWallet",
+     "value": "3Kf9aB2cD4eF6gH8jK1mN3pQ5rS7tU9v",
+     "start": 9,
+     "end": 41,
+     "confidence": 0.6,
+     "evidence": []
+    }
+   ],
+   "note": "with cryptoWallet on, the wallet category claims the shape"
+  },
+  {
+   "id": "apikey-wallet-lookalike-is-a-wallet-when-wallet-on-2",
+   "text": "key=1a2b3c4d5e6f7a8b9c1d2e3f4a5b6c7d",
+   "categories": [
+    "apiKey",
+    "cryptoWallet"
+   ],
+   "expected": [
+    {
+     "category": "cryptoWallet",
+     "value": "1a2b3c4d5e6f7a8b9c1d2e3f4a5b6c7d",
+     "start": 4,
+     "end": 36,
+     "confidence": 0.6,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "id": "apikey-ethereum-address-not-claimed-when-wallet-off",
+   "text": "to 0x71C7656EC7ab88b098defB751B7401B5f6d8976F now",
+   "categories": [
+    "apiKey"
+   ],
+   "expected": [],
+   "note": "an unambiguous wallet shape is never an apiKey"
+  },
+  {
+   "id": "apikey-token-not-starting-with-1-or-3",
+   "text": "key=a1b2c3d4e5f6a7b8c9d1e2f3a4b5c6d7",
+   "categories": [
+    "apiKey"
+   ],
+   "expected": [
+    {
+     "category": "apiKey",
+     "value": "a1b2c3d4e5f6a7b8c9d1e2f3a4b5c6d7",
+     "start": 4,
+     "end": 36,
+     "confidence": 0.7,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "id": "tr-iban-invalid-iban-possessive",
+   "text": "ibanım TR78 3084 7760 7414 9124 9631 34",
+   "categories": [
+    "tr_iban"
+   ],
+   "expected": [
+    {
+     "category": "tr_iban",
+     "value": "TR78 3084 7760 7414 9124 9631 34",
+     "start": 7,
+     "end": 39,
+     "confidence": 0.6,
+     "evidence": [
+      "checksum failed",
+      "context word \"iban\""
+     ]
+    }
+   ],
+   "languages": [
+    "tr"
+   ],
+   "note": "'ibanım' counts as the context word 'iban' (suffix of up to four letters)"
+  },
+  {
+   "id": "tr-iban-invalid-iban-possessive-plural",
+   "text": "ibanımız TR78 3084 7760 7414 9124 9631 34",
+   "categories": [
+    "tr_iban"
+   ],
+   "expected": [
+    {
+     "category": "tr_iban",
+     "value": "TR78 3084 7760 7414 9124 9631 34",
+     "start": 9,
+     "end": 41,
+     "confidence": 0.6,
+     "evidence": [
+      "checksum failed",
+      "context word \"iban\""
+     ]
+    }
+   ],
+   "languages": [
+    "tr"
+   ]
+  },
+  {
+   "id": "tr-iban-invalid-iban-accusative",
+   "text": "ibanı TR78 3084 7760 7414 9124 9631 34",
+   "categories": [
+    "tr_iban"
+   ],
+   "expected": [
+    {
+     "category": "tr_iban",
+     "value": "TR78 3084 7760 7414 9124 9631 34",
+     "start": 6,
+     "end": 38,
+     "confidence": 0.6,
+     "evidence": [
+      "checksum failed",
+      "context word \"iban\""
+     ]
+    }
+   ],
+   "languages": [
+    "tr"
+   ]
+  },
+  {
+   "id": "tr-iban-invalid-iban-possessive-upper-case",
+   "text": "IBANIM TR78 3084 7760 7414 9124 9631 34",
+   "categories": [
+    "tr_iban"
+   ],
+   "expected": [
+    {
+     "category": "tr_iban",
+     "value": "TR78 3084 7760 7414 9124 9631 34",
+     "start": 7,
+     "end": 39,
+     "confidence": 0.6,
+     "evidence": [
+      "checksum failed",
+      "context word \"iban\""
+     ]
+    }
+   ],
+   "languages": [
+    "tr"
+   ]
+  },
+  {
+   "id": "tr-iban-invalid-iban-possessive-unspaced",
+   "text": "ibanım TR330006100519786457841327",
+   "categories": [
+    "tr_iban",
+    "iban"
+   ],
+   "expected": [
+    {
+     "category": "tr_iban",
+     "value": "TR330006100519786457841327",
+     "start": 7,
+     "end": 33,
+     "confidence": 0.6,
+     "evidence": [
+      "checksum failed",
+      "context word \"iban\""
+     ]
+    }
+   ],
+   "languages": [
+    "tr"
+   ],
+   "note": "the whole IBAN used to leak: iban fails mod-97 and tr_iban found no context word"
+  },
+  {
+   "id": "tr-iban-invalid-iban-possessive-over-phone-fragment",
+   "text": "ibanım TR33 0006 1005 1978 6457 8413 27",
+   "categories": [
+    "tr_iban",
+    "iban",
+    "de_phone",
+    "phone"
+   ],
+   "expected": [
+    {
+     "category": "tr_iban",
+     "value": "TR33 0006 1005 1978 6457 8413 27",
+     "start": 7,
+     "end": 39,
+     "confidence": 0.6,
+     "evidence": [
+      "checksum failed",
+      "context word \"iban\""
+     ]
+    }
+   ],
+   "languages": [
+    "tr"
+   ],
+   "note": "one finding over the whole value, not a phone fragment of it"
+  },
+  {
+   "id": "tr-iban-invalid-iban-long-suffix-is-not-the-word",
+   "text": "ibanlarımız TR78 3084 7760 7414 9124 9631 34",
+   "categories": [
+    "tr_iban"
+   ],
+   "expected": [],
+   "languages": [
+    "tr"
+   ],
+   "note": "a suffix of more than four letters is another word"
+  },
+  {
+   "id": "tr-iban-invalid-iban-inside-another-word",
+   "text": "kaiban TR78 3084 7760 7414 9124 9631 34",
+   "categories": [
+    "tr_iban"
+   ],
+   "expected": [],
+   "languages": [
+    "tr"
+   ],
+   "note": "the word must start a token"
+  },
+  {
+   "id": "vkn-phone-mobile-number-stays-a-phone",
+   "text": "telefonum 5061234567",
+   "categories": [
+    "tr_vkn",
+    "phone"
+   ],
+   "expected": [
+    {
+     "category": "phone",
+     "value": "5061234567",
+     "start": 10,
+     "end": 20,
+     "confidence": 0.85,
+     "evidence": [
+      "checksum/format validated",
+      "context word \"tel\""
+     ]
+    }
+   ],
+   "languages": [
+    "tr"
+   ],
+   "note": "5061234567 passes the VKN checksum by chance"
+  },
+  {
+   "id": "vkn-phone-mobile-number-alone-is-a-vkn",
+   "text": "telefonum 5061234567",
+   "categories": [
+    "tr_vkn"
+   ],
+   "expected": [
+    {
+     "category": "tr_vkn",
+     "value": "5061234567",
+     "start": 10,
+     "end": 20,
+     "confidence": 0.25,
+     "evidence": [
+      "checksum/format validated"
+     ]
+    }
+   ],
+   "languages": [
+    "tr"
+   ],
+   "note": "with nothing to lose it to, it is still reported"
+  },
+  {
+   "id": "vkn-phone-sku-stays-a-phone",
+   "text": "1234567890 adet ürün",
+   "categories": [
+    "tr_vkn",
+    "phone"
+   ],
+   "expected": [
+    {
+     "category": "phone",
+     "value": "1234567890",
+     "start": 0,
+     "end": 10,
+     "confidence": 0.5,
+     "evidence": [
+      "checksum/format validated"
+     ]
+    }
+   ],
+   "languages": [
+    "tr"
+   ]
+  },
+  {
+   "id": "vkn-phone-vergi-context-wins",
+   "text": "Vergi No: 4540536920",
+   "categories": [
+    "tr_vkn",
+    "phone"
+   ],
+   "expected": [
+    {
+     "category": "tr_vkn",
+     "value": "4540536920",
+     "start": 10,
+     "end": 20,
+     "confidence": 0.6,
+     "evidence": [
+      "checksum/format validated",
+      "context word \"vergi no\""
+     ]
+    }
+   ],
+   "languages": [
+    "tr"
+   ],
+   "note": "a vergi/VKN context word keeps the VKN ahead of the loose phone pattern"
+  },
+  {
+   "id": "ws-fs-separators-are-not-white-space",
+   "text": "IBAN:\u001cTR60\u001c5333\u001c1478\u001c9328\u001c8040\u001c7238\u001c62",
+   "categories": [
+    "tr_iban"
+   ],
+   "expected": [],
+   "languages": [
+    "tr"
+   ],
+   "note": "U+001C is white space in Python's \\s only"
+  },
+  {
+   "id": "ws-nel-is-not-white-space",
+   "text": "TR88\u00858430772632259564074201",
+   "categories": [
+    "tr_iban"
+   ],
+   "expected": [],
+   "languages": [
+    "tr"
+   ],
+   "note": "U+0085 is white space in Python's \\s only; a valid IBAN glued to it still has no separator"
+  },
+  {
+   "id": "ws-bom-is-white-space",
+   "text": "iban\ufeffTR82\ufeff5273\ufeff5276\ufeff5024\ufeff9361\ufeff3528\ufeff00",
+   "categories": [
+    "tr_iban"
+   ],
+   "expected": [
+    {
+     "category": "tr_iban",
+     "value": "TR82\ufeff5273\ufeff5276\ufeff5024\ufeff9361\ufeff3528\ufeff00",
+     "start": 5,
+     "end": 37,
+     "confidence": 0.6,
+     "evidence": [
+      "checksum failed",
+      "context word \"iban\""
+     ]
+    }
+   ],
+   "languages": [
+    "tr"
+   ],
+   "note": "U+FEFF is white space in JavaScript's \\s only, now in both"
+  },
+  {
+   "id": "ws-us-separators-are-not-white-space",
+   "text": "5285\u001c0072\u001c6421\u001c4719",
+   "categories": [
+    "de_phone",
+    "phone"
+   ],
+   "expected": []
+  },
+  {
+   "id": "ws-no-break-space-is-white-space",
+   "text": "iban\u00a0TR82\u00a05273\u00a05276\u00a05024\u00a09361\u00a03528\u00a000",
+   "categories": [
+    "tr_iban"
+   ],
+   "expected": [
+    {
+     "category": "tr_iban",
+     "value": "TR82\u00a05273\u00a05276\u00a05024\u00a09361\u00a03528\u00a000",
+     "start": 5,
+     "end": 37,
+     "confidence": 0.6,
+     "evidence": [
+      "checksum failed",
+      "context word \"iban\""
+     ]
+    }
+   ],
+   "languages": [
+    "tr"
+   ],
+   "note": "control: U+00A0 is white space in both"
+  },
+  {
+   "id": "ic-password-dotted-capital-i",
+   "text": "ŞİFRE: abc123",
+   "categories": [
+    "password"
+   ],
+   "expected": [
+    {
+     "category": "password",
+     "value": "abc123",
+     "start": 7,
+     "end": 13,
+     "confidence": 0.85,
+     "evidence": []
+    }
+   ],
+   "note": "İ (U+0130) is spelled out as a class, not folded onto i by one engine only"
+  },
+  {
+   "id": "ic-password-lower-case",
+   "text": "şifre: abc123",
+   "categories": [
+    "password"
+   ],
+   "expected": [
+    {
+     "category": "password",
+     "value": "abc123",
+     "start": 7,
+     "end": 13,
+     "confidence": 0.85,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "id": "ic-password-dotless",
+   "text": "ŞIFRE: abc123",
+   "categories": [
+    "password"
+   ],
+   "expected": [
+    {
+     "category": "password",
+     "value": "abc123",
+     "start": 7,
+     "end": 13,
+     "confidence": 0.85,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "id": "ic-pin-dotted-capital-i",
+   "text": "PİN: 1234",
+   "categories": [
+    "pin"
+   ],
+   "expected": [
+    {
+     "category": "pin",
+     "value": "1234",
+     "start": 5,
+     "end": 9,
+     "confidence": 0.85,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "id": "ic-pin-dotless-i",
+   "text": "pın: 123456",
+   "categories": [
+    "pin"
+   ],
+   "expected": [
+    {
+     "category": "pin",
+     "value": "123456",
+     "start": 5,
+     "end": 11,
+     "confidence": 0.85,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "id": "ic-username-dotted-capital-i",
+   "text": "KULLANICI ADI: ali",
+   "categories": [
+    "username"
+   ],
+   "expected": [
+    {
+     "category": "username",
+     "value": "ali",
+     "start": 15,
+     "end": 18,
+     "confidence": 0.75,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "id": "ic-username-login-dotted",
+   "text": "LOGİN: ali",
+   "categories": [
+    "username"
+   ],
+   "expected": [
+    {
+     "category": "username",
+     "value": "ali",
+     "start": 7,
+     "end": 10,
+     "confidence": 0.75,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "id": "ic-cvv-dotted-capital-i",
+   "text": "GÜVENLİK KODU: 123",
+   "categories": [
+    "cardCvv"
+   ],
+   "expected": [
+    {
+     "category": "cardCvv",
+     "value": "123",
+     "start": 15,
+     "end": 18,
+     "confidence": 0.85,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "id": "ic-cvv-ascii-fold",
+   "text": "guvenlik kodu: 123",
+   "categories": [
+    "cardCvv"
+   ],
+   "expected": [
+    {
+     "category": "cardCvv",
+     "value": "123",
+     "start": 15,
+     "end": 18,
+     "confidence": 0.85,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "id": "ic-long-s-is-not-an-s",
+   "text": "uſername: bob",
+   "categories": [
+    "username"
+   ],
+   "expected": [],
+   "note": "U+017F folds onto s in Python's Unicode ignore-case only"
+  },
+  {
+   "id": "ic-long-s-is-not-an-s-password",
+   "text": "paſsword: abc123",
+   "categories": [
+    "password"
+   ],
+   "expected": []
+  },
+  {
+   "id": "address-en-title-case",
+   "text": "adres 12 Main Street",
+   "categories": [
+    "address_en"
+   ],
+   "expected": [
+    {
+     "category": "address_en",
+     "value": "12 Main Street",
+     "start": 6,
+     "end": 20,
+     "confidence": 0.5,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "id": "address-en-upper-case-street-none",
+   "text": "12 Main STREET",
+   "categories": [
+    "address_en"
+   ],
+   "expected": [],
+   "note": "the pattern has no ignore-case flag in either port"
+  },
+  {
+   "id": "address-en-date-lookalike-none",
+   "text": "19 July 2001 the court",
+   "categories": [
+    "address_en"
+   ],
+   "expected": []
+  },
+  {
+   "id": "astral-tckn",
+   "text": "😀 tc kimlik no 55649162794",
+   "categories": [
+    "tc_kimlik"
+   ],
+   "expected": [
+    {
+     "category": "tc_kimlik",
+     "value": "55649162794",
+     "start": 15,
+     "end": 26,
+     "confidence": 0.99,
+     "evidence": [
+      "checksum/format validated",
+      "context word \"tc kimlik\""
+     ]
+    }
+   ],
+   "languages": [
+    "tr"
+   ],
+   "note": "offsets are code points in Python and UTF-16 units in JavaScript; the test compares code points",
+   "astral": true
+  },
+  {
+   "id": "astral-email",
+   "text": "😀 mail a@b.com",
+   "categories": [
+    "email"
+   ],
+   "expected": [
+    {
+     "category": "email",
+     "value": "a@b.com",
+     "start": 7,
+     "end": 14,
+     "confidence": 0.99,
+     "evidence": [
+      "context word \"mail\""
+     ]
+    }
+   ],
+   "astral": true
+  },
+  {
+   "id": "astral-swift",
+   "text": "𝕏 SWIFT DEUTDEFF",
+   "categories": [
+    "swift"
+   ],
+   "expected": [
+    {
+     "category": "swift",
+     "value": "DEUTDEFF",
+     "start": 8,
+     "end": 16,
+     "confidence": 0.5,
+     "evidence": []
+    }
+   ],
+   "astral": true
+  },
+  {
+   "id": "iban-r2-trailing-token-tl",
+   "text": "IBAN: TR33 0006 1005 1978 6457 8413 26 TL",
+   "categories": [ "iban", "tr_iban" ],
+   "expected": [
+    {
+     "category": "iban",
+     "value": "TR33 0006 1005 1978 6457 8413 26",
+     "start": 6,
+     "end": 38,
+     "confidence": 0.99,
+     "evidence": [ "checksum/format validated", "context word \"iban\"" ]
+    }
+   ],
+   "languages": [ "tr" ],
+   "note": "a valid IBAN followed by an upper-case token: one finding on the IBAN alone, at the valid score (the greedy generic pattern used to take the token and fail mod-97)"
+  },
+  {
+   "id": "iban-r2-trailing-bic",
+   "text": "IBAN: GB29 NWBK 6016 1331 9268 19 BIC: NWBKGB2L",
+   "categories": [ "iban" ],
+   "expected": [
+    {
+     "category": "iban",
+     "value": "GB29 NWBK 6016 1331 9268 19",
+     "start": 6,
+     "end": 33,
+     "confidence": 0.99,
+     "evidence": [ "checksum/format validated", "context word \"iban\"" ]
+    }
+   ]
+  },
+  {
+   "id": "iban-r2-trailing-digit-group",
+   "text": "IBAN: DE89 3704 0044 0532 0130 00 1500 EUR",
+   "categories": [ "iban" ],
+   "expected": [
+    {
+     "category": "iban",
+     "value": "DE89 3704 0044 0532 0130 00",
+     "start": 6,
+     "end": 33,
+     "confidence": 0.99,
+     "evidence": [ "checksum/format validated", "context word \"iban\"" ]
+    }
+   ]
+  },
+  {
+   "id": "iban-r2-trailing-phone",
+   "text": "IBAN: TR33 0006 1005 1978 6457 8413 26 0532 123 45 67",
+   "categories": [ "iban", "tr_iban", "tr_phone" ],
+   "expected": [
+    {
+     "category": "iban",
+     "value": "TR33 0006 1005 1978 6457 8413 26",
+     "start": 6,
+     "end": 38,
+     "confidence": 0.99,
+     "evidence": [ "checksum/format validated", "context word \"iban\"" ]
+    },
+    {
+     "category": "tr_phone",
+     "value": "0532 123 45 67",
+     "start": 39,
+     "end": 53,
+     "confidence": 0.55,
+     "evidence": [ "checksum/format validated" ]
+    }
+   ],
+   "languages": [ "tr" ],
+   "note": "the phone number after the IBAN is its own finding"
+  },
+  {
+   "id": "iban-r2-no-word-trailing-token",
+   "text": "Überweisen Sie an DE89 3704 0044 0532 0130 00 150",
+   "categories": [ "iban" ],
+   "expected": [
+    {
+     "category": "iban",
+     "value": "DE89 3704 0044 0532 0130 00",
+     "start": 18,
+     "end": 45,
+     "confidence": 0.85,
+     "evidence": [ "checksum/format validated" ]
+    }
+   ],
+   "note": "no 'iban' word and a token after a valid IBAN: still found (it was dropped)"
+  },
+  {
+   "id": "iban-r2-no-word-trailing-year",
+   "text": "DE89 3704 0044 0532 0130 00 2024",
+   "categories": [ "iban" ],
+   "expected": [
+    {
+     "category": "iban",
+     "value": "DE89 3704 0044 0532 0130 00",
+     "start": 0,
+     "end": 27,
+     "confidence": 0.85,
+     "evidence": [ "checksum/format validated" ]
+    }
+   ]
+  },
+  {
+   "id": "iban-r2-two-valid-spaced",
+   "text": "GB29 NWBK 6016 1331 9268 19 DE89 3704 0044 0532 0130 00",
+   "categories": [ "iban" ],
+   "expected": [
+    {
+     "category": "iban",
+     "value": "GB29 NWBK 6016 1331 9268 19",
+     "start": 0,
+     "end": 27,
+     "confidence": 0.85,
+     "evidence": [ "checksum/format validated" ]
+    },
+    {
+     "category": "iban",
+     "value": "DE89 3704 0044 0532 0130 00",
+     "start": 28,
+     "end": 55,
+     "confidence": 0.85,
+     "evidence": [ "checksum/format validated" ]
+    }
+   ],
+   "note": "two valid IBANs separated by one space: two findings"
+  },
+  {
+   "id": "iban-r2-failed-shaped-tail",
+   "text": "IBAN GB29 NWBK 6016 1331 9268 18 TL",
+   "categories": [ "iban" ],
+   "expected": [
+    {
+     "category": "iban",
+     "value": "GB29 NWBK 6016 1331 9268 18",
+     "start": 5,
+     "end": 32,
+     "confidence": 0.6,
+     "evidence": [ "checksum failed", "context word \"iban\"" ]
+    }
+   ],
+   "note": "a mistyped IBAN (right length, failing check) followed by a token: the 0.6 finding ends at the IBAN"
+  },
+  {
+   "id": "iban-r2-failed-shaped-tail-no-word",
+   "text": "GB29 NWBK 6016 1331 9268 18 TL",
+   "categories": [ "iban", "phone" ],
+   "expected": [],
+   "note": "the same without the word: dropped, and no fragment of it is left"
+  },
+  {
+   "id": "iban-r2-superscript-suffix",
+   "text": "iban² GB29 NWBK 6016 1331 9268 18",
+   "categories": [ "iban" ],
+   "expected": [
+    {
+     "category": "iban",
+     "value": "GB29 NWBK 6016 1331 9268 18",
+     "start": 6,
+     "end": 33,
+     "confidence": 0.6,
+     "evidence": [ "checksum failed", "context word \"iban\"" ]
+    }
+   ],
+   "note": "a superscript digit (Unicode No) is a suffix letter of the word iban in both ports"
+  },
+  {
+   "id": "iban-r2-superscript-suffix-possessive",
+   "text": "ibanım³ GB29 NWBK 6016 1331 9268 18",
+   "categories": [ "iban" ],
+   "expected": [
+    {
+     "category": "iban",
+     "value": "GB29 NWBK 6016 1331 9268 18",
+     "start": 8,
+     "end": 35,
+     "confidence": 0.6,
+     "evidence": [ "checksum failed", "context word \"iban\"" ]
+    }
+   ]
+  },
+  {
+   "id": "rejected-r2-keeps-luhn-card",
+   "text": "Code US12 4532 0151 1283 0366",
+   "categories": [ "iban", "creditCard" ],
+   "expected": [
+    {
+     "category": "creditCard",
+     "value": "4532 0151 1283 0366",
+     "start": 10,
+     "end": 29,
+     "confidence": 0.9,
+     "evidence": [ "checksum/format validated" ]
+    }
+   ],
+   "note": "US has no IBAN: the code claims nothing, the Luhn-valid card inside it is reported"
+  },
+  {
+   "id": "rejected-r2-keeps-phone-after-word",
+   "text": "KADIKOY TR34 ISTANBUL 05321234567",
+   "categories": [ "iban", "tr_iban", "phone" ],
+   "expected": [
+    {
+     "category": "phone",
+     "value": "05321234567",
+     "start": 22,
+     "end": 33,
+     "confidence": 0.5,
+     "evidence": [ "checksum/format validated" ]
+    }
+   ],
+   "note": "a code that only begins like an IBAN (wrong length for TR) claims nothing: the phone number is reported"
+  },
+  {
+   "id": "rejected-r2-keeps-phone-state-code",
+   "text": "San Francisco, CA94105 415-555-0132",
+   "categories": [ "iban", "phone" ],
+   "expected": [
+    {
+     "category": "phone",
+     "value": "94105 415-555-0132",
+     "start": 17,
+     "end": 35,
+     "confidence": 0.5,
+     "evidence": [ "checksum/format validated" ]
+    }
+   ]
+  },
+  {
+   "id": "rejected-r2-keeps-apikey-same-span",
+   "text": "api_key=DE12AB34CD56EF78DE12AB34CD56EF78",
+   "categories": [ "iban", "apiKey" ],
+   "expected": [
+    {
+     "category": "apiKey",
+     "value": "DE12AB34CD56EF78DE12AB34CD56EF78",
+     "start": 8,
+     "end": 40,
+     "confidence": 0.7,
+     "evidence": []
+    }
+   ],
+   "note": "a 32-character key that begins like an IBAN is an apiKey, not a rejected IBAN"
+  },
+  {
+   "id": "rejected-r2-keeps-apikey-base32",
+   "text": "SECRET=IT27ABCDEFGHIJKLMNOPQRSTUVWXYZ23",
+   "categories": [ "iban", "apiKey" ],
+   "expected": [
+    {
+     "category": "apiKey",
+     "value": "IT27ABCDEFGHIJKLMNOPQRSTUVWXYZ23",
+     "start": 7,
+     "end": 39,
+     "confidence": 0.7,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "id": "rejected-r2-still-drops-fragment",
+   "text": "GB29 NWBK 6016 1331 9268 18",
+   "categories": [ "iban", "phone" ],
+   "expected": [],
+   "note": "a mistyped IBAN of the right length still leaves no phone fragment"
+  },
+  {
+   "id": "window-r2-astral-iban-word",
+   "text": "iban 😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀 GB29 NWBK 6016 1331 9268 18",
+   "categories": [ "iban" ],
+   "expected": [
+    {
+     "category": "iban",
+     "value": "GB29 NWBK 6016 1331 9268 18",
+     "start": 34,
+     "end": 61,
+     "confidence": 0.6,
+     "evidence": [ "checksum failed", "context word \"iban\"" ]
+    }
+   ],
+   "note": "28 emoji between the word and the value: 62 UTF-16 units, 34 code points. The window is 60 code points in both ports, so the word is found",
+   "astral": true
+  },
+  {
+   "id": "window-r2-astral-card-word",
+   "text": "kart no 😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀 4532015112830366",
+   "categories": [ "creditCard" ],
+   "expected": [
+    {
+     "category": "creditCard",
+     "value": "4532015112830366",
+     "start": 35,
+     "end": 51,
+     "confidence": 0.99,
+     "evidence": [ "checksum/format validated", "context word \"kart\"" ]
+    }
+   ],
+   "note": "the same for a card number: the keyword boosts it in both ports",
+   "astral": true
+  },
+  {
+   "id": "window-r2-astral-tckn-word",
+   "text": "tc kimlik no 😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀 10000000146",
+   "categories": [ "tc_kimlik" ],
+   "expected": [
+    {
+     "category": "tc_kimlik",
+     "value": "10000000146",
+     "start": 38,
+     "end": 49,
+     "confidence": 0.99,
+     "evidence": [ "checksum/format validated", "context word \"tc kimlik\"" ]
+    }
+   ],
+   "languages": [ "tr" ],
+   "astral": true
+  },
+  {
+   "id": "iban-r3-last-group-1-ch",
+   "text": "CH93 0076 2011 6238 5295 7",
+   "categories": [ "iban" ],
+   "expected": [
+    {
+     "category": "iban",
+     "value": "CH93 0076 2011 6238 5295 7",
+     "start": 0,
+     "end": 26,
+     "confidence": 0.85,
+     "evidence": [ "checksum/format validated" ]
+    }
+   ],
+   "note": "the SWIFT example of Switzerland: 21 characters, so the print format ends in a group of ONE character; the generic pattern takes a 1-character last group"
+  },
+  {
+   "id": "iban-r3-last-group-1-ch-word",
+   "text": "IBAN: CH93 0076 2011 6238 5295 7",
+   "categories": [ "iban" ],
+   "expected": [
+    {
+     "category": "iban",
+     "value": "CH93 0076 2011 6238 5295 7",
+     "start": 6,
+     "end": 32,
+     "confidence": 0.99,
+     "evidence": [ "checksum/format validated", "context word \"iban\"" ]
+    }
+   ]
+  },
+  {
+   "id": "iban-r3-last-group-1-ch-dashed",
+   "text": "CH93-0076-2011-6238-5295-7",
+   "categories": [ "iban" ],
+   "expected": [
+    {
+     "category": "iban",
+     "value": "CH93-0076-2011-6238-5295-7",
+     "start": 0,
+     "end": 26,
+     "confidence": 0.85,
+     "evidence": [ "checksum/format validated" ]
+    }
+   ]
+  },
+  {
+   "id": "iban-r3-last-group-1-pt",
+   "text": "PT50 0002 0123 1234 5678 9015 4",
+   "categories": [ "iban" ],
+   "expected": [
+    {
+     "category": "iban",
+     "value": "PT50 0002 0123 1234 5678 9015 4",
+     "start": 0,
+     "end": 31,
+     "confidence": 0.85,
+     "evidence": [ "checksum/format validated" ]
+    }
+   ],
+   "note": "length 25: same 4-character grouping, 1-character last group"
+  },
+  {
+   "id": "iban-r3-last-group-1-hr-tail",
+   "text": "HR12 1001 0051 8630 0016 0 TL",
+   "categories": [ "iban" ],
+   "expected": [
+    {
+     "category": "iban",
+     "value": "HR12 1001 0051 8630 0016 0",
+     "start": 0,
+     "end": 26,
+     "confidence": 0.85,
+     "evidence": [ "checksum/format validated" ]
+    }
+   ],
+   "note": "a tail after a 1-character last group is not part of the IBAN"
+  },
+  {
+   "id": "iban-r3-last-group-1-lv-bank-code",
+   "text": "LV80 BANK 0000 4351 9500 1",
+   "categories": [ "iban", "phone" ],
+   "expected": [
+    {
+     "category": "iban",
+     "value": "LV80 BANK 0000 4351 9500 1",
+     "start": 0,
+     "end": 26,
+     "confidence": 0.85,
+     "evidence": [ "checksum/format validated" ]
+    }
+   ],
+   "note": "length 21; the phone pattern must not report a fragment of it"
+  },
+  {
+   "id": "iban-r3-last-group-1-br",
+   "text": "BR97 0036 0305 0000 1000 9795 493P 1",
+   "categories": [ "iban" ],
+   "expected": [
+    {
+     "category": "iban",
+     "value": "BR97 0036 0305 0000 1000 9795 493P 1",
+     "start": 0,
+     "end": 36,
+     "confidence": 0.85,
+     "evidence": [ "checksum/format validated" ]
+    }
+   ]
+  },
+  {
+   "id": "iban-r3-last-group-1-then-valid-prefix",
+   "text": "DE89 3704 0044 0532 0130 00 5",
+   "categories": [ "iban" ],
+   "expected": [
+    {
+     "category": "iban",
+     "value": "DE89 3704 0044 0532 0130 00",
+     "start": 0,
+     "end": 27,
+     "confidence": 0.85,
+     "evidence": [ "checksum/format validated" ]
+    }
+   ],
+   "note": "a stray 1-character group after a 22-character IBAN: the valid prefix is the finding"
+  },
+  {
+   "id": "iban-r3-glued-tail-spaced-tl",
+   "text": "TR33 0006 1005 1978 6457 8413 26TL",
+   "categories": [ "iban" ],
+   "expected": [
+    {
+     "category": "iban",
+     "value": "TR33 0006 1005 1978 6457 8413 26",
+     "start": 0,
+     "end": 32,
+     "confidence": 0.85,
+     "evidence": [ "checksum/format validated" ]
+    }
+   ],
+   "note": "letters glued to the last group have no group boundary to cut at: the valid IBAN is the prefix of the registry length"
+  },
+  {
+   "id": "iban-r3-glued-tail-spaced-name",
+   "text": "TR33 0006 1005 1978 6457 8413 26AHMET YILMAZ",
+   "categories": [ "iban", "tr_iban", "phone" ],
+   "expected": [
+    {
+     "category": "iban",
+     "value": "TR33 0006 1005 1978 6457 8413 26",
+     "start": 0,
+     "end": 32,
+     "confidence": 0.85,
+     "evidence": [ "checksum/format validated" ]
+    }
+   ]
+  },
+  {
+   "id": "iban-r3-glued-tail-compact-name",
+   "text": "TR330006100519786457841326AHMET",
+   "categories": [ "iban" ],
+   "expected": [
+    {
+     "category": "iban",
+     "value": "TR330006100519786457841326",
+     "start": 0,
+     "end": 26,
+     "confidence": 0.85,
+     "evidence": [ "checksum/format validated" ]
+    }
+   ]
+  },
+  {
+   "id": "iban-r3-glued-tail-compact-tl",
+   "text": "TR330006100519786457841326TL",
+   "categories": [ "iban" ],
+   "expected": [
+    {
+     "category": "iban",
+     "value": "TR330006100519786457841326",
+     "start": 0,
+     "end": 26,
+     "confidence": 0.85,
+     "evidence": [ "checksum/format validated" ]
+    }
+   ]
+  },
+  {
+   "id": "iban-r3-glued-tail-currency",
+   "text": "DE89370400440532013000EUR",
+   "categories": [ "iban" ],
+   "expected": [
+    {
+     "category": "iban",
+     "value": "DE89370400440532013000",
+     "start": 0,
+     "end": 22,
+     "confidence": 0.85,
+     "evidence": [ "checksum/format validated" ]
+    }
+   ]
+  },
+  {
+   "id": "iban-r3-glued-tail-word",
+   "text": "IBAN: DE89370400440532013000EUR",
+   "categories": [ "iban" ],
+   "expected": [
+    {
+     "category": "iban",
+     "value": "DE89370400440532013000",
+     "start": 6,
+     "end": 28,
+     "confidence": 0.99,
+     "evidence": [ "checksum/format validated", "context word \"iban\"" ]
+    }
+   ]
+  },
+  {
+   "id": "iban-r3-chance-valid-with-the-wrong-length-is-cut",
+   "text": "IL165358047595127277872 150",
+   "categories": [ "iban" ],
+   "expected": [
+    {
+     "category": "iban",
+     "value": "IL165358047595127277872",
+     "start": 0,
+     "end": 23,
+     "confidence": 0.85,
+     "evidence": [ "checksum/format validated" ]
+    }
+   ],
+   "note": "the 27-character whole passes mod-97 by chance (one in 97) but an Israeli IBAN has 23: the IBAN is the prefix of that length, not the group after it"
+  },
+  {
+   "id": "iban-r3-glued-tail-mistyped-is-not-cut",
+   "text": "TR33 0006 1005 1978 6457 8413 27TL",
+   "categories": [ "iban" ],
+   "expected": [],
+   "note": "a mistyped IBAN (check digits) with letters glued to it: no prefix is valid, nothing is cut"
+  },
+  {
+   "id": "iban-r3-prefix-needs-registry-length-bq",
+   "text": "BQ45 2GP3 CVUV ZIZY 7NFL Y6CS VZW6 VQCB",
+   "categories": [ "iban" ],
+   "expected": [],
+   "note": "a prefix that passes mod-97 by chance is not an IBAN unless it has the length of an IBAN of its own country (BQ is no IBAN country)"
+  },
+  {
+   "id": "iban-r3-prefix-needs-registry-length-ec",
+   "text": "EC79182D 23DFA20C 6C5154B4 F860524A 2B7DC1A9",
+   "categories": [ "iban" ],
+   "expected": [],
+   "note": "same: EC is no IBAN country"
+  },
+  {
+   "id": "iban-r3-prefix-needs-registry-length-dashed",
+   "text": "CA03GRRT-D7MN-TLIW-0XOF",
+   "categories": [ "iban" ],
+   "expected": []
+  },
+  {
+   "id": "iban-r3-prefix-needs-registry-length-isin-list",
+   "text": "CHOB1WW8PDC7 DE993F1MCKW4 KYYV9ETMSRC3 JP6E35GT73I8",
+   "categories": [ "iban" ],
+   "expected": [],
+   "note": "a list of ISINs: no prefix of it is an IBAN"
+  },
+  {
+   "id": "iban-r3-prefix-needs-registry-length-mistyped-ad",
+   "text": "Ödeme için AD80 8414 1225 0Z91 98A5 X914 A1B2",
+   "categories": [ "iban", "phone" ],
+   "expected": [],
+   "note": "AD has 24 characters: the 20-character prefix 'AD80 ... 98A5' is not an IBAN even if its check digits happen to fit"
+  },
+  {
+   "id": "iban-r3-one-char-short-claims-its-span",
+   "text": "AD17 4533 3147 9Z8H VC6K 8E5",
+   "categories": [ "iban", "phone" ],
+   "expected": [],
+   "note": "one character lost (the commonest typo): still a mistyped IBAN, so no fragment of it is reported"
+  },
+  {
+   "id": "iban-r3-one-char-short-with-word",
+   "text": "IBAN: AD17 4533 3147 9Z8H VC6K 8E5",
+   "categories": [ "iban", "phone" ],
+   "expected": [
+    {
+     "category": "iban",
+     "value": "AD17 4533 3147 9Z8H VC6K 8E5",
+     "start": 6,
+     "end": 34,
+     "confidence": 0.6,
+     "evidence": [ "checksum failed", "context word \"iban\"" ]
+    }
+   ]
+  },
+  {
+   "id": "iban-r3-one-char-extra-claims-its-span",
+   "text": "DE89 3704 0044 0532 0130 011",
+   "categories": [ "iban", "phone" ],
+   "expected": [],
+   "note": "one character doubled: same"
+  },
+  {
+   "id": "iban-r3-one-char-extra-with-word",
+   "text": "IBAN: DE89 3704 0044 0532 0130 011",
+   "categories": [ "iban", "phone" ],
+   "expected": [
+    {
+     "category": "iban",
+     "value": "DE89 3704 0044 0532 0130 011",
+     "start": 6,
+     "end": 34,
+     "confidence": 0.6,
+     "evidence": [ "checksum failed", "context word \"iban\"" ]
+    }
+   ]
+  },
+  {
+   "id": "rejected-r3-name-of-the-length-of-an-iban-keeps-no",
+   "text": "NO12 AHMET YILMAZ tel 0532 123 45 67",
+   "categories": [ "iban", "phone" ],
+   "expected": [
+    {
+     "category": "phone",
+     "value": "0532 123 45 67",
+     "start": 22,
+     "end": 36,
+     "confidence": 0.85,
+     "evidence": [ "checksum/format validated", "context word \"tel\"" ]
+    }
+   ],
+   "note": "a name that has the length of a Norwegian IBAN is no IBAN: the phone after it is found"
+  },
+  {
+   "id": "rejected-r3-name-of-the-length-of-an-iban-keeps-se",
+   "text": "SE12 JOHN SMITH 0532 123 45 67",
+   "categories": [ "iban", "phone" ],
+   "expected": [
+    {
+     "category": "phone",
+     "value": "0532 123 45 67",
+     "start": 16,
+     "end": 30,
+     "confidence": 0.5,
+     "evidence": [ "checksum/format validated" ]
+    }
+   ],
+   "note": "same for a Swedish length; the groups JOHN SMITH hold no digits"
+  },
+  {
+   "id": "rejected-r3-bank-code-group-still-claims",
+   "text": "GB29 NWBK 6016 1331 9268 18",
+   "categories": [ "iban", "phone" ],
+   "expected": [],
+   "note": "one 4-letter bank-code group is part of an IBAN's account part: the rejected IBAN still claims its span"
+  },
+  {
+   "id": "vkn-r3-vergi-numaramiz-is-a-context-word",
+   "text": "vergi numaramiz 9813715675, faturayi bu numaraya kesebilirsiniz",
+   "categories": [ "tr_vkn", "phone" ],
+   "expected": [
+    {
+     "category": "tr_vkn",
+     "value": "9813715675",
+     "start": 16,
+     "end": 26,
+     "confidence": 0.6,
+     "evidence": [ "checksum/format validated", "context word \"vergi numara\"" ]
+    }
+   ],
+   "note": "'vergi numara' covers numaramiz, numaramız, numaranız, numaralı"
+  },
+  {
+   "id": "vkn-r3-vergi-numaramiz-dotted",
+   "text": "Vergi numaramız 9813715675",
+   "categories": [ "tr_vkn", "phone" ],
+   "expected": [
+    {
+     "category": "tr_vkn",
+     "value": "9813715675",
+     "start": 16,
+     "end": 26,
+     "confidence": 0.6,
+     "evidence": [ "checksum/format validated", "context word \"vergi numara\"" ]
+    }
+   ]
+  },
+  {
+   "id": "vkn-r3-vergi-numarasi-still",
+   "text": "vergi numarası: 9813715675",
+   "categories": [ "tr_vkn", "phone" ],
+   "expected": [
+    {
+     "category": "tr_vkn",
+     "value": "9813715675",
+     "start": 16,
+     "end": 26,
+     "confidence": 0.6,
+     "evidence": [ "checksum/format validated", "context word \"vergi numarası\"" ]
+    }
+   ]
+  },
+  {
+   "id": "vkn-r3-no-context-word-still-loses-to-phone",
+   "text": "numaram 9813715675",
+   "categories": [ "tr_vkn", "phone" ],
+   "expected": [
+    {
+     "category": "phone",
+     "value": "9813715675",
+     "start": 8,
+     "end": 18,
+     "confidence": 0.5,
+     "evidence": [ "checksum/format validated" ]
+    }
+   ],
+   "note": "no context word: the VKN ranks below the phone"
+  }
+ ],
+ "detectAsync": [
+  {
+   "id": "ctx-r2-english-saying-is-not-sayin",
+   "text": "Ali kept saying that it works",
+   "detection": { "mode": "pattern+dictionary" },
+   "expected": [
+    {
+     "category": "person",
+     "value": "Ali",
+     "start": 0,
+     "end": 3,
+     "confidence": 0.35,
+     "evidence": [ "bare first-name dictionary hit" ]
+    }
+   ],
+   "note": "'sayın' folded to 'sayin' sat inside 'saying': a bare first name got a context word"
+  },
+  {
+   "id": "ctx-r2-english-saying-deniz",
+   "text": "Deniz is saying hello",
+   "detection": { "mode": "pattern+dictionary" },
+   "expected": [
+    {
+     "category": "person",
+     "value": "Deniz",
+     "start": 0,
+     "end": 5,
+     "confidence": 0.35,
+     "evidence": [ "bare first-name dictionary hit" ]
+    }
+   ]
+  },
+  {
+   "id": "ctx-r2-turkish-sayin-still-a-context-word",
+   "text": "Sayın Ali Yılmaz",
+   "detection": { "mode": "pattern+dictionary" },
+   "expected": [
+    {
+     "category": "person",
+     "value": "Sayın Ali Yılmaz",
+     "start": 0,
+     "end": 16,
+     "confidence": 0.99,
+     "evidence": [ "title \"Sayın\" + first name + surname", "context word \"sayın\"" ]
+    }
+   ]
+  },
+  {
+   "id": "rejected-r2-verified-mode-no-card-fragment",
+   "text": "kart no GB29 NWBK 6016 1331 9268 18",
+   "detection": { "mode": "pattern+ner-verified" },
+   "categories": [ "creditCard", "iban", "phone" ],
+   "expected": [],
+   "note": "the no-fragment rule holds in the verified mode too: a card-shaped fragment of a rejected IBAN is not a candidate"
+  },
+  {
+   "id": "rejected-r2-pattern-mode-no-card-fragment",
+   "text": "kart no GB29 NWBK 6016 1331 9268 18",
+   "detection": { "mode": "pattern" },
+   "categories": [ "creditCard", "iban", "phone" ],
+   "expected": []
+  },
+  {
+   "id": "rejected-r3-name-keeps-person",
+   "text": "NO12 AHMET YILMAZ",
+   "detection": { "mode": "pattern+dictionary" },
+   "categories": [ "iban", "phone" ],
+   "expected": [
+    {
+     "category": "person",
+     "value": "AHMET YILMAZ",
+     "start": 5,
+     "end": 17,
+     "confidence": 0.78,
+     "evidence": [ "first name + surname" ]
+    }
+   ],
+   "note": "a name that has the length of an IBAN is no IBAN: the dictionary pass keeps it"
+  },
+  {
+   "id": "rejected-r3-name-keeps-person-and-location",
+   "text": "Ad: GL30 ISTANBUL YILMAZ",
+   "detection": { "mode": "pattern+dictionary" },
+   "categories": [ "iban", "phone" ],
+   "expected": [
+    {
+     "category": "person",
+     "value": "ISTANBUL YILMAZ",
+     "start": 9,
+     "end": 24,
+     "confidence": 0.6,
+     "evidence": [ "known surname + preceding capitalized word" ]
+    }
+   ]
+  },
+  {
+   "id": "vkn-r3-vergi-numaramiz-dictionary-mode",
+   "text": "vergi numaramiz 9813715675, faturayi bu numaraya kesebilirsiniz",
+   "detection": { "mode": "pattern+dictionary" },
+   "categories": [ "tr_vkn", "phone" ],
+   "expected": [
+    {
+     "category": "tr_vkn",
+     "value": "9813715675",
+     "start": 16,
+     "end": 26,
+     "confidence": 0.6,
+     "evidence": [ "checksum/format validated", "context word \"vergi numara\"" ]
+    }
+   ]
+  }
+ ],
+ "ibanLengths": {
+  "AD": 24, "AE": 23, "AL": 28, "AT": 20, "AZ": 28, "BA": 20, "BE": 16, "BG": 22, "BH": 22, "BI": 27,
+  "BR": 29, "BY": 28, "CH": 21, "CR": 22, "CY": 28, "CZ": 24, "DE": 22, "DJ": 27, "DK": 18, "DO": 28,
+  "EE": 20, "EG": 29, "ES": 24, "FI": 18, "FK": 18, "FO": 18, "FR": 27, "GB": 22, "GE": 22, "GI": 23,
+  "GL": 18, "GR": 27, "GT": 28, "HN": 28, "HR": 21, "HU": 28, "IE": 22, "IL": 23, "IQ": 23, "IS": 26,
+  "IT": 27, "JO": 30, "KW": 30, "KZ": 20, "LB": 28, "LC": 32, "LI": 21, "LT": 20, "LU": 20, "LV": 21,
+  "LY": 25, "MC": 27, "MD": 24, "ME": 22, "MK": 19, "MN": 20, "MR": 27, "MT": 31, "MU": 30, "NI": 28,
+  "NL": 18, "NO": 15, "OM": 23, "PK": 24, "PL": 28, "PS": 29, "PT": 25, "QA": 29, "RO": 24, "RS": 22,
+  "RU": 33, "SA": 24, "SC": 31, "SD": 18, "SE": 24, "SI": 19, "SK": 24, "SM": 27, "SO": 23, "ST": 25,
+  "SV": 28, "TL": 23, "TN": 24, "TR": 26, "UA": 29, "VA": 22, "VG": 24, "XK": 20, "YE": 30
+ },
+ "ibanLengthsNote": "The SWIFT IBAN registry length of each issuing country (grouping separators not counted); both ports hold the same table, which only decides whether a code that failed mod-97 is a mistyped IBAN (and so claims its span) or merely begins like one.",
+ "ibanShapes": [
+  { "value": "GB29 NWBK 6016 1331 9268 18", "near": true, "claim": true },
+  { "value": "GB29 NWBK 6016 1331 9268 1", "near": true, "claim": true },
+  { "value": "GB29 NWBK 6016 1331 9268 180", "near": true, "claim": true },
+  { "value": "GB29 NWBK 6016 1331 9268 1800", "near": false, "claim": false },
+  { "value": "TR33 0006 1005 1978 6457 8413 26", "near": true, "claim": true },
+  { "value": "TR33-0006-1005-1978-6457-8413-26", "near": true, "claim": true },
+  { "value": "NO12 AHMET YILMAZ", "near": true, "claim": false },
+  { "value": "SE12 JOHN SMITH 0532 123 45 67", "near": true, "claim": false },
+  { "value": "GL30 ISTANBUL YILMAZ", "near": true, "claim": false },
+  { "value": "NO12AHMETYILMAZ", "near": true, "claim": false },
+  { "value": "NO1234567890123", "near": true, "claim": true },
+  { "value": "CA94105 415-555-0132", "near": false, "claim": false },
+  { "value": "GB82WEST12345698765432", "near": true, "claim": true },
+  { "value": "LV80 BANK 0000 4351 9500 1", "near": true, "claim": true },
+  { "value": "GB29 NWBK RABO 1331 9268 18", "near": true, "claim": false },
+  { "value": "gb29 nwbk 6016 1331 9268 18", "near": false, "claim": false },
+  { "value": "", "near": false, "claim": false }
+ ],
+ "ibanShapesNote": "ibanNearRegistryShape: the length of an IBAN of the value's own country, give or take one character. ibanClaimShape: near AND an account part with digits (a failed IBAN of such a value claims its span from every other category); a name that has the length of an IBAN does not.",
+ "whitespace": [
+  9,
+  10,
+  11,
+  12,
+  13,
+  32,
+  160,
+  5760,
+  8192,
+  8193,
+  8194,
+  8195,
+  8196,
+  8197,
+  8198,
+  8199,
+  8200,
+  8201,
+  8202,
+  8232,
+  8233,
+  8239,
+  8287,
+  12288,
+  65279
+ ],
+ "whitespaceNote": "Code points of white space in both ports (the JavaScript \\s set). Everything else, in particular U+001C-U+001F and U+0085, is not.",
+ "labels": {
+  "email": {
+   "en": "Email address",
+   "tr": "E-posta adresi"
+  },
+  "phone": {
+   "en": "Phone number",
+   "tr": "Telefon numarası"
+  },
+  "creditCard": {
+   "en": "Credit card number",
+   "tr": "Kredi kartı numarası"
+  },
+  "iban": {
+   "en": "IBAN",
+   "tr": "IBAN"
+  },
+  "swift": {
+   "en": "SWIFT/BIC code",
+   "tr": "SWIFT/BIC kodu"
+  },
+  "ipAddress": {
+   "en": "IP address",
+   "tr": "IP adresi"
+  },
+  "url": {
+   "en": "URL",
+   "tr": "URL"
+  },
+  "socialHandle": {
+   "en": "Social handle",
+   "tr": "Sosyal medya kullanıcı adı"
+  },
+  "apiKey": {
+   "en": "API token or secret",
+   "tr": "API anahtarı veya gizli anahtar"
+  },
+  "cryptoWallet": {
+   "en": "Crypto wallet address",
+   "tr": "Kripto cüzdan adresi"
+  },
+  "birthDate": {
+   "en": "Date of birth",
+   "tr": "Doğum tarihi"
+  },
+  "address_en": {
+   "en": "Street address",
+   "tr": "Sokak adresi (İngilizce)"
+  },
+  "ssn_us": {
+   "en": "US Social Security Number",
+   "tr": "ABD Sosyal Güvenlik Numarası"
+  },
+  "passport_en": {
+   "en": "Passport number",
+   "tr": "Pasaport numarası"
+  },
+  "tc_kimlik": {
+   "en": "Turkish National ID (TC Kimlik No)",
+   "tr": "TC Kimlik No"
+  },
+  "tr_phone": {
+   "en": "Turkish phone number",
+   "tr": "Türkiye telefon numarası"
+  },
+  "tr_iban": {
+   "en": "Turkish IBAN",
+   "tr": "Türkiye IBAN"
+  },
+  "tr_vkn": {
+   "en": "Turkish Tax ID (VKN)",
+   "tr": "Vergi Kimlik Numarası (VKN)"
+  },
+  "tr_plaka": {
+   "en": "Turkish license plate",
+   "tr": "Türkiye araç plakası"
+  },
+  "tr_passport": {
+   "en": "Turkish passport number",
+   "tr": "Türkiye pasaport numarası"
+  },
+  "address_tr": {
+   "en": "Turkish street address",
+   "tr": "Türkiye adresi"
+  },
+  "de_phone": {
+   "en": "German phone number",
+   "tr": "Almanya telefon numarası"
+  },
+  "geoCoordinates": {
+   "en": "GPS coordinates",
+   "tr": "GPS koordinatları"
+  },
+  "username": {
+   "en": "Username",
+   "tr": "Kullanıcı adı"
+  },
+  "password": {
+   "en": "Password",
+   "tr": "Şifre/Parola"
+  },
+  "cardCvv": {
+   "en": "Card CVV/CVC code",
+   "tr": "Kart güvenlik kodu (CVV/CVC)"
+  },
+  "pin": {
+   "en": "PIN code",
+   "tr": "PIN kodu"
+  },
+  "macAddress": {
+   "en": "MAC address",
+   "tr": "MAC adresi"
+  },
+  "person": {
+   "en": "Person name",
+   "tr": "Kişi adı"
+  },
+  "organization": {
+   "en": "Organization name",
+   "tr": "Kurum/şirket adı"
+  },
+  "location": {
+   "en": "Location",
+   "tr": "Konum"
+  }
+ },
+ "labelsNote": "Every built-in category label in English and Turkish: both ports must report the same label and message under locale tr."
+}
